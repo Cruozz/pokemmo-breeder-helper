@@ -117,11 +117,11 @@
 - 全部电脑端界面已迁至 Qt（PySide6）GBA 像素风：扫描工作区（连续识别与批量识别 `BulkCaptureWorkspace`）、素材库存页、孵蛋规划页、像素调色板思维导图/文字步骤、独立路线窗口、实时情报（当前头目/变化洞窟/市场行情与走势图）、资料（群怪分布/精灵图鉴/努力值）、并行指南（`ParallelGuideWorkspace`，通过 `QWidget.winId()` 嵌入 WebView2 宿主进程）、作者页；
 - 全部弹窗已迁至 Qt：弹出预览（`QtPreviewZoomWindow`）、成本与报价（`QtCostDialog`）、性格、遗传技能、分布与遗传技能、新建账号、收款码、重复检查、账号排序、粒子选择、粒子/时装规则、批量核对编辑弹窗；
 - 全局快捷键（`<Return>/<KP_Enter>/<space>/<F8>`）通过 `QShortcut` + `_BatchShortcutGate` 接入 `QtApp`；
-- 本地测试打包脚本 `scripts/build-qt-exe.ps1`（输出至 `dist-qt/Pokemmo孵蛋助手-Qt测试版.exe`，支持 `--plan-worker` 与 `--self-test`，未推送/未发布）；
+- 本地测试打包脚本 `scripts/build-qt-exe.ps1`（输出至 `dist-qt/Pokemmo孵蛋助手.exe` 与仅含根目录单 EXE 的 `dist-qt/Pokemmo孵蛋助手V<版本>-Qt测试版.zip`，校验与自检报告保留在 ZIP 外，支持 `--plan-worker` 与 `--self-test`，未推送/未发布）；
 - 安卓端已套用浅色 GBA 像素主题（浅薄荷白底非黑绿、Fusion Pixel 像素字体、像素直角描边、红色 GBA 顶栏及同步浅色像素悬浮窗）。
 
 ### 待做
-- 由用户试用 `dist-qt/Pokemmo孵蛋助手-Qt测试版.exe` 与安卓 Debug 包并确认细节；用户明确同意前仍不推送、不发布、不建 Release。
+- 由用户试用 `dist-qt/Pokemmo孵蛋助手V0.2.51-Qt测试版.zip`（内含 `Pokemmo孵蛋助手.exe`）与安卓 Debug 包并确认细节；用户明确同意前仍不推送、不发布、不建 Release。
 
 ### 必须遵守的稳定性规则（用户电脑曾因测试进程卡死两次）
 - **所有 Qt/应用测试一律用 `scripts\qt_dev\run_limited.py` 包起来运行**（Job Object：单进程 1GB 内存、40 秒 CPU、超时强杀、低优先级）。示例：`.\.runtime\python312\python.exe scripts\qt_dev\run_limited.py --timeout 45 -- .\.runtime\python312\python.exe scripts\qt_dev\probe.py scripts\qt_dev\example_steps.py`。

@@ -71,7 +71,10 @@ $speciesData = Join-Path $project 'data'
 $uiAssets = Join-Path $project 'assets'
 $appIcon = Join-Path $uiAssets 'app-icon.ico'
 $versionFile = Join-Path $project 'version_info.txt'
-$bundleName = 'Pokemmo孵蛋助手-Qt测试版'
+$appSource = Get-Content -LiteralPath (Join-Path $project 'app.py') -Raw -Encoding UTF8
+$versionMatch = [regex]::Match($appSource, '(?m)^APP_VERSION = "([^"\r\n]+)"')
+$appVersion = if ($versionMatch.Success) { $versionMatch.Groups[1].Value } else { '0.0.0' }
+$bundleName = 'Pokemmo孵蛋助手'
 $windowMode = if ($Console) { '--console' } else { '--windowed' }
 
 $runner = "import sys, runpy; sys.path.insert(0, r'$vendorQt'); sys.path.insert(0, r'$vendor'); runpy.run_module('PyInstaller', run_name='__main__')"
@@ -126,5 +129,43 @@ if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed with exit code $LASTEXITCOD
 
 $exePath = Join-Path $distRoot "$bundleName.exe"
 if (-not (Test-Path -LiteralPath $exePath)) { throw "Expected Qt EXE not found: $exePath" }
-$sizeMB = [math]::Round((Get-Item -LiteralPath $exePath).Length / 1MB, 1)
-Write-Host "Built Qt test EXE: $exePath ($sizeMB MB)"
+
+$reportPath = Join-Path $distRoot 'self-test.json'
+if (Test-Path -LiteralPath $reportPath) { Remove-Item -LiteralPath $reportPath -Force }
+& $python (Join-Path $project 'scripts\qt_dev\run_limited.py') --timeout 60 -- $exePath --self-test $reportPath
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $reportPath)) {
+    throw "Qt EXE self-test failed; inspect $reportPath"
+}
+$selfTest = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+if (-not $selfTest.ok -or -not $selfTest.frozen) {
+    throw "Qt EXE self-test did not pass: $reportPath"
+}
+
+$zipName = "Pokemmo孵蛋助手V$appVersion-Qt测试版.zip"
+$zipPath = Join-Path $distRoot $zipName
+if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
+Compress-Archive -LiteralPath @($exePath) -DestinationPath $zipPath -CompressionLevel Optimal -Force
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
+try {
+    if ($archive.Entries.Count -ne 1 -or $archive.Entries[0].FullName -ne "$bundleName.exe") {
+        throw 'ZIP must contain only the root-level Pokemmo孵蛋助手.exe.'
+    }
+} finally {
+    $archive.Dispose()
+}
+
+$exeHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $exePath).Hash.ToLowerInvariant()
+$zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash.ToLowerInvariant()
+$checksumsPath = Join-Path $distRoot 'SHA256SUMS.txt'
+@(
+    "$exeHash  $bundleName.exe"
+    "$zipHash  $zipName"
+) | Set-Content -LiteralPath $checksumsPath -Encoding UTF8
+
+$exeMB = [math]::Round((Get-Item -LiteralPath $exePath).Length / 1MB, 1)
+$zipMB = [math]::Round((Get-Item -LiteralPath $zipPath).Length / 1MB, 1)
+Write-Host "Built Qt test EXE: $exePath ($exeMB MB)"
+Write-Host "Built Qt test ZIP: $zipPath ($zipMB MB)"
+Write-Host "Self-test report:  $reportPath"
+Write-Host "Checksums:         $checksumsPath"
