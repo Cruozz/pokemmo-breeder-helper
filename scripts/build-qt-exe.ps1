@@ -5,7 +5,8 @@ All build artifacts stay inside build-qt/ and dist-qt/.
 param(
     [string]$Python = "",
     [switch]$Console,
-    [switch]$SkipGuideHost
+    [switch]$SkipGuideHost,
+    [switch]$NoDesktopCopy
 )
 
 $ErrorActionPreference = 'Stop'
@@ -163,9 +164,21 @@ $checksumsPath = Join-Path $distRoot 'SHA256SUMS.txt'
     "$zipHash  $zipName"
 ) | Set-Content -LiteralPath $checksumsPath -Encoding UTF8
 
+$desktopZipPath = $null
+if (-not $NoDesktopCopy) {
+    $desktopDir = [Environment]::GetFolderPath('Desktop')
+    if ($desktopDir -and (Test-Path -LiteralPath $desktopDir)) {
+        $desktopZipPath = Join-Path $desktopDir $zipName
+        Copy-Item -LiteralPath $zipPath -Destination $desktopZipPath -Force
+    }
+}
+
 $exeMB = [math]::Round((Get-Item -LiteralPath $exePath).Length / 1MB, 1)
 $zipMB = [math]::Round((Get-Item -LiteralPath $zipPath).Length / 1MB, 1)
 Write-Host "Built Qt test EXE: $exePath ($exeMB MB)"
 Write-Host "Built Qt test ZIP: $zipPath ($zipMB MB)"
+if ($desktopZipPath) {
+    Write-Host "Desktop ZIP copy:  $desktopZipPath"
+}
 Write-Host "Self-test report:  $reportPath"
 Write-Host "Checksums:         $checksumsPath"
