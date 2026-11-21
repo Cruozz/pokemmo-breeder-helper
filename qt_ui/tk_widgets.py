@@ -166,10 +166,25 @@ class Entry(TkGeometry, QLineEdit):
     def __init__(self, textvariable: Var | None = None, parent=None) -> None:
         super().__init__(parent)
         self._variable = textvariable
+        self._handlers: dict[str, list[Callable]] = {}
+        self.returnPressed.connect(lambda: self._emit("<Return>"))
         if textvariable is not None:
             self.setText(str(textvariable.get()))
             textvariable.changed.connect(self._from_variable)
             self.textEdited.connect(textvariable.set)
+
+    def bind(self, sequence: str, callback: Callable, add: str | None = None) -> None:
+        if not add:
+            self._handlers[sequence] = []
+        self._handlers.setdefault(sequence, []).append(callback)
+
+    def _emit(self, sequence: str) -> None:
+        for callback in list(self._handlers.get(sequence, ())):
+            callback(None)
+
+    def focusOutEvent(self, event) -> None:
+        super().focusOutEvent(event)
+        self._emit("<FocusOut>")
 
     def _from_variable(self, value) -> None:
         if self.text() != str(value):
@@ -250,7 +265,9 @@ class Treeview(TkGeometry, QTreeWidget):
         super().__init__(parent)
         self._columns = list(columns)
         self._items: dict[str, QTreeWidgetItem] = {}
+        self._ids = itertools.count(1)
         self._tags: dict[str, tuple[QColor | None, QColor | None]] = {}
+        self._alignments: dict[int, Qt.AlignmentFlag] = {}
         self._handlers: dict[str, list[Callable]] = {}
         self.setColumnCount(len(self._columns))
         self.setRootIsDecorated(False)
@@ -270,19 +287,28 @@ class Treeview(TkGeometry, QTreeWidget):
     def heading(self, column: str, text: str = "", **_kwargs) -> None:
         self.headerItem().setText(self._columns.index(column), text)
 
-    def column(self, column: str, width: int | None = None, **_kwargs) -> None:
+    def column(self, column: str, width: int | None = None, anchor: str | None = None, **_kwargs) -> None:
+        index = self._columns.index(column)
         if width:
-            self.setColumnWidth(self._columns.index(column), width)
+            self.setColumnWidth(index, width)
+        if anchor:
+            align = {
+                "w": Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
+                "e": Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+                "center": Qt.AlignmentFlag.AlignCenter,
+            }.get(anchor)
+            if align is not None:
+                self._alignments[index] = align
 
     def tag_configure(self, tag: str, background: str | None = None, foreground: str | None = None, **_kwargs) -> None:
         self._tags[tag] = (QColor(background) if background else None, QColor(foreground) if foreground else None)
 
     def insert(self, _parent: str, _index, iid: str | None = None, values: Iterable[Any] = (), tags: Iterable[str] = (), **_kwargs) -> str:
-        iid = str(iid if iid is not None else id(object()))
+        iid = str(iid if iid is not None else f"I{next(self._ids):04X}")
         item = QTreeWidgetItem([str(value) for value in values])
         item.setData(0, Qt.ItemDataRole.UserRole, iid)
         for column in range(len(self._columns)):
-            item.setTextAlignment(column, Qt.AlignmentFlag.AlignCenter)
+            item.setTextAlignment(column, self._alignments.get(column, Qt.AlignmentFlag.AlignCenter))
         for tag in tags or ():
             background, foreground = self._tags.get(tag, (None, None))
             for column in range(len(self._columns)):

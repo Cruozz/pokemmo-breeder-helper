@@ -154,6 +154,14 @@ QPushButton[variant="danger"] {{ border-image: {url('danger')} 4 4 4 4 stretch s
 QPushButton[variant="danger"]:hover {{ border-image: {url('danger_hover')} 4 4 4 4 stretch stretch; }}
 QPushButton[variant="primary"]:disabled, QPushButton[variant="blue"]:disabled, QPushButton[variant="danger"]:disabled {{ border-image: {url('button_disabled')} 4 4 4 4 stretch stretch; color: {c['disabled']}; }}
 QLabel#CycleValue, QFrame#WindowRed QLabel#CycleValue {{ font-size: 24px; color: {c['accent']}; }}
+QWidget#TabPage {{ background: transparent; }}
+QFrame#CostCard {{ background: {c['info_soft']}; border: 2px solid {c['frame']}; }}
+QFrame#CostCard QLabel {{ background: transparent; }}
+QLabel#CostHeading {{ font-size: 24px; color: {c['ink_blue']}; }}
+QLabel#CostTitle {{ color: {c['ink_blue']}; }}
+QLabel#CostTotal {{ font-size: 24px; color: #1D4ED8; }}
+QLabel#CostCash {{ color: {c['ink_blue']}; }}
+QLabel#CostPending {{ color: {c['warning_text']}; }}
 QLineEdit, QComboBox, QSpinBox, QPlainTextEdit, QTextEdit {{
   background: #FFFFFF; border: 2px solid {c['frame']}; padding: 3px 6px;
   selection-background-color: {c['selected']}; selection-color: {c['ink']};

@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QAbstractItemView, QButtonGroup, QDialog, QHBoxLay
 
 import app as legacy
 
-from .compat import StringVar, messagebox
+from .compat import Scheduler, StringVar, messagebox
 from .tk_widgets import Button, Checkbutton, Entry, Frame, Label, Listbox, PhotoImage, Text, Treeview
 from .widgets import window_frame
 
@@ -24,6 +24,7 @@ class ChildWindow(QDialog):
         # while the App is alive makes Qt spin for ~20 s and allocate memory without bound.
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, False)
         self.setObjectName("AppBackground")
+        self._scheduler = Scheduler()
         self._close_callback = None
         self._closed = False
         QShortcut(QKeySequence(Qt.Key.Key_Escape), self, activated=self._request_close)
@@ -74,12 +75,35 @@ class ChildWindow(QDialog):
     def _silence(self) -> None:
         """Stop child signals before deletion; tearing down a list must not call back into closed dialog code."""
         self._closed = True
+        self._scheduler.cancel_all()
         for child in self.findChildren(QWidget):
             child.blockSignals(True)
 
     def destroy(self) -> None:
         self._silence()
-        self.close()
+        QDialog.close(self)
+
+    def after(self, delay_ms: int, callback=None, *args) -> str:
+        return self._scheduler.after(delay_ms, callback, *args)
+
+    def after_idle(self, callback, *args) -> str:
+        return self._scheduler.after_idle(callback, *args)
+
+    def after_cancel(self, token: str | None) -> None:
+        self._scheduler.after_cancel(token)
+
+    def attributes(self, name: str, value=None):
+        if name == "-topmost":
+            if value is None:
+                return bool(self.windowFlags() & Qt.WindowType.WindowStaysOnTopHint)
+            was_visible = self.isVisible()
+            self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, bool(value))
+            if was_visible:
+                self.show()
+        return None
+
+    def __str__(self) -> str:
+        return type(self).__name__
 
     def winfo_exists(self) -> bool:
         return not self._closed
@@ -526,3 +550,57 @@ class QtDialogsMixin:
         window.body.addWidget(Button("完成", window.destroy, "Primary.TButton"), 0, Qt.AlignmentFlag.AlignRight)
         window.resize(470, 330)
         return window
+
+    def open_preview_zoom(self, _event=None) -> str:
+        from .preview_dialog import QtPreviewZoomWindow
+
+        if self.current_image is None:
+            return "break"
+        # Double-click contains a first press; do not leave a gesture running.
+        self.drag_start = None
+        self.draw_roi()
+        existing = self.preview_zoom_window
+        if existing is not None:
+            try:
+                if existing.window.winfo_exists():
+                    existing.focus()
+                    return "break"
+            except Exception:
+                pass
+        self.preview_zoom_window = QtPreviewZoomWindow(
+            self.window,
+            self.current_image,
+            self.roi,
+            self._apply_zoom_roi,
+            on_close=self._on_preview_zoom_closed,
+            background=legacy.UI_COLORS["preview"],
+        )
+        return "break"
+
+    def open_cost_dialog(self) -> None:
+        from .cost_dialog import QtCostDialog
+
+        if self.cost_dialog is not None and self.cost_dialog.winfo_exists():
+            self.cost_dialog.deiconify()
+            self.cost_dialog.lift()
+            self.cost_dialog.focus_force()
+            return
+        candidates = list(self.current_candidates)
+        active_snapshot = bool(self.plan_view_mode == "active" and self.active_plan and self.active_plan.candidate_snapshot)
+        if active_snapshot:
+            context = legacy.ChainCandidate.from_dict(self.active_plan.candidate_snapshot)
+            candidates = [context, *candidates]
+
+        def saved(book):
+            self.cost_book = legacy.PriceBook(book.to_dict(), book.snapshot)
+            self.plan_status_var.set("成本报价已保存；点“生成规划方案”按新价格比较路线。")
+
+        self.cost_dialog = QtCostDialog(
+            self.window,
+            book=self._current_cost_book(),
+            path=self.cost_price_path,
+            inventory=self.inventory,
+            candidates=candidates,
+            on_saved=saved,
+            active_snapshot=active_snapshot,
+        )

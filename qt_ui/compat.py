@@ -88,6 +88,10 @@ class Scheduler(QObject):
             timer.stop()
             timer.deleteLater()
 
+    def cancel_all(self) -> None:
+        for token in list(self._timers):
+            self.after_cancel(token)
+
 
 class RootAdapter(Scheduler):
     """The subset of the Tk root API used by App, mapped onto the Qt main window."""
