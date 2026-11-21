@@ -18,3 +18,5 @@ vendor/
 local.properties
 vendor-qt/
 vendor-test/
+build-qt/
+dist-qt/

@@ -114,15 +114,14 @@
 - `qt_ui/inventory_page.py`、`qt_ui/main_window.py` 是早期只读预览，已被 QtApp 取代，可删除。
 
 ### 已完成
-扫描工作区（状态栏、画面来源、连续识别参数、实时预览与框选、结果表单、识别摘要、录入节奏卡）、素材库存页、孵蛋规划页、思维导图/文字步骤、独立路线窗口、作者页；弹窗：性格、遗传技能、分布与遗传技能、新建账号、收款码、重复检查、账号排序、粒子选择、粒子/时装规则。
+- 全部电脑端界面已迁至 Qt（PySide6）GBA 像素风：扫描工作区（连续识别与批量识别 `BulkCaptureWorkspace`）、素材库存页、孵蛋规划页、像素调色板思维导图/文字步骤、独立路线窗口、实时情报（当前头目/变化洞窟/市场行情与走势图）、资料（群怪分布/精灵图鉴/努力值）、并行指南（`ParallelGuideWorkspace`，通过 `QWidget.winId()` 嵌入 WebView2 宿主进程）、作者页；
+- 全部弹窗已迁至 Qt：弹出预览（`QtPreviewZoomWindow`）、成本与报价（`QtCostDialog`）、性格、遗传技能、分布与遗传技能、新建账号、收款码、重复检查、账号排序、粒子选择、粒子/时装规则、批量核对编辑弹窗；
+- 全局快捷键（`<Return>/<KP_Enter>/<space>/<F8>`）通过 `QShortcut` + `_BatchShortcutGate` 接入 `QtApp`；
+- 本地测试打包脚本 `scripts/build-qt-exe.ps1`（输出至 `dist-qt/Pokemmo孵蛋助手-Qt测试版.exe`，支持 `--plan-worker` 与 `--self-test`，未推送/未发布）；
+- 安卓端已套用浅色 GBA 像素主题（浅薄荷白底非黑绿、Fusion Pixel 像素字体、像素直角描边、红色 GBA 顶栏及同步浅色像素悬浮窗）。
 
-### 待做（按顺序）
-1. 弹出预览 `preview_dialog.PreviewZoomWindow`（open_preview_zoom）、成本与报价 `cost_views.CostDialog`（open_cost_dialog）。
-2. 批量识别 `bulk_views.BulkCaptureWorkspace`（_set_scan_method("bulk")），实时情报 `live_views.LiveWorkspace`，资料 `guide_views.GuideWorkspace`，并行指南 `parallel_guide.ParallelGuideWorkspace`（WebView2 宿主进程，用 QWidget.winId() 作为父窗口句柄）。原版在 `_apply_responsive_layout` 里按 workspace_mode 创建这些视图；Qt 版要在 `_sync_workspace` 里按需创建并加入 `workspace_stack`。
-3. 全局快捷键：原版 root.bind 的 `<Return>/<KP_Enter>/<space>/<F8>`（_handle_batch_enter/_handle_batch_space/_handle_batch_retry_hotkey）用 QShortcut 接到 QtApp。
-4. 思维导图与文字步骤目前用原版 `legacy.UI_COLORS`，改为像素调色板（键名需与 UI_COLORS 一致）。
-5. 逐页对照原版功能检查；跑全量测试；用 PyInstaller 打 Qt 版单文件 EXE（入口 qt_app.py，需加入 vendor-qt 和 assets）给用户测试，不发布。
-6. 安卓端：在最新代码上重套浅色像素主题，遵守上文“浅色非黑绿”要求。
+### 待做
+- 由用户试用 `dist-qt/Pokemmo孵蛋助手-Qt测试版.exe` 与安卓 Debug 包并确认细节；用户明确同意前仍不推送、不发布、不建 Release。
 
 ### 必须遵守的稳定性规则（用户电脑曾因测试进程卡死两次）
 - **所有 Qt/应用测试一律用 `scripts\qt_dev\run_limited.py` 包起来运行**（Job Object：单进程 1GB 内存、40 秒 CPU、超时强杀、低优先级）。示例：`.\.runtime\python312\python.exe scripts\qt_dev\run_limited.py --timeout 45 -- .\.runtime\python312\python.exe scripts\qt_dev\probe.py scripts\qt_dev\example_steps.py`。

@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import ctypes
+import json
+import os
 import sys
+import tempfile
 import traceback
 from ctypes import wintypes
 from pathlib import Path
@@ -11,6 +14,12 @@ BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 for extra in (BASE_DIR / "vendor-qt", BASE_DIR / "vendor"):
     if extra.exists():
         sys.path.insert(0, str(extra))
+
+if __name__ == "__main__" and "--plan-worker" in sys.argv:
+    from planner_worker import run_worker
+
+    worker_index = sys.argv.index("--plan-worker")
+    raise SystemExit(run_worker(sys.argv[worker_index + 1], sys.argv[worker_index + 2]))
 
 
 def end_process(code: int) -> None:
@@ -54,7 +63,102 @@ def backup_user_data(keep: int = 5) -> Path | None:
     return target
 
 
+def run_self_test(report_path: Path) -> int:
+    """Headless offscreen smoke check for frozen Qt EXE packages (never touches real user inventory)."""
+    sandbox = Path(tempfile.mkdtemp(prefix="qt-selftest-"))
+    os.environ["LOCALAPPDATA"] = str(sandbox)
+    os.environ["QT_QPA_PLATFORM"] = "offscreen"
+    report: dict[str, object] = {"ok": False, "frozen": bool(getattr(sys, "frozen", False))}
+    try:
+        from PIL import Image
+        from PySide6.QtWidgets import QApplication
+
+        from qt_ui import compat
+        from qt_ui.theme import ASSET_DIR, FONT_FILE, PIXEL_UI_COLORS, apply_theme
+
+        qapp = QApplication(["qt_app", "--self-test"])
+        font_family = apply_theme(qapp)
+        for name in ("showinfo", "showwarning", "showerror"):
+            setattr(compat.messagebox, name, classmethod(lambda cls, *_a, **_k: "ok"))
+        compat.messagebox.askyesno = classmethod(lambda cls, *_a, **_k: False)
+        compat.messagebox.askyesnocancel = classmethod(lambda cls, *_a, **_k: None)
+
+        from qt_ui.qt_app_window import QtApp, QtMainWindow, legacy
+        import parallel_guide
+
+        report["version"] = legacy.APP_VERSION
+        report["font_family"] = font_family
+        report["font_file_exists"] = FONT_FILE.is_file()
+        report["asset_icon_exists"] = (ASSET_DIR / "app-icon.png").is_file()
+        report["palette_parity"] = set(PIXEL_UI_COLORS) == set(legacy.UI_COLORS)
+        report["parallel_guide_host_exists"] = (parallel_guide.guide_runtime() / "ParallelGuideHost.exe").is_file()
+        report["parallel_guide_site_exists"] = (parallel_guide.guide_site() / "index.html").is_file()
+
+        window = QtMainWindow()
+        window.resize(1100, 860)
+        app = QtApp(window)
+        window.show()
+        qapp.processEvents()
+
+        # Exercise main workspaces & key dialogs offscreen.
+        app.set_image(Image.new("RGB", (640, 480), (30, 40, 56)), "self-test.png")
+        app.open_preview_zoom()
+        qapp.processEvents()
+        assert app.preview_zoom_window is not None
+        app.preview_zoom_window.close()
+
+        app.open_cost_dialog()
+        qapp.processEvents()
+        assert app.cost_dialog is not None
+        app.cost_dialog.close()
+
+        app._set_scan_method("bulk")
+        qapp.processEvents()
+        assert app.bulk_workspace is not None
+        app._set_scan_method("continuous")
+        qapp.processEvents()
+
+        for mode in ("inventory", "planner", "author"):
+            app._select_workspace_mode(mode)
+            qapp.processEvents()
+
+        # Verify planner_worker --plan-worker dispatch works when frozen.
+        if getattr(sys, "frozen", False):
+            import subprocess
+
+            in_file = sandbox / "worker_in.json"
+            out_file = sandbox / "worker_out.json"
+            in_file.write_text("{}", encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, "--plan-worker", str(in_file), str(out_file)],
+                timeout=30,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            report["plan_worker_exit"] = proc.returncode
+            report["plan_worker_output"] = out_file.is_file()
+            assert proc.returncode == 0 and out_file.is_file()
+
+        report["species_count"] = len(app.species_db.records)
+        report["shortcuts"] = len(app.batch_shortcuts)
+        report["ok"] = True
+        if app.bulk_workspace is not None:
+            app.bulk_workspace.shutdown()
+        return 0
+    except Exception as exc:
+        report["error"] = f"{type(exc).__name__}: {exc}"
+        report["traceback"] = traceback.format_exc()
+        return 1
+    finally:
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main() -> int:
+    if "--self-test" in sys.argv:
+        idx = sys.argv.index("--self-test")
+        target = Path(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else Path("qt-self-test.json")
+        return run_self_test(target)
+
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import QApplication
 
@@ -70,7 +174,7 @@ def main() -> int:
     window = QtMainWindow()
     window.resize(1180, 900)
     QtApp(window)
-    window.setWindowTitle(f"{legacy.APP_TITLE}（新界面预览 {legacy.APP_VERSION}）")
+    window.setWindowTitle(f"{legacy.APP_TITLE}（Qt 像素版 {legacy.APP_VERSION}）")
     window.show()
     return qapp.exec()
 

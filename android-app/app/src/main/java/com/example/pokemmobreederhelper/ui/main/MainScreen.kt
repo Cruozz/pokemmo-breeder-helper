@@ -53,7 +53,11 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import com.example.pokemmobreederhelper.theme.PixelTitleBar
+import com.example.pokemmobreederhelper.theme.PixelTitleEdge
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -106,25 +110,33 @@ fun MainScreen(
   Scaffold(
     modifier = modifier.fillMaxSize(),
     topBar = {
-      TopAppBar(
-        title = {
-          Row(verticalAlignment = Alignment.CenterVertically) {
-            PokemonPortrait(null, Modifier.size(28.dp))
-            Spacer(Modifier.width(10.dp))
-            Text("PokeMMO 孵蛋助手", style = MaterialTheme.typography.titleLarge,
-              fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-          }
-        },
-        actions = {
-          Box {
-            TextButton(onClick = { showMenu = true }) { Text("更多") }
-            androidx.compose.material3.DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-              androidx.compose.material3.DropdownMenuItem(text = { Text("导出库存") }, enabled = !state.isPlanning, onClick = { showMenu = false; exporter.launch("pokemmo-inventory.json") })
-              androidx.compose.material3.DropdownMenuItem(text = { Text("撤销上次操作") }, enabled = state.canUndo && !state.isPlanning, onClick = { showMenu = false; confirmUndo = true })
+      Column {
+        TopAppBar(
+          colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = PixelTitleBar,
+            titleContentColor = Color.White,
+            actionIconContentColor = Color.White,
+          ),
+          title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              PokemonPortrait(null, Modifier.size(28.dp))
+              Spacer(Modifier.width(10.dp))
+              Text("PokeMMO 孵蛋助手", style = MaterialTheme.typography.titleLarge,
+                color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-          }
-        },
-      )
+          },
+          actions = {
+            Box {
+              TextButton(onClick = { showMenu = true }) { Text("更多", color = Color.White) }
+              androidx.compose.material3.DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                androidx.compose.material3.DropdownMenuItem(text = { Text("导出库存") }, enabled = !state.isPlanning, onClick = { showMenu = false; exporter.launch("pokemmo-inventory.json") })
+                androidx.compose.material3.DropdownMenuItem(text = { Text("撤销上次操作") }, enabled = state.canUndo && !state.isPlanning, onClick = { showMenu = false; confirmUndo = true })
+              }
+            }
+          },
+        )
+        HorizontalDivider(thickness = 3.dp, color = PixelTitleEdge)
+      }
     },
   ) { innerPadding ->
     Column(Modifier.fillMaxSize().padding(innerPadding).imePadding()) {
@@ -302,7 +314,7 @@ private fun MonsterCard(monster: MonsterRecord) {
 private fun StatusPill(text: String, accent: Boolean) {
   Surface(
     color = if (accent) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant,
-    shape = RoundedCornerShape(50),
+    shape = RoundedCornerShape(4.dp),
   ) {
     Text(text, modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp), fontSize = 12.sp)
   }

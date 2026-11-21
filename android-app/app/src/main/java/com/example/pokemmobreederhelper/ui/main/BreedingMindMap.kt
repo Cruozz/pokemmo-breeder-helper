@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import com.example.pokemmobreederhelper.R
 import com.example.pokemmobreederhelper.data.ExecutionPlanRecord
 import com.example.pokemmobreederhelper.data.ExecutionStepRecord
+import com.example.pokemmobreederhelper.theme.PixelFontFamily
 import kotlin.math.max
 import kotlin.math.min
 
@@ -194,9 +195,9 @@ internal fun BreedingMindMap(
   Box(
     modifier = modifier
       .fillMaxSize()
-      .clip(RoundedCornerShape(16.dp))
+      .clip(RoundedCornerShape(4.dp))
       .background(colors.background)
-      .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
+      .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(4.dp))
       .semantics {
         contentDescription = "${plan.targetSpecies}孵蛋路线思维导图，共${plan.steps.size}步。可单指拖动、双指缩放，点击节点查看详情。"
         stateDescription = "缩放${(scale * 100).toInt()}%"
@@ -267,7 +268,7 @@ internal fun BreedingMindMap(
     Surface(
       modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp),
       color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-      shape = RoundedCornerShape(50),
+      shape = RoundedCornerShape(4.dp),
       tonalElevation = 2.dp,
     ) {
       TextButton(onClick = { showSources = !showSources }, enabled = completed.isNotEmpty()) {
@@ -280,7 +281,7 @@ internal fun BreedingMindMap(
     Surface(
       modifier = Modifier.align(Alignment.TopCenter).padding(top = 58.dp),
       color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
-      shape = RoundedCornerShape(14.dp),
+      shape = RoundedCornerShape(4.dp),
       tonalElevation = 3.dp,
     ) {
       Row(
@@ -288,7 +289,7 @@ internal fun BreedingMindMap(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        MapControl("−", "缩小思维导图") { zoomBy(1f / 1.2f) }
+        MapControl("－", "缩小思维导图") { zoomBy(1f / 1.2f) }
         MapControl("+", "放大思维导图") { zoomBy(1.2f) }
         MapControl("根节点", "回到最终成品节点") { rootView() }
         MapControl("全图", "让完整路线适应屏幕") { fitAll() }
@@ -400,10 +401,10 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRouteNode(
     val gap = 5.dp.toPx()
     drawRoundRect(routeColor("egg_move"), placed.bounds.topLeft - Offset(gap, gap),
       Size(placed.bounds.width + gap * 2, placed.bounds.height + gap * 2),
-      cornerRadius = androidx.compose.ui.geometry.CornerRadius(20f), style = Stroke(2.dp.toPx()))
+      cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f), style = Stroke(2.dp.toPx()))
   }
-  drawRoundRect(fill, placed.bounds.topLeft, placed.bounds.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(20f))
-  drawRoundRect(border, placed.bounds.topLeft, placed.bounds.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(20f), style = Stroke(2.dp.toPx()))
+  drawRoundRect(fill, placed.bounds.topLeft, placed.bounds.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f))
+  drawRoundRect(border, placed.bounds.topLeft, placed.bounds.size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f), style = Stroke(2.dp.toPx()))
   val left = placed.bounds.left + 12.dp.toPx()
   val textWidth = (placed.bounds.width - 96.dp.toPx()).toInt().coerceAtLeast(40)
   var y = placed.bounds.top + 10.dp.toPx()
@@ -412,10 +413,10 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRouteNode(
     drawText(result, topLeft = Offset(left, y))
     y += result.size.height + 6.dp.toPx()
   }
-  val ink = Color(0xFF172033)
-  text(node.title, TextStyle(color = ink, fontSize = 14.sp, fontWeight = FontWeight.Bold))
-  text(node.ivText.ifBlank { "个体值未记录" }, TextStyle(color = ink, fontSize = 12.sp))
-  text(routeDetail(node), TextStyle(color = Color(0xFF334155), fontSize = 12.sp))
+  val ink = Color(0xFF283040)
+  text(node.title, TextStyle(color = ink, fontFamily = PixelFontFamily, fontSize = 14.sp, fontWeight = FontWeight.Bold))
+  text(node.ivText.ifBlank { "个体值未记录" }, TextStyle(color = ink, fontFamily = PixelFontFamily, fontSize = 12.sp))
+  text(routeDetail(node), TextStyle(color = Color(0xFF485468), fontFamily = PixelFontFamily, fontSize = 12.sp))
   val status = when {
     preview && step != null -> "预览 · 未启用"
     isComplete -> "已完成"
@@ -427,7 +428,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRouteNode(
     else -> "素材 / 目标"
   }
   val statusLayout = textMeasurer.measure(status,
-    TextStyle(color = ink, fontSize = 12.sp, fontWeight = FontWeight.Bold),
+    TextStyle(color = ink, fontFamily = PixelFontFamily, fontSize = 12.sp, fontWeight = FontWeight.Bold),
     constraints = androidx.compose.ui.unit.Constraints(maxWidth = textWidth))
   drawText(statusLayout, topLeft = Offset(left, placed.bounds.bottom - statusLayout.size.height - 10.dp.toPx()))
 

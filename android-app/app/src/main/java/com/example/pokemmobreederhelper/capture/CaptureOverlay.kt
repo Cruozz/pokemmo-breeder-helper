@@ -19,16 +19,16 @@ import com.example.pokemmobreederhelper.data.MonsterRecord
 import kotlin.math.abs
 
 internal object CaptureColors {
-  val surface = Color.rgb(248,249,255)
-  val ink = Color.rgb(36,50,74)
-  val muted = Color.rgb(80,94,119)
-  val accent = Color.rgb(79,70,229)
-  val tint = Color.rgb(232,235,255)
-  val border = Color.rgb(210,218,237)
-  val danger = Color.rgb(166,42,66)
+  val surface = Color.rgb(248,248,248)
+  val ink = Color.rgb(40,48,64)
+  val muted = Color.rgb(92,102,120)
+  val accent = Color.rgb(200,60,40)
+  val tint = Color.rgb(255,244,200)
+  val border = Color.rgb(40,48,64)
+  val danger = Color.rgb(160,40,24)
   val male = Color.rgb(30,91,184)
   val female = Color.rgb(185,46,110)
-  val perfect = Color.rgb(22,117,58)
+  val perfect = Color.rgb(32,104,56)
 }
 
 /** A small touchable control observes outside DOWN events without intercepting the game. */
@@ -111,8 +111,8 @@ internal class CaptureOverlay(private val context: Context, retry: () -> Unit, n
     stylePrefs.registerOnSharedPreferenceChangeListener(styleListener)
   }
   private fun dp(value:Int)=(value*context.resources.displayMetrics.density).toInt()
-  private fun shape(color:Int,radius:Int=10)=GradientDrawable().apply { setColor(color);cornerRadius=dp(radius).toFloat() }
-  private fun ripple(color:Int)=RippleDrawable(ColorStateList.valueOf(0x22504BE8),shape(color),null)
+  private fun shape(color:Int,radius:Int=2)=GradientDrawable().apply { setColor(color);cornerRadius=dp(radius).toFloat() }
+  private fun ripple(color:Int)=RippleDrawable(ColorStateList.valueOf(0x22C83C28),shape(color),null)
   private fun text(size:Int)=TextView(themed).apply {
     textSize=appearance.fontSp+(size-10);setTextColor(CaptureColors.ink);setPadding(dp(3),dp(2),dp(3),dp(2));fontViews.add(this to (size-10))
   }
@@ -149,7 +149,7 @@ internal class CaptureOverlay(private val context: Context, retry: () -> Unit, n
     top.visibility=if(minimized)View.GONE else View.VISIBLE;scroll.visibility=top.visibility
     bubble.visibility=if(minimized)View.VISIBLE else View.GONE
     root.setPadding(dp(if(minimized)0 else 8),0,dp(if(minimized)0 else 8),dp(if(minimized)0 else 6))
-    root.background=shape(CaptureColors.surface,if(minimized)24 else 14).apply { setStroke(dp(1),CaptureColors.border) }
+    root.background=shape(CaptureColors.surface,if(minimized)4 else 3).apply { setStroke(dp(2),CaptureColors.border) }
     bubble.background=ripple(CaptureColors.tint)
     params.alpha=appearance.opacity
     layout(update)

@@ -86,7 +86,7 @@ internal fun PokedexInventory(state: MainScreenUiState, vm: MainScreenViewModel,
     }
     item {
       OutlinedTextField(state.inventoryQuery, vm::setInventoryQuery, Modifier.fillMaxWidth(),
-        label = { Text("搜索精灵、性格、技能或位置") }, singleLine = true, shape = RoundedCornerShape(16.dp))
+        label = { Text("搜索精灵、性格、技能或位置") }, singleLine = true, shape = RoundedCornerShape(4.dp))
     }
     item {
       FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -144,7 +144,7 @@ internal fun PokedexInventory(state: MainScreenUiState, vm: MainScreenViewModel,
           }
           FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             monster.ivs.forEachIndexed { index, value ->
-              Surface(color = if (value == 31) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh, shape = RoundedCornerShape(8.dp)) {
+              Surface(color = if (value == 31) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh, shape = RoundedCornerShape(2.dp)) {
                 Column(Modifier.widthIn(min = 40.dp).padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                   Text(listOf("HP","攻击","防御","特攻","特防","速度")[index], style = MaterialTheme.typography.labelSmall)
                   Text(value?.toString() ?: "X", fontWeight = FontWeight.Bold)
