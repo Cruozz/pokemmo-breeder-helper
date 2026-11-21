@@ -16,3 +16,5 @@ vendor/
 *.jks
 *.keystore
 local.properties
+vendor-qt/
+vendor-test/

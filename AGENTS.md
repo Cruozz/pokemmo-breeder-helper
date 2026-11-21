@@ -91,3 +91,45 @@
 
 1. 仓库当前光标、单格蓝框和局部高亮不能作为整批选择范围的可靠证据，只作提示。数量一致时按用户填写的仓库页、起始格与数量对应，不因高亮不同阻止入库或清空已经读取的仓位、性别、等级与头目信息。
 2. 名单数量不符、非法或跨页范围、已有仓位占用继续拦截，不能以修复高亮误判为由覆盖库存。结果页应可直接重用已保存截图重新识别，帮助恢复旧版因高亮拦截的批次，不要求重新手填性别或所有补充资料。
+
+## Qt 界面迁移（分支 ui-qt，用户确认：2026-11-21）
+
+用户要求把电脑端界面从 Tk 全部迁到 Qt（PySide6），外观采用 GBA/PokeMMO 像素风（红色标题栏、青色背景、深色像素窗框、黄色主按钮、Fusion Pixel 像素字体）。本批**不发布、不推送、不建 Release**，只在本地分支开发并给用户测试包；上方“必须执行的发布要求”在用户明确同意前暂停适用。
+
+### 位置与运行
+- 工作树：`F:\Codex\pokemmo-breeder-helper-qt`（分支 `ui-qt`，基于 origin/main v0.2.51）。旧副本 `F:\Codex\pokemmo-breeder-helper` 是用户自己的旧工作，不要改动。
+- `.runtime`、`vendor` 是指向旧副本的目录联接；PySide6-Essentials 6.11.3 装在 `vendor-qt`，pytest 8.3.5 装在 `vendor-test`（均已加入 .gitignore）。
+- 启动预览：双击 `启动新界面预览.bat`，或 `.\.runtime\python312\python.exe qt_app.py`。预览读写真实库存，启动前自动备份到 `%LOCALAPPDATA%\PokeMMO-Breeder-Helper\qt-preview-backups`（保留 5 份）。
+- 原 Tk 程序 `app.py` 保持可用、不改业务逻辑；Qt 入口是 `qt_app.py`。
+
+### 架构（复用原逻辑，只换界面）
+- `qt_ui/tk_shim.py`：在导入 `app` 之前把 tkinter 的 StringVar/BooleanVar/IntVar、messagebox、filedialog 和 `PIL.ImageTk.PhotoImage` 换成 Qt 实现。**任何导入 app.py 的代码都必须先 `tk_shim.install()`**（`qt_ui/qt_app_window.py` 已在顶部处理）。
+- `qt_ui/compat.py`：Var（get/set/trace_add + Qt 信号）、Scheduler（after/after_idle/after_cancel→QTimer）、RootAdapter（Tk root 的 title/geometry/bind/winfo_* 等）、messagebox/filedialog。
+- `qt_ui/tk_widgets.py`：带 Tk 接口的 Qt 控件（Label/Button/Entry/Combobox/Spinbox/Checkbutton/Text/Listbox/Progressbar/Treeview/Frame/PhotoImage），支持 configure(text/state/style/values)、pack_forget/grid_remove、insert/delete/selection 等，原 App 方法可直接操作它们。
+- `qt_ui/tk_canvas.py`：基于 QGraphicsView 的 tk.Canvas（图片、矩形、折线、文字、tags、current、find_overlapping、bbox、scan_mark/dragto、Tk 风格事件绑定）。实时预览、思维导图、文字步骤都靠它跑原绘制代码。
+- `qt_ui/route_views.py`：继承原 `mind_map.BreedingMindMap`、`route_view.BreedingTextSteps/BreedingRouteView` 的 Qt 宿主，只换外框和工具栏。
+- `qt_ui/qt_app_window.py`：`QtApp(QtDialogsMixin, app.App)`，重写各 `build_*` 为 Qt 布局，并把属性名保持与原版一致（status_label、inventory_tree、plan_map 等）。原响应式布局方法改为空操作。
+- `qt_ui/app_dialogs.py`：ChildWindow（替代 Toplevel）和已迁移的弹窗；`qt_ui/account_order.py`：账号排序。
+- `qt_ui/theme.py`：调色板、QSS（九宫格贴图在 `assets/ui/*.png`，Qt 拉伸不平铺）、像素字体（无抗锯齿，缩放取整）。字体由 `scripts/build_pixel_font.py` 生成，许可证随附。
+- `qt_ui/inventory_page.py`、`qt_ui/main_window.py` 是早期只读预览，已被 QtApp 取代，可删除。
+
+### 已完成
+扫描工作区（状态栏、画面来源、连续识别参数、实时预览与框选、结果表单、识别摘要、录入节奏卡）、素材库存页、孵蛋规划页、思维导图/文字步骤、独立路线窗口、作者页；弹窗：性格、遗传技能、分布与遗传技能、新建账号、收款码、重复检查、账号排序、粒子选择、粒子/时装规则。
+
+### 待做（按顺序）
+1. 弹出预览 `preview_dialog.PreviewZoomWindow`（open_preview_zoom）、成本与报价 `cost_views.CostDialog`（open_cost_dialog）。
+2. 批量识别 `bulk_views.BulkCaptureWorkspace`（_set_scan_method("bulk")），实时情报 `live_views.LiveWorkspace`，资料 `guide_views.GuideWorkspace`，并行指南 `parallel_guide.ParallelGuideWorkspace`（WebView2 宿主进程，用 QWidget.winId() 作为父窗口句柄）。原版在 `_apply_responsive_layout` 里按 workspace_mode 创建这些视图；Qt 版要在 `_sync_workspace` 里按需创建并加入 `workspace_stack`。
+3. 全局快捷键：原版 root.bind 的 `<Return>/<KP_Enter>/<space>/<F8>`（_handle_batch_enter/_handle_batch_space/_handle_batch_retry_hotkey）用 QShortcut 接到 QtApp。
+4. 思维导图与文字步骤目前用原版 `legacy.UI_COLORS`，改为像素调色板（键名需与 UI_COLORS 一致）。
+5. 逐页对照原版功能检查；跑全量测试；用 PyInstaller 打 Qt 版单文件 EXE（入口 qt_app.py，需加入 vendor-qt 和 assets）给用户测试，不发布。
+6. 安卓端：在最新代码上重套浅色像素主题，遵守上文“浅色非黑绿”要求。
+
+### 必须遵守的稳定性规则（用户电脑曾因测试进程卡死两次）
+- **所有 Qt/应用测试一律用 `scripts\qt_dev\run_limited.py` 包起来运行**（Job Object：单进程 1GB 内存、40 秒 CPU、超时强杀、低优先级）。示例：`.\.runtime\python312\python.exe scripts\qt_dev\run_limited.py --timeout 45 -- .\.runtime\python312\python.exe scripts\qt_dev\probe.py scripts\qt_dev\example_steps.py`。
+- `scripts\qt_dev\probe.py`：离屏渲染（QT_QPA_PLATFORM=offscreen）、LOCALAPPDATA 指向临时沙盒、自动应答对话框、伪造窗口列表（不截到用户真实窗口标题），截图存 `%TEMP%\qt-probe`。不要用全屏截图。
+- 加载了 PySide6 + OCR 栈后，**Python/DLL 正常退出会卡死并占满 CPU**；不要用 `os._exit` 或自然退出，统一在保存完成后调用 `qt_app.end_process()`（TerminateProcess）。
+- ChildWindow 关闭时只隐藏+屏蔽信号，**不要设 WA_DeleteOnClose**：在 App 运行时删除带嵌套布局的弹窗会让 Qt 空转约 20 秒并无限申请内存。
+- 在 closeEvent 里不能嵌套调用 close()，回调用 `QTimer.singleShot(0, ...)`（已实现）。
+- 继承原 Tk 类做 Qt 宿主时：Qt 基类会按 MRO 协作调用 `__init__`，需在 MRO 中放 `_StopInit` 截断；与 QWidget 重名的方法（如 render、destroy）要显式指回原实现。
+- 运行原 pytest 全量测试：`$env:PYTHONPATH="vendor-test;vendor"; .\.runtime\python312\python.exe -m pytest tests -q -p no:cacheprovider`（基线 811 项通过，约 9 分钟）。
+
