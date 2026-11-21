@@ -38,7 +38,7 @@ class _TkHost(Frame):
         return None
 
     def __str__(self) -> str:  # tkinter.Misc.__str__ would need a Tk path name
-        return type(self).__name__
+        return f"{type(self).__name__}#{id(self)}"
 
 
 class _StopInit:
@@ -161,12 +161,15 @@ class QtBreedingRouteView(_TkHost, _StopInit, route_view.BreedingRouteView):
         self.empty_message = "暂无可显示的路线"
         bar = QHBoxLayout()
         group = QButtonGroup(self)
+        radios = {}
         for value, text in (("map", "思维导图"), ("text", "文字步骤")):
             radio = QRadioButton(text)
             radio.setChecked(value == "map")
             radio.toggled.connect(lambda checked, v=value: checked and (self.mode.set(v), self._show_mode()))
             group.addButton(radio)
             bar.addWidget(radio)
+            radios[value] = radio
+        self.mode.changed.connect(lambda value: radios.get(value) and not radios[value].isChecked() and radios[value].setChecked(True))
         bar.addStretch(1)
         self.map = QtBreedingMindMap(**map_options)
         self.text = QtBreedingTextSteps(colors=map_options["colors"], font_family=map_options["font_family"],

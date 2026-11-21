@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QAbstractItemView, QButtonGroup, QDialog, QHBoxLay
 import app as legacy
 
 from .compat import Scheduler, StringVar, messagebox
+from .theme import PIXEL_UI_COLORS
 from .tk_widgets import Button, Checkbutton, Entry, Frame, Label, Listbox, PhotoImage, Text, Treeview
 from .widgets import window_frame
 
@@ -129,6 +130,54 @@ class ChildWindow(QDialog):
         return None
 
 
+def open_particle_picker(parent: QWidget, selected, callback) -> ChildWindow:
+    """Qt version of cosmetic_views.choose_particles: searchable multi-select with icons."""
+    import cosmetic_views
+
+    window = ChildWindow(parent)
+    window.title("选择粒子")
+    window.resize(580, 570)
+    window.minsize(420, 360)
+    entries = [entry for entry in cosmetic_views.particle_catalog() if not entry["intrinsic"]]
+    known = {entry["id"] for entry in entries}
+    preserved = [value for value in selected if value not in known]
+    search_var = StringVar()
+    search = Entry(search_var)
+    search.setPlaceholderText("搜索粒子中文或英文名")
+    listing = QListWidget()
+    listing.setIconSize(QPixmap(32, 32).size())
+    data_dir = legacy.BASE_DIR / "data"
+    for entry in entries:
+        item = QListWidgetItem(QIcon(str(data_dir / entry["icon"])), f"{entry['name']}  /  {entry['english_name']}")
+        item.setData(Qt.ItemDataRole.UserRole, entry["id"])
+        item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+        item.setCheckState(Qt.CheckState.Checked if entry["id"] in selected else Qt.CheckState.Unchecked)
+        listing.addItem(item)
+
+    def filter_rows(*_args) -> None:
+        query = search_var.get().casefold().strip()
+        for row in range(listing.count()):
+            item = listing.item(row)
+            item.setHidden(bool(query) and query not in item.text().casefold())
+    search_var.trace_add("write", filter_rows)
+
+    def save() -> None:
+        chosen = [listing.item(row).data(Qt.ItemDataRole.UserRole) for row in range(listing.count())
+                  if listing.item(row).checkState() == Qt.CheckState.Checked]
+        callback(preserved + chosen)
+        window.destroy()
+
+    buttons = QHBoxLayout()
+    buttons.addStretch(1)
+    buttons.addWidget(Button("取消", window.destroy))
+    buttons.addWidget(Button("保存", save, "Primary.TButton"))
+    window.body.addWidget(search)
+    window.body.addWidget(listing, 1)
+    window.body.addLayout(buttons)
+    window.show()
+    return window
+
+
 class QtDialogsMixin:
     window: QWidget
 
@@ -230,7 +279,7 @@ class QtDialogsMixin:
         window.resize(1400, 900)
         window.minsize(820, 560)
         detached = QtBreedingRouteView(
-            colors=legacy.UI_COLORS,
+            colors=PIXEL_UI_COLORS,
             font_family=self.ui_font[0],
             on_step_activate=self._activate_plan_step_number,
             on_step_select=self._select_plan_step_number,
@@ -438,8 +487,8 @@ class QtDialogsMixin:
         for column, heading, width in zip(columns, ("重复组", "精灵", "性别", "性格", "个体值", "技能", "记录 A", "记录 B"), (62, 96, 52, 62, 126, 240, 190, 190)):
             tree.heading(column, text=heading)
             tree.column(column, width=width)
-        tree.tag_configure("duplicate_odd", background=legacy.UI_COLORS["warning_soft"], foreground=legacy.UI_COLORS["warning_text"])
-        tree.tag_configure("duplicate_even", background=legacy.UI_COLORS["accent_soft"], foreground=legacy.UI_COLORS["ink_blue"])
+        tree.tag_configure("duplicate_odd", background=PIXEL_UI_COLORS["warning_soft"], foreground=PIXEL_UI_COLORS["warning_text"])
+        tree.tag_configure("duplicate_even", background=PIXEL_UI_COLORS["accent_soft"], foreground=PIXEL_UI_COLORS["ink_blue"])
         gender_names = {"F": "母", "M": "公", "N": "无性别"}
         pair_records: dict[str, tuple[str, str]] = {}
         for pair_index, (group_index, left, right) in enumerate(pairs, start=1):
@@ -473,50 +522,7 @@ class QtDialogsMixin:
         self.account_order_dialog = QtAccountOrderDialog(self._new_child_window(), accounts, self.reorder_inventory, self._save_account_deletions)
 
     def _choose_particles(self, selected, callback):
-        """Qt version of cosmetic_views.choose_particles: searchable multi-select with icons."""
-        import cosmetic_views
-
-        window = self._new_child_window()
-        window.title("选择粒子")
-        window.resize(580, 570)
-        window.minsize(420, 360)
-        entries = [entry for entry in cosmetic_views.particle_catalog() if not entry["intrinsic"]]
-        known = {entry["id"] for entry in entries}
-        preserved = [value for value in selected if value not in known]
-        search_var = StringVar()
-        search = Entry(search_var)
-        search.setPlaceholderText("搜索粒子中文或英文名")
-        listing = QListWidget()
-        listing.setIconSize(QPixmap(32, 32).size())
-        data_dir = legacy.BASE_DIR / "data"
-        for entry in entries:
-            item = QListWidgetItem(QIcon(str(data_dir / entry["icon"])), f"{entry['name']}  /  {entry['english_name']}")
-            item.setData(Qt.ItemDataRole.UserRole, entry["id"])
-            item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
-            item.setCheckState(Qt.CheckState.Checked if entry["id"] in selected else Qt.CheckState.Unchecked)
-            listing.addItem(item)
-
-        def filter_rows(*_args) -> None:
-            query = search_var.get().casefold().strip()
-            for row in range(listing.count()):
-                item = listing.item(row)
-                item.setHidden(bool(query) and query not in item.text().casefold())
-        search_var.trace_add("write", filter_rows)
-
-        def save() -> None:
-            chosen = [listing.item(row).data(Qt.ItemDataRole.UserRole) for row in range(listing.count())
-                      if listing.item(row).checkState() == Qt.CheckState.Checked]
-            callback(preserved + chosen)
-            window.destroy()
-
-        buttons = QHBoxLayout()
-        buttons.addStretch(1)
-        buttons.addWidget(Button("取消", window.destroy))
-        buttons.addWidget(Button("保存", save, "Primary.TButton"))
-        window.body.addWidget(search)
-        window.body.addWidget(listing, 1)
-        window.body.addLayout(buttons)
-        return window
+        return open_particle_picker(self.window, selected, callback)
 
     def _edit_current_particles(self):
         def save(values):
@@ -573,7 +579,7 @@ class QtDialogsMixin:
             self.roi,
             self._apply_zoom_roi,
             on_close=self._on_preview_zoom_closed,
-            background=legacy.UI_COLORS["preview"],
+            background=PIXEL_UI_COLORS["preview"],
         )
         return "break"
 

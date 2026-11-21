@@ -42,6 +42,36 @@ COLORS = {
     "money": "#F8E070",
 }
 
+PIXEL_UI_COLORS = {
+    "app_bg": COLORS["app_bg"],
+    "surface": COLORS["surface"],
+    "surface_alt": "#ECF6F0",
+    "ink": COLORS["ink"],
+    "ink_blue": COLORS["ink_blue"],
+    "muted": COLORS["muted"],
+    "border": COLORS["border"],
+    "border_blue": COLORS["ring"],
+    "accent": COLORS["accent"],
+    "accent_hover": COLORS["title_bar"],
+    "action": "#4078C8",
+    "action_hover": "#2858A8",
+    "accent_soft": COLORS["info_soft"],
+    "selected": COLORS["selected"],
+    "teal": "#4078C8",
+    "teal_soft": COLORS["info_soft"],
+    "success": "#389858",
+    "success_text": COLORS["success_text"],
+    "success_soft": COLORS["success_soft"],
+    "warning": "#D88818",
+    "warning_text": COLORS["warning_text"],
+    "warning_soft": COLORS["warning_soft"],
+    "danger": COLORS["title_bar"],
+    "danger_text": COLORS["danger_text"],
+    "danger_soft": COLORS["danger_soft"],
+    "disabled": COLORS["disabled"],
+    "preview": "#1C2430",
+}
+
 
 def _window(rings: tuple[str, ...], fill: str, unit: int = 2) -> Image.Image:
     size = (2 * len(rings) + 2) * unit
@@ -162,6 +192,14 @@ QLabel#CostTitle {{ color: {c['ink_blue']}; }}
 QLabel#CostTotal {{ font-size: 24px; color: #1D4ED8; }}
 QLabel#CostCash {{ color: {c['ink_blue']}; }}
 QLabel#CostPending {{ color: {c['warning_text']}; }}
+QLabel#PageHeading {{ font-size: 24px; color: {c['ink_blue']}; }}
+QLabel#AlphaName {{ font-size: 24px; color: {c['ink_blue']}; }}
+QToolButton#PortraitButton {{ {image('button', 4)} padding: 6px; }}
+QToolButton#PortraitButton:hover {{ border-image: {url('button_hover')} 4 4 4 4 stretch stretch; }}
+QToolButton#PortraitButton:pressed {{ border-image: {url('button_pressed')} 4 4 4 4 stretch stretch; }}
+QToolButton#PortraitButton:disabled {{ border-image: {url('button_disabled')} 4 4 4 4 stretch stretch; color: {c['disabled']}; }}
+QFrame#SlotCard {{ background: {c['surface']}; border: 2px solid {c['border']}; }}
+QFrame#SlotCard QLabel {{ background: transparent; }}
 QLineEdit, QComboBox, QSpinBox, QPlainTextEdit, QTextEdit {{
   background: #FFFFFF; border: 2px solid {c['frame']}; padding: 3px 6px;
   selection-background-color: {c['selected']}; selection-color: {c['ink']};

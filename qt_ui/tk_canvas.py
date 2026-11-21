@@ -11,7 +11,7 @@ from typing import Any, Callable, Iterable
 
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QBrush, QColor, QFont, QPainterPath, QPen, QPixmap
-from PySide6.QtWidgets import QFrame, QGraphicsItem, QGraphicsPathItem, QGraphicsPixmapItem, QGraphicsRectItem, QGraphicsScene, QGraphicsTextItem, QGraphicsView
+from PySide6.QtWidgets import QFrame, QGraphicsEllipseItem, QGraphicsItem, QGraphicsPathItem, QGraphicsPixmapItem, QGraphicsRectItem, QGraphicsScene, QGraphicsTextItem, QGraphicsView
 
 KEY_NAMES = {
     Qt.Key.Key_Return: "<Return>", Qt.Key.Key_Enter: "<Return>", Qt.Key.Key_Space: "<space>",
@@ -198,6 +198,10 @@ class Canvas(QGraphicsView):
         super().resizeEvent(qt_event)
         self._fire(("<Configure>",), _event(width=self.viewport().width(), height=self.viewport().height(), widget=self))
 
+    def leaveEvent(self, qt_event) -> None:
+        super().leaveEvent(qt_event)
+        self._fire(("<Leave>",), _event(widget=self))
+
     # ---- items ----
     def _add(self, item: QGraphicsItem, tags) -> int:
         item_id = next(self._ids)
@@ -220,6 +224,13 @@ class Canvas(QGraphicsView):
 
     def create_rectangle(self, x1, y1, x2, y2, outline: str = "#000000", width: float = 1, fill: str = "", dash=None, tags=(), **_kwargs) -> int:
         item = QGraphicsRectItem(QRectF(min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)))
+        item.setPen(self._pen(outline, width, dash))
+        item.setBrush(QBrush(QColor(fill)) if fill else QBrush(Qt.BrushStyle.NoBrush))
+        self._scene.addItem(item)
+        return self._add(item, tags)
+
+    def create_oval(self, x1, y1, x2, y2, outline: str = "#000000", width: float = 1, fill: str = "", dash=None, tags=(), **_kwargs) -> int:
+        item = QGraphicsEllipseItem(QRectF(min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)))
         item.setPen(self._pen(outline, width, dash))
         item.setBrush(QBrush(QColor(fill)) if fill else QBrush(Qt.BrushStyle.NoBrush))
         self._scene.addItem(item)

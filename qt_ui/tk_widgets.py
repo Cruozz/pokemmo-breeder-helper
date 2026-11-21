@@ -10,11 +10,13 @@ from typing import Any, Callable, Iterable
 import itertools
 from types import SimpleNamespace
 
-from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QColor, QImage, QPen, QPixmap
-from PySide6.QtWidgets import QAbstractItemView, QCheckBox, QComboBox, QFrame, QGraphicsScene, QGraphicsView, QLabel, QLineEdit, QListWidget, QPlainTextEdit, QProgressBar, QPushButton, QTreeWidget, QTreeWidgetItem, QWidget
+from PySide6.QtCore import QRectF, QSize, Qt
+from PySide6.QtGui import QColor, QIcon, QImage, QPen, QPixmap
+from PySide6.QtWidgets import QAbstractItemView, QCheckBox, QComboBox, QFrame, QGraphicsScene, QGraphicsView, QLabel, QLineEdit, QListWidget, QPlainTextEdit, QProgressBar, QPushButton, QTabWidget, QTreeWidget, QTreeWidgetItem, QWidget
 
 from .compat import Var
+
+_MISSING = object()
 
 STYLE_VARIANTS = {"Primary.TButton": "primary", "Teal.TButton": "blue", "Danger.TButton": "danger"}
 LABEL_STYLES = {
@@ -67,6 +69,15 @@ class TkGeometry:
     def winfo_exists(self) -> bool:
         return True
 
+    def winfo_viewable(self) -> bool:
+        return self.isVisible()
+
+    def winfo_toplevel(self):
+        return self.window()
+
+    def __str__(self) -> str:
+        return f"{type(self).__name__}#{id(self)}"
+
     def focus(self) -> None:
         self.setFocus()
 
@@ -114,8 +125,14 @@ class Label(TkGeometry, QLabel):
         self.configure(style=style)
 
     def configure(self, **kwargs: Any) -> None:
-        if "text" in kwargs:
-            self.setText(str(kwargs["text"]))
+        image = kwargs.get("image", _MISSING)
+        if image is not _MISSING and image not in ("", None) and hasattr(image, "pixmap"):
+            self.setPixmap(image.pixmap)
+        else:
+            if image is not _MISSING:
+                self.setPixmap(QPixmap())
+            if "text" in kwargs:
+                self.setText(str(kwargs["text"]))
         if "style" in kwargs:
             self.setProperty("tone", LABEL_STYLES.get(kwargs["style"] or "", ""))
             self.style().unpolish(self)
@@ -139,6 +156,13 @@ class Button(TkGeometry, QPushButton):
     def configure(self, **kwargs: Any) -> None:
         if "text" in kwargs:
             self.setText(str(kwargs["text"]))
+        if "image" in kwargs:
+            image = kwargs["image"]
+            if image not in ("", None) and hasattr(image, "pixmap"):
+                self.setIcon(QIcon(image.pixmap))
+                self.setIconSize(QSize(image.pixmap.width(), image.pixmap.height()))
+            else:
+                self.setIcon(QIcon())
         if "state" in kwargs:
             self.setEnabled(str(kwargs["state"]) != "disabled")
         if "command" in kwargs:
@@ -149,6 +173,14 @@ class Button(TkGeometry, QPushButton):
             self.style().polish(self)
 
     config = configure
+
+    def instate(self, states) -> bool:
+        for state in states or ():
+            if state == "disabled" and self.isEnabled():
+                return False
+            if state == "!disabled" and not self.isEnabled():
+                return False
+        return True
 
     def cget(self, key: str) -> Any:
         if key == "text":
@@ -268,14 +300,29 @@ class Treeview(TkGeometry, QTreeWidget):
         self._ids = itertools.count(1)
         self._tags: dict[str, tuple[QColor | None, QColor | None]] = {}
         self._alignments: dict[int, Qt.AlignmentFlag] = {}
+        self._heading_commands: dict[int, Callable] = {}
         self._handlers: dict[str, list[Callable]] = {}
         self.setColumnCount(len(self._columns))
         self.setRootIsDecorated(False)
         self.setUniformRowHeights(True)
         self.setAlternatingRowColors(True)
+        self.header().setSectionsClickable(True)
+        self.header().sectionClicked.connect(self._on_header_clicked)
         self.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection if selectmode == "extended" else QAbstractItemView.SelectionMode.SingleSelection)
         self.itemSelectionChanged.connect(lambda: self._emit("<<TreeviewSelect>>"))
         self.itemDoubleClicked.connect(lambda *_: self._emit("<Double-Button-1>"))
+
+    def _on_header_clicked(self, section: int) -> None:
+        command = self._heading_commands.get(section)
+        if callable(command):
+            command()
+
+    def keyPressEvent(self, event) -> None:
+        if event.modifiers() & Qt.KeyboardModifier.ControlModifier and event.key() == Qt.Key.Key_A:
+            if "<Control-a>" in self._handlers:
+                self._emit("<Control-a>")
+                return
+        super().keyPressEvent(event)
 
     def bind(self, sequence: str, callback: Callable, add: str | None = None) -> None:
         self._handlers.setdefault(sequence, []).append(callback)
@@ -284,8 +331,12 @@ class Treeview(TkGeometry, QTreeWidget):
         for callback in self._handlers.get(sequence, []):
             callback(None)
 
-    def heading(self, column: str, text: str = "", **_kwargs) -> None:
-        self.headerItem().setText(self._columns.index(column), text)
+    def heading(self, column: str, text: str | None = None, command: Callable | None = None, **_kwargs) -> None:
+        index = self._columns.index(column)
+        if text is not None:
+            self.headerItem().setText(index, text)
+        if command is not None:
+            self._heading_commands[index] = command
 
     def column(self, column: str, width: int | None = None, anchor: str | None = None, **_kwargs) -> None:
         index = self._columns.index(column)
@@ -321,10 +372,18 @@ class Treeview(TkGeometry, QTreeWidget):
         return iid
 
     def delete(self, *iids: str) -> None:
-        for iid in iids:
-            item = self._items.pop(str(iid), None)
-            if item is not None:
-                self.takeTopLevelItem(self.indexOfTopLevelItem(item))
+        self.blockSignals(True)
+        try:
+            if len(iids) == self.topLevelItemCount() and len(iids) == len(self._items):
+                self.clear()
+                self._items.clear()
+                return
+            for iid in iids:
+                item = self._items.pop(str(iid), None)
+                if item is not None:
+                    self.takeTopLevelItem(self.indexOfTopLevelItem(item))
+        finally:
+            self.blockSignals(False)
 
     def get_children(self, _item: str = "") -> tuple[str, ...]:
         return tuple(self.topLevelItem(index).data(0, Qt.ItemDataRole.UserRole) for index in range(self.topLevelItemCount()))
@@ -382,6 +441,14 @@ class Treeview(TkGeometry, QTreeWidget):
         return None
 
     config = configure
+
+    def yview(self) -> tuple[float, float]:
+        bar = self.verticalScrollBar()
+        total = bar.maximum() - bar.minimum() + bar.pageStep()
+        if total <= 0:
+            return (0.0, 1.0)
+        first = (bar.value() - bar.minimum()) / total
+        return (first, min(1.0, first + bar.pageStep() / total))
 
     def yview_moveto(self, fraction: float) -> None:
         bar = self.verticalScrollBar()
@@ -655,6 +722,10 @@ class Text(TkGeometry, QPlainTextEdit):
     def see(self, _index) -> None:
         self.ensureCursorVisible()
 
+    def yview_moveto(self, fraction: float) -> None:
+        bar = self.verticalScrollBar()
+        bar.setValue(int(bar.minimum() + (bar.maximum() - bar.minimum()) * float(fraction)))
+
     def configure(self, **kwargs: Any) -> None:
         if "state" in kwargs:
             self.setReadOnly(str(kwargs["state"]) == "disabled")
@@ -751,3 +822,37 @@ class Progressbar(TkGeometry, QProgressBar):
         return None
 
     config = configure
+
+
+class Notebook(TkGeometry, QTabWidget):
+    """ttk.Notebook subset: add/select/bind(<<NotebookTabChanged>>) on top of QTabWidget."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._handlers: dict[str, list[Callable]] = {}
+        self.currentChanged.connect(lambda _index: self._emit("<<NotebookTabChanged>>"))
+
+    def add(self, widget: QWidget, text: str = "", **_kwargs) -> None:
+        self.addTab(widget, text)
+
+    def select(self, tab=None):
+        if tab is None:
+            current = self.currentWidget()
+            return str(current) if current is not None else ""
+        if isinstance(tab, int):
+            self.setCurrentIndex(tab)
+        elif isinstance(tab, QWidget):
+            self.setCurrentWidget(tab)
+        else:
+            for index in range(self.count()):
+                if str(self.widget(index)) == str(tab):
+                    self.setCurrentIndex(index)
+                    break
+        return str(self.currentWidget()) if self.currentWidget() is not None else ""
+
+    def bind(self, sequence: str, callback: Callable, add: str | None = None) -> None:
+        self._handlers.setdefault(sequence, []).append(callback)
+
+    def _emit(self, sequence: str) -> None:
+        for callback in list(self._handlers.get(sequence, ())):
+            callback(None)

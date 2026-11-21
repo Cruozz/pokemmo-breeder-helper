@@ -5,9 +5,11 @@ Import order matters: ``tk_shim.install()`` must run before ``app`` is imported 
 """
 from __future__ import annotations
 
-from PySide6.QtCore import QStringListModel, Qt
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QButtonGroup, QCompleter, QFrame, QGridLayout, QHBoxLayout, QMainWindow, QMenu, QPushButton, QScrollArea, QSplitter, QStackedWidget, QVBoxLayout, QWidget
+from types import SimpleNamespace
+
+from PySide6.QtCore import QEvent, QObject, QStringListModel, Qt
+from PySide6.QtGui import QKeySequence, QPixmap, QShortcut
+from PySide6.QtWidgets import QAbstractItemView, QApplication, QButtonGroup, QComboBox, QCompleter, QFrame, QGridLayout, QHBoxLayout, QLineEdit, QMainWindow, QMenu, QPlainTextEdit, QPushButton, QScrollArea, QSpinBox, QSplitter, QStackedWidget, QTextEdit, QVBoxLayout, QWidget
 
 from . import tk_shim
 
@@ -17,7 +19,7 @@ import app as legacy  # noqa: E402  (after the shim on purpose)
 
 from . import compat  # noqa: E402
 from .app_dialogs import QtDialogsMixin  # noqa: E402
-from .theme import ASSET_DIR  # noqa: E402
+from .theme import ASSET_DIR, PIXEL_UI_COLORS  # noqa: E402
 from .tk_canvas import Canvas  # noqa: E402
 from .route_views import QtBreedingRouteView  # noqa: E402
 from .tk_widgets import Button, Checkbutton, Combobox, Entry, Frame, Label, Listbox, Progressbar, Spinbox, Text, Treeview  # noqa: E402
@@ -26,8 +28,38 @@ from .widgets import window_frame  # noqa: E402
 WORKSPACES = (("scan", "扫描素材"), ("inventory", "素材库存"), ("planner", "孵蛋规划"))
 
 
+class _BatchShortcutGate(QObject):
+    """Lets normal inputs keep Return/Space unless continuous batch capture should consume the key."""
+
+    def __init__(self, app: "QtApp") -> None:
+        super().__init__(app.window)
+        self.app = app
+
+    def eventFilter(self, watched, event) -> bool:
+        if event.type() != QEvent.Type.ShortcutOverride or not isinstance(watched, QWidget):
+            return False
+        if watched.window() is not self.app.window:
+            return False
+        key = event.key()
+        if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            if not self.app._should_consume_batch_enter(watched):
+                event.accept()
+                return True
+        elif key == Qt.Key.Key_Space:
+            if not self.app._should_consume_batch_space(watched):
+                event.accept()
+                return True
+        elif key == Qt.Key.Key_F8:
+            if not self.app.batch_running:
+                event.accept()
+                return True
+        return False
+
+
 class QtMainWindow(QMainWindow):
     close_handler = None
+    withdraw = QMainWindow.hide
+    deiconify = QMainWindow.showNormal
 
     def closeEvent(self, event) -> None:
         if self.close_handler is not None:
@@ -61,6 +93,15 @@ class QtApp(QtDialogsMixin, legacy.App):
     def _layout_workspace_nav(self, _event=None) -> None:
         return None
 
+    def _set_compact_scan_view(self, view: str) -> None:
+        self.compact_scan_view = "preview" if view == "preview" else "result"
+        self._update_compact_view_buttons()
+        pane = getattr(self, "main_pane", None)
+        if pane is not None and pane.count() == 2:
+            total = max(200, sum(pane.sizes()) or pane.width())
+            pane.setSizes([int(total * 0.65), int(total * 0.35)] if self.compact_scan_view == "preview"
+                          else [int(total * 0.42), int(total * 0.58)])
+
     def build_ui(self) -> None:
         self._configure_styles()
         root = QWidget(objectName="AppBackground")
@@ -72,12 +113,89 @@ class QtApp(QtDialogsMixin, legacy.App):
         layout.addWidget(self.workspace_stack, 1)
         self.window.setCentralWidget(root)
         self.workspace_pages: dict[str, int] = {}
+        self.guide_workspace = None
+        self.live_workspace = None
+        self.parallel_workspace = None
         self._build_scan_workspace()
         self._build_inventory_workspace()
         self._build_planner_workspace()
         self._build_author_workspace()
+        self._install_batch_shortcuts()
         self.workspace_mode_var.trace_add("write", lambda *_: self._sync_workspace())
         self._sync_workspace()
+
+    def _install_batch_shortcuts(self) -> None:
+        self._shortcut_gate = _BatchShortcutGate(self)
+        qapp = QApplication.instance()
+        if qapp is not None:
+            qapp.installEventFilter(self._shortcut_gate)
+        self.batch_shortcuts = [
+            self._bind_window_shortcut(Qt.Key.Key_Return, self._on_qt_batch_enter),
+            self._bind_window_shortcut(Qt.Key.Key_Enter, self._on_qt_batch_enter),
+            self._bind_window_shortcut(Qt.Key.Key_Space, self._on_qt_batch_space),
+            self._bind_window_shortcut(Qt.Key.Key_F8, self._handle_batch_retry_hotkey),
+        ]
+
+    def _bind_window_shortcut(self, key, callback) -> QShortcut:
+        shortcut = QShortcut(QKeySequence(key), self.window)
+        shortcut.setContext(Qt.ShortcutContext.WindowShortcut)
+        shortcut.activated.connect(callback)
+        return shortcut
+
+    @staticmethod
+    def _is_widget_inside(widget: QWidget | None, container: QWidget | None) -> bool:
+        if widget is None or container is None:
+            return False
+        current = widget
+        while current is not None:
+            if current is container:
+                return True
+            current = current.parentWidget()
+        return False
+
+    @staticmethod
+    def _is_editable_focus(widget: QWidget | None) -> bool:
+        if widget is None:
+            return False
+        return isinstance(widget, (QLineEdit, QPlainTextEdit, QTextEdit, QComboBox, QSpinBox, QAbstractItemView))
+
+    def _should_consume_batch_enter(self, focus: QWidget | None) -> bool:
+        if getattr(self, "scan_method", "continuous") == "bulk":
+            return False
+        if self.workspace_mode_var.get() in {*legacy.PAGE_TITLES.values(), legacy.GUIDE_TITLE}:
+            return False
+        if not self.batch_running:
+            return False
+        combo = getattr(self, "ocr_species_combo", None)
+        if combo is not None and (self._is_widget_inside(focus, combo) or combo.view().isVisible()):
+            return False
+        return True
+
+    def _should_consume_batch_space(self, focus: QWidget | None) -> bool:
+        if not self._can_skip_batch_location():
+            return False
+        return not self._is_editable_focus(focus)
+
+    def _on_qt_batch_enter(self) -> None:
+        focus = QApplication.focusWidget()
+        if self._should_consume_batch_enter(focus):
+            self._handle_batch_enter(SimpleNamespace(widget=focus))
+
+    def _on_qt_batch_space(self) -> None:
+        focus = QApplication.focusWidget()
+        if self._should_consume_batch_space(focus):
+            self._handle_batch_space(SimpleNamespace(widget=focus))
+
+    def close(self) -> None:
+        qapp = QApplication.instance()
+        gate = getattr(self, "_shortcut_gate", None)
+        if qapp is not None and gate is not None:
+            qapp.removeEventFilter(gate)
+        for name in ("live_workspace", "guide_workspace"):
+            workspace = getattr(self, name, None)
+            if workspace is not None:
+                workspace.destroy()
+        super().close()
 
     def _build_title_bar(self) -> QWidget:
         bar = QWidget(objectName="TitleBar")
@@ -132,22 +250,92 @@ class QtApp(QtDialogsMixin, legacy.App):
         key = key or next((mode for mode, title in self.reference_labels.items() if title == label), "scan")
         for mode, button in self.nav_buttons.items():
             button.setChecked(mode == key or (mode == "reference" and key in self.reference_labels))
+
+        if key == "scan":
+            if getattr(self, "scan_method", "continuous") == "bulk":
+                if self.bulk_workspace is None:
+                    from .bulk_workspace import QtBulkCaptureWorkspace
+
+                    self.bulk_workspace = QtBulkCaptureWorkspace(
+                        self.scan_method_stack,
+                        directory=legacy.data_dir() / "bulk-capture",
+                        accounts=self.accounts,
+                        get_processor=self._get_bulk_processor,
+                        inference_lock=self.ocr_inference_lock,
+                        on_import=self._import_bulk_result,
+                        get_inventory=lambda: self.inventory,
+                        on_update=self._patch_bulk_inventory,
+                        on_refresh=self._refresh_bulk_inventory,
+                    )
+                    self.scan_method_stack.addWidget(self.bulk_workspace)
+                if getattr(self, "applied_workspace_mode", "") != "bulk":
+                    self.bulk_workspace.account_combo.configure(values=self.accounts or ["主账号"])
+                    self.bulk_workspace.sync_inventory()
+                self.scan_method_stack.setCurrentWidget(self.bulk_workspace)
+                self.applied_workspace_mode = "bulk"
+            else:
+                self.scan_method_stack.setCurrentWidget(self.continuous_scan_view)
+                self.applied_workspace_mode = "scan"
+            self.workspace_stack.setCurrentIndex(self.workspace_pages["scan"])
+            return
+
+        if key == "live":
+            if self.live_workspace is None:
+                from .live_workspace import QtLiveWorkspace
+
+                self.live_workspace = QtLiveWorkspace(self.window)
+                self._add_workspace("live", self.live_workspace)
+            self.workspace_stack.setCurrentIndex(self.workspace_pages["live"])
+            self.applied_workspace_mode = "live"
+            return
+
+        if key == "parallel":
+            if self.parallel_workspace is None:
+                from .parallel_workspace import QtParallelGuideWorkspace
+
+                self.parallel_workspace = QtParallelGuideWorkspace(self.window)
+                self._add_workspace("parallel", self.parallel_workspace)
+            self.workspace_stack.setCurrentIndex(self.workspace_pages["parallel"])
+            self.applied_workspace_mode = "parallel"
+            return
+
+        if key in legacy.PAGE_TITLES:
+            if self.guide_workspace is None:
+                from .guide_workspace import QtGuideWorkspace
+
+                self.guide_workspace = QtGuideWorkspace(self.window, self._navigate_guide)
+                self._add_workspace("guide", self.guide_workspace)
+            self.workspace_stack.setCurrentIndex(self.workspace_pages["guide"])
+            if getattr(self, "applied_workspace_mode", "") != key:
+                self.guide_workspace.show(key)
+            self.applied_workspace_mode = key
+            return
+
         if key in self.workspace_pages:
             self.workspace_stack.setCurrentIndex(self.workspace_pages[key])
+            self.applied_workspace_mode = key
 
     # ---- scan workspace ----
     def _build_scan_workspace(self) -> None:
-        page = QWidget()
-        column = QVBoxLayout(page)
-        column.setContentsMargins(12, 8, 12, 12)
-        column.setSpacing(8)
+        shell = QWidget()
+        shell_col = QVBoxLayout(shell)
+        shell_col.setContentsMargins(12, 8, 12, 8)
+        shell_col.setSpacing(8)
         methods = QHBoxLayout()
         self.continuous_method_button = Button("连续识别（逐只）", lambda: self._set_scan_method("continuous"), "Primary.TButton")
         self.bulk_method_button = Button("批量识别（整批）", lambda: self._set_scan_method("bulk"))
         methods.addWidget(self.continuous_method_button)
         methods.addWidget(self.bulk_method_button)
         methods.addStretch(1)
-        column.addLayout(methods)
+        shell_col.addLayout(methods)
+
+        self.scan_method_stack = QStackedWidget()
+        shell_col.addWidget(self.scan_method_stack, 1)
+
+        page = QWidget()
+        column = QVBoxLayout(page)
+        column.setContentsMargins(0, 0, 0, 4)
+        column.setSpacing(8)
         column.addWidget(self._build_scan_status())
         column.addWidget(self._build_scan_controls())
         self.main_pane = QSplitter(Qt.Orientation.Horizontal)
@@ -157,8 +345,10 @@ class QtApp(QtDialogsMixin, legacy.App):
         self.main_pane.setStretchFactor(0, 5)
         self.main_pane.setStretchFactor(1, 4)
         column.addWidget(self.main_pane, 1)
-        page.setMinimumHeight(720)
-        self._add_workspace("scan", self._scrollable(page))
+        page.setMinimumHeight(700)
+        self.continuous_scan_view = self._scrollable(page)
+        self.scan_method_stack.addWidget(self.continuous_scan_view)
+        self._add_workspace("scan", shell)
 
     def _build_scan_status(self) -> QWidget:
         self.status_label = Label(textvariable=self.status_var, style="StatusInfo.TLabel", wrap=True)
@@ -280,7 +470,7 @@ class QtApp(QtDialogsMixin, legacy.App):
             header.addWidget(Button(text, command))
         header.addStretch(1)
         header.addWidget(Button("弹出预览", self.open_preview_zoom))
-        self.canvas = Canvas(background=legacy.UI_COLORS.get("preview", "#1C2430"))
+        self.canvas = Canvas(background=PIXEL_UI_COLORS["preview"])
         self.canvas.setMinimumSize(220, 180)
         self.canvas.bind("<MouseWheel>", lambda e: (self.canvas.yview_scroll(-1 if e.delta > 0 else 1, "units"), "break")[1])
         self.canvas.bind("<ButtonPress-1>", self.start_roi)
@@ -483,8 +673,8 @@ class QtApp(QtDialogsMixin, legacy.App):
         for column, heading, width in zip(columns, headings, widths):
             self.inventory_tree.heading(column, text=heading)
             self.inventory_tree.column(column, width=width)
-        self.inventory_tree.tag_configure("pending", background=legacy.UI_COLORS["warning_soft"], foreground=legacy.UI_COLORS["warning_text"])
-        self.inventory_tree.tag_configure("verified", background=legacy.UI_COLORS["surface"], foreground=legacy.UI_COLORS["ink"])
+        self.inventory_tree.tag_configure("pending", background=PIXEL_UI_COLORS["warning_soft"], foreground=PIXEL_UI_COLORS["warning_text"])
+        self.inventory_tree.tag_configure("verified", background=PIXEL_UI_COLORS["surface"], foreground=PIXEL_UI_COLORS["ink"])
         self.inventory_tree.bind("<Double-Button-1>", self.edit_inventory_selected)
         self.inventory_tree.bind("<<TreeviewSelect>>", self._on_inventory_selection_changed)
         table = window_frame("素材库存", self.inventory_tree)
@@ -646,7 +836,7 @@ class QtApp(QtDialogsMixin, legacy.App):
         self.plan_route_summary = window_frame("", self.plan_summary_label, self.plan_purchase_label, self.plan_exclusion_frame)
 
         self.plan_map = QtBreedingRouteView(
-            colors=legacy.UI_COLORS,
+            colors=PIXEL_UI_COLORS,
             font_family=self.ui_font[0],
             on_step_activate=self._activate_plan_step_number,
             on_step_select=self._select_plan_step_number,

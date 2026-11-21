@@ -193,6 +193,11 @@ class RootAdapter(Scheduler):
         self.window.raise_()
         self.window.activateWindow()
 
+    def focus_set(self) -> None:
+        self.window.setFocus()
+
+    focus = focus_set
+
     def withdraw(self) -> None:
         self.window.hide()
 
