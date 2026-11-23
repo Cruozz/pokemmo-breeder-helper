@@ -17,6 +17,7 @@ from mind_map import StringVar
 
 from .compat import Scheduler
 from .route_map import PixelRouteMapMixin
+from .route_steps import KanbanTextStepsMixin
 from .tk_canvas import Canvas
 from .tk_widgets import Button, Frame, Label
 from .widgets import FlowLayout
@@ -145,18 +146,21 @@ class QtBreedingMindMap(_TkHost, PixelRouteMapMixin, _StopInit, mind_map.Breedin
         self.render(center=True)
 
 
-class QtBreedingTextSteps(_TkHost, _StopInit, route_view.BreedingTextSteps):
+class QtBreedingTextSteps(_TkHost, KanbanTextStepsMixin, _StopInit, route_view.BreedingTextSteps):
     def destroy(self) -> None:
         if self._draw_after is not None:
             self.after_cancel(self._draw_after)
             self._draw_after = None
         self.deleteLater()
 
-    def __init__(self, parent=None, *, colors, font_family, pokemon_photo, on_step_select=None) -> None:
+    def __init__(self, parent=None, *, colors, font_family, pokemon_photo, item_photo=None,
+                 on_step_select=None, on_step_activate=None) -> None:
         _TkHost.__init__(self)
         self.colors, self.font_family = colors, font_family
         self.pokemon_photo = pokemon_photo
+        self.item_photo = item_photo
         self.on_step_select = on_step_select
+        self.on_step_activate = on_step_activate
         self.root_node = None
         self.steps = []
         self.selected_key = ""
@@ -165,7 +169,11 @@ class QtBreedingTextSteps(_TkHost, _StopInit, route_view.BreedingTextSteps):
         self._layouts = []
         self._starts = []
         self._height = 1
-        self.canvas = Canvas(background=colors["surface_alt"])
+        self._lanes = []
+        self._card_rects = {}
+        self._key_nodes = {}
+        self._result_rect = None
+        self.canvas = Canvas(background="#FFF6E9")
         self.scrollbar = _NullScrollbar()
         self.canvas.configure(yscrollcommand=self._scrolled)
         column = QVBoxLayout(self)
@@ -201,7 +209,9 @@ class QtBreedingRouteView(_TkHost, _StopInit, route_view.BreedingRouteView):
         bar.addStretch(1)
         self.map = QtBreedingMindMap(**map_options)
         self.text = QtBreedingTextSteps(colors=map_options["colors"], font_family=map_options["font_family"],
-                                        pokemon_photo=self.map._pokemon_photo, on_step_select=map_options.get("on_step_select"))
+                                        pokemon_photo=self.map._pokemon_photo, item_photo=self.map._item_photo,
+                                        on_step_select=map_options.get("on_step_select"),
+                                        on_step_activate=map_options.get("on_step_activate"))
         self._map_dirty = self._text_dirty = False
         column = QVBoxLayout(self)
         column.setContentsMargins(0, 0, 0, 0)

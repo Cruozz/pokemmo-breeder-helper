@@ -229,6 +229,15 @@ class Canvas(QGraphicsView):
         self._scene.addItem(item)
         return self._add(item, tags)
 
+    def create_round_rectangle(self, x1, y1, x2, y2, radius, outline: str = "#000000", width: float = 1, fill: str = "", dash=None, tags=(), **_kwargs) -> int:
+        path = QPainterPath()
+        path.addRoundedRect(QRectF(min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)), float(radius), float(radius))
+        item = QGraphicsPathItem(path)
+        item.setPen(self._pen(outline, width, dash))
+        item.setBrush(QBrush(QColor(fill)) if fill else QBrush(Qt.BrushStyle.NoBrush))
+        self._scene.addItem(item)
+        return self._add(item, tags)
+
     def create_oval(self, x1, y1, x2, y2, outline: str = "#000000", width: float = 1, fill: str = "", dash=None, tags=(), **_kwargs) -> int:
         item = QGraphicsEllipseItem(QRectF(min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)))
         item.setPen(self._pen(outline, width, dash))
