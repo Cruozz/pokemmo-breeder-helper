@@ -19,6 +19,7 @@ from .compat import Scheduler
 from .route_map import PixelRouteMapMixin
 from .tk_canvas import Canvas
 from .tk_widgets import Button, Frame, Label
+from .widgets import FlowLayout
 
 _scheduler = Scheduler()
 
@@ -85,8 +86,9 @@ class QtBreedingMindMap(_TkHost, PixelRouteMapMixin, _StopInit, mind_map.Breedin
         self._pokemon_photo_cache = {}
         self._item_photo_cache = {}
 
-        toolbar = QHBoxLayout()
-        toolbar.addWidget(Label("滚轮缩放 · 空白处拖动/中键拖动平移 · 单击看详情 · 勾选框核销 · 双击切换孵化中/展开来源", style="Muted.TLabel"), 1)
+        toolbar = FlowLayout()
+        toolbar.setSpacing(6)
+        toolbar.addWidget(Label("滚轮缩放 · 空白处拖动/中键拖动平移 · 单击看详情 · 勾选框核销 · 双击切换孵化中/展开来源", style="Muted.TLabel", wrap=True), 1)
         self._layout_buttons = {}
         for mode, text in (("horizontal", "横向树"), ("pyramid", "金字塔")):
             button = Button(text, lambda m=mode: self._choose_layout(m))
@@ -100,7 +102,8 @@ class QtBreedingMindMap(_TkHost, PixelRouteMapMixin, _StopInit, mind_map.Breedin
         toolbar.addWidget(Button("+", lambda: self.set_zoom(self.zoom + 0.1)))
         toolbar.addWidget(Button("100%", lambda: self.set_zoom(1.0)))
         toolbar.addWidget(Button("－", lambda: self.set_zoom(self.zoom - 0.1)))
-        legend = QHBoxLayout()
+        legend = FlowLayout()
+        legend.setSpacing(6)
         legend.addWidget(Label("左侧色条：", style="Muted.TLabel"))
         for text, color in (
             ("红＝母体主线", "#D84830"), ("紫＝性格手", "#8058C8"),
@@ -109,7 +112,7 @@ class QtBreedingMindMap(_TkHost, PixelRouteMapMixin, _StopInit, mind_map.Breedin
             swatch = Label(text)
             swatch.setStyleSheet(f"color: {color};")
             legend.addWidget(swatch)
-        legend.addWidget(Label("｜ 底色：蓝＝公 粉＝母 灰＝未定 ｜ 角标：绿勾＝已有/已完成 !＝可执行 …＝孵化中 ?＝待采购", style="Muted.TLabel"), 1)
+        legend.addWidget(Label("｜ 底色：蓝＝公 粉＝母 灰＝未定 ｜ 角标：绿勾＝已有/已完成 !＝可执行 …＝孵化中 ?＝待采购", style="Muted.TLabel", wrap=True), 1)
         self.detail_var = StringVar(value="单击节点可在这里查看未截断的完整信息。")
         self.detail_label = Label(textvariable=self.detail_var, style="Muted.TLabel", wrap=True)
         self.canvas = Canvas(background="#ECF6F0")

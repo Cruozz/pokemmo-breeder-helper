@@ -23,7 +23,7 @@ from .theme import ASSET_DIR, PIXEL_UI_COLORS  # noqa: E402
 from .tk_canvas import Canvas  # noqa: E402
 from .route_views import QtBreedingRouteView  # noqa: E402
 from .tk_widgets import Button, Checkbutton, Combobox, Entry, Frame, Label, Listbox, Progressbar, Spinbox, Text, Treeview  # noqa: E402
-from .widgets import window_frame  # noqa: E402
+from .widgets import FlowLayout, window_frame  # noqa: E402
 
 WORKSPACES = (("scan", "扫描素材"), ("inventory", "素材库存"), ("planner", "孵蛋规划"))
 
@@ -691,12 +691,12 @@ class QtApp(QtDialogsMixin, legacy.App):
     # ---- planner workspace ----
     def _bar(self, *widgets, stretch_index: int | None = None) -> Frame:
         frame = Frame()
-        row = QHBoxLayout(frame)
+        row = FlowLayout(frame)
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(6)
         for index, widget in enumerate(widgets):
             if widget is None:
-                row.addStretch(1)
+                row.addStretch()
             else:
                 row.addWidget(widget, 1 if index == stretch_index else 0)
         return frame

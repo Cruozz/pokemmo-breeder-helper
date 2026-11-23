@@ -17,7 +17,7 @@ from mind_map import MindMapNode, ROUTE_LABELS
 
 from .tk_canvas import qt_font
 
-CARD_W = 264
+CARD_W = 280
 CARD_H = 74
 MARGIN = 24
 TAB_H = 18
@@ -54,7 +54,6 @@ NATURE_BADGES = {
     "性格：锁定": "锁定",
 }
 
-IV_LETTERS = "HABCDS"
 IV_ANY = {"", "X", "-", "NONE", "任意"}
 
 
@@ -373,21 +372,23 @@ class PixelRouteMapMixin:
             if node.iv_text:
                 self._text(tx, center, text=node.iv_text, anchor="w",
                            fill="#283850", font=iv_font, tags=tags)
-            tx += s(24)
+                tx += self._fm(iv_font).horizontalAdvance(node.iv_text) + s(4)
             gap = s(2)
             tile_font = self._font(12, bold=True)
             tiles = []
-            for index, raw in enumerate(node.iv_values[:6]):
+            for raw in node.iv_values[:6]:
                 value = str(raw or "").strip().upper()
                 if value == "31":
-                    tiles.append(("#78C878", "#389858", IV_LETTERS[index], "#183818"))
+                    tiles.append(("#78C878", "#389858", "31", "#183818"))
                 elif value in IV_ANY:
-                    tiles.append(("#E4E4EA", "#C8C8D0", IV_LETTERS[index], "#A8A8B0"))
+                    tiles.append(("#E4E4EA", "#C8C8D0", "X", "#A8A8B0"))
                 else:
                     tiles.append(("#B8D0F8", "#4078C8", value[:2], "#183060"))
+            fm = self._fm(tile_font)
             tile_w = max(
                 s(16),
-                max(self._fm(tile_font).horizontalAdvance(label) for _f, _o, label, _c in tiles) + s(4),
+                max(fm.horizontalAdvance("31"),
+                    max(fm.horizontalAdvance(label) for _f, _o, label, _c in tiles)) + s(4),
             )
             for index, (fill, outline, label, color) in enumerate(tiles):
                 cell_x = tx + index * (tile_w + gap)
