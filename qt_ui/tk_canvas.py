@@ -248,9 +248,9 @@ class Canvas(QGraphicsView):
         self._scene.addItem(item)
         return self._add(item, tags)
 
-    def create_text(self, x, y, text: str = "", anchor: str = "center", width: float = 0, fill: str = "#000000", font=None, justify: str = "left", tags=(), **_kwargs) -> int:
+    def create_text(self, x, y, text: str = "", anchor: str = "center", width: float = 0, fill: str = "#000000", font=None, justify: str = "left", tags=(), margin: float = 0.0, **_kwargs) -> int:
         item = QGraphicsTextItem()
-        item.document().setDocumentMargin(0)
+        item.document().setDocumentMargin(float(margin))
         item.setFont(qt_font(font))
         item.setDefaultTextColor(QColor(fill or "#000000"))
         if width:
@@ -265,8 +265,13 @@ class Canvas(QGraphicsView):
     def _place_text(item: QGraphicsTextItem) -> None:
         x, y, anchor = item._anchor
         rect = item.boundingRect()
+        margin = item.document().documentMargin()
+        if margin:
+            # Anchor against the document rect inside the margin so the ink
+            # lands exactly where a margin-free item would put it.
+            rect = rect.adjusted(margin, margin, -margin, -margin)
         shift_x, shift_y = ANCHOR_SHIFT.get(anchor, (0.5, 0.5))
-        item.setPos(x - rect.width() * shift_x, y - rect.height() * shift_y)
+        item.setPos(x - (rect.left() + rect.width() * shift_x), y - (rect.top() + rect.height() * shift_y))
 
     def create_image(self, x, y, image=None, anchor: str = "center", tags=(), **_kwargs) -> int:
         pixmap = getattr(image, "pixmap", None) or QPixmap()
@@ -375,6 +380,10 @@ class Canvas(QGraphicsView):
                 item.setVisible(options["state"] != "hidden")
 
     itemconfig = itemconfigure
+
+    def set_tooltip(self, spec, text: str) -> None:
+        for item_id in self._resolve(spec):
+            self._items[item_id].setToolTip(text)
 
     def tag_lower(self, spec, *_args) -> None:
         for item_id in self._resolve(spec):

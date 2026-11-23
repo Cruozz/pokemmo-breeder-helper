@@ -854,7 +854,7 @@ class QtApp(QtDialogsMixin, legacy.App):
         for widget in (self.planner_collapsed_bar, self.planner_form, controls, self.plan_status_label, self.plan_route_summary):
             column.addWidget(widget)
         column.addWidget(window_frame("路线", self.plan_map), 1)
-        page.setMinimumHeight(900)
+        page.setMinimumHeight(1250)
         self._update_plan_action_states()
         self._add_workspace("planner", self._scrollable(page))
 

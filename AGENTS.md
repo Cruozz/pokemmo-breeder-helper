@@ -116,6 +116,7 @@
 ### 已完成
 - 全部电脑端界面已迁至 Qt（PySide6）GBA 像素风：扫描工作区（连续识别与批量识别 `BulkCaptureWorkspace`）、素材库存页、孵蛋规划页、像素调色板思维导图/文字步骤、独立路线窗口、实时情报（当前头目/变化洞窟/市场行情与走势图）、资料（群怪分布/精灵图鉴/努力值）、并行指南（`ParallelGuideWorkspace`，通过 `QWidget.winId()` 嵌入 WebView2 宿主进程）、作者页；
 - 全部弹窗已迁至 Qt：弹出预览（`QtPreviewZoomWindow`）、成本与报价（`QtCostDialog`）、性格、遗传技能、分布与遗传技能、新建账号、收款码、重复检查、账号排序、粒子选择、粒子/时装规则、批量核对编辑弹窗；
+- 路线思维导图（用户 2026-11-23 要求“好查看”）：Qt 版由 `qt_ui/route_map.py` 的 `PixelRouteMapMixin` 绘制紧凑像素卡片（264×74；公蓝/母粉/灰底色、左侧路线色条、定位＝账号＋仓位、性格、HABCDS 个体值格、携带道具、状态角标），默认横向树，可切金字塔，带“适应窗口”。`MindMapNode` 新增仅供显示的 `location/nature/held_item` 字段，Tk 版绘制不受影响。像素字体的合成粗体会裁掉首列像素，导图文字统一走 `Canvas.create_text(margin=1)`。回归探针：`scripts\qt_dev\route_map_steps.py`（合成数据，经 run_limited 运行）；
 - 全局快捷键（`<Return>/<KP_Enter>/<space>/<F8>`）通过 `QShortcut` + `_BatchShortcutGate` 接入 `QtApp`；
 - 本地测试打包脚本 `scripts/build-qt-exe.ps1`（输出至 `dist-qt/Pokemmo孵蛋助手.exe` 与仅含根目录单 EXE 的 `dist-qt/Pokemmo孵蛋助手V<版本>-Qt测试版.zip`，校验与自检报告保留在 ZIP 外，支持 `--plan-worker` 与 `--self-test`，未推送/未发布）；默认同时把该版本 ZIP 复制一份到当前用户桌面（`[Environment]::GetFolderPath('Desktop')`）；
 - 安卓端已套用浅色 GBA 像素主题（浅薄荷白底非黑绿、Fusion Pixel 像素字体、像素直角描边、红色 GBA 顶栏及同步浅色像素悬浮窗）。

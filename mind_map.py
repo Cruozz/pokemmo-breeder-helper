@@ -60,6 +60,9 @@ class MindMapNode:
     # A plain species name for compact views; title can contain route commentary.
     species_name: str = ""
     preparation_text: tuple[str, ...] = ()
+    location: str = ""
+    nature: str = ""
+    held_item: str = ""
 
 
 class BreedingMindMap(ttk.Frame):

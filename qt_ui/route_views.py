@@ -13,9 +13,10 @@ from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QRadioButton, QVBoxLayo
 
 import mind_map
 import route_view
-from mind_map import ROUTE_LABELS, ROUTE_PALETTES, StringVar
+from mind_map import StringVar
 
 from .compat import Scheduler
+from .route_map import PixelRouteMapMixin
 from .tk_canvas import Canvas
 from .tk_widgets import Button, Frame, Label
 
@@ -53,8 +54,8 @@ class _NullScrollbar:
         return None
 
 
-class QtBreedingMindMap(_TkHost, _StopInit, mind_map.BreedingMindMap):
-    render = mind_map.BreedingMindMap.render  # QWidget.render would shadow the map renderer
+class QtBreedingMindMap(_TkHost, PixelRouteMapMixin, _StopInit, mind_map.BreedingMindMap):
+    render = PixelRouteMapMixin.render  # QWidget.render would shadow the map renderer
 
     def __init__(self, parent=None, *, colors, font_family, on_step_activate, on_step_select=None, on_step_progress_toggle=None,
                  on_completed_sources_toggle=None, on_material_exclude=None, asset_root: Path | None = None) -> None:
@@ -73,6 +74,9 @@ class QtBreedingMindMap(_TkHost, _StopInit, mind_map.BreedingMindMap):
         self.zoom = 1.0
         self.selected_key = ""
         self._center_after_id = None
+        self._panning = False
+        self._content_w1 = 640.0
+        self._content_h1 = 260.0
         resource_base = Path(getattr(sys, "_MEIPASS", Path(mind_map.__file__).resolve().parent))
         self.asset_root = asset_root or resource_base / "assets"
         self._pokemon_atlas = self._load_atlas(self.asset_root / "pokemon_atlas.png")
@@ -82,20 +86,34 @@ class QtBreedingMindMap(_TkHost, _StopInit, mind_map.BreedingMindMap):
         self._item_photo_cache = {}
 
         toolbar = QHBoxLayout()
-        toolbar.addWidget(Label("路线思维导图 · 滚轮缩放 · 中键拖动 · 双击孵化中/展开已完成来源", style="Muted.TLabel"), 1)
+        toolbar.addWidget(Label("滚轮缩放 · 空白处拖动/中键拖动平移 · 单击看详情 · 勾选框核销 · 双击切换孵化中/展开来源", style="Muted.TLabel"), 1)
+        self._layout_buttons = {}
+        for mode, text in (("horizontal", "横向树"), ("pyramid", "金字塔")):
+            button = Button(text, lambda m=mode: self._choose_layout(m))
+            button.setObjectName("MapLayoutToggle")
+            button.setCheckable(True)
+            button.setChecked(self.layout_mode == mode)
+            self._layout_buttons[mode] = button
+            toolbar.addWidget(button)
+        self.fit_button = Button("适应窗口", self.fit_view)
+        toolbar.addWidget(self.fit_button)
         toolbar.addWidget(Button("+", lambda: self.set_zoom(self.zoom + 0.1)))
         toolbar.addWidget(Button("100%", lambda: self.set_zoom(1.0)))
         toolbar.addWidget(Button("－", lambda: self.set_zoom(self.zoom - 0.1)))
         legend = QHBoxLayout()
-        for role, label in ROUTE_LABELS.items():
-            swatch = Label(f"━ {label}")
-            swatch.setStyleSheet(f"color: {ROUTE_PALETTES[role][1]};")
+        legend.addWidget(Label("左侧色条：", style="Muted.TLabel"))
+        for text, color in (
+            ("红＝母体主线", "#D84830"), ("紫＝性格手", "#8058C8"),
+            ("橙＝遗传技能", "#E08018"), ("灰＝IV 素材", "#687088"),
+        ):
+            swatch = Label(text)
+            swatch.setStyleSheet(f"color: {color};")
             legend.addWidget(swatch)
-        legend.addWidget(Label("底色：蓝＝公／锁公，粉＝母／锁母，灰＝无性别／未锁定；双框／双线＝兼具遗传技能", style="Muted.TLabel"), 1)
+        legend.addWidget(Label("｜ 底色：蓝＝公 粉＝母 灰＝未定 ｜ 角标：绿勾＝已有/已完成 !＝可执行 …＝孵化中 ?＝待采购", style="Muted.TLabel"), 1)
         self.detail_var = StringVar(value="单击节点可在这里查看未截断的完整信息。")
         self.detail_label = Label(textvariable=self.detail_var, style="Muted.TLabel", wrap=True)
-        self.canvas = Canvas(background=colors["surface_alt"])
-        self.canvas.setMinimumHeight(220)
+        self.canvas = Canvas(background="#ECF6F0")
+        self.canvas.setMinimumHeight(460)
 
         column = QVBoxLayout(self)
         column.setContentsMargins(0, 0, 0, 0)
@@ -106,7 +124,8 @@ class QtBreedingMindMap(_TkHost, _StopInit, mind_map.BreedingMindMap):
         column.addWidget(self.canvas, 1)
 
         for sequence, handler in (
-            ("<Button-1>", self._on_click), ("<Double-Button-1>", self._on_double_click),
+            ("<Button-1>", self._on_left_press), ("<B1-Motion>", self._on_left_drag),
+            ("<ButtonRelease-1>", self._on_left_release), ("<Double-Button-1>", self._on_double_click),
             ("<MouseWheel>", self._on_mousewheel), ("<Shift-MouseWheel>", self._on_shift_mousewheel),
             ("<Control-MouseWheel>", self._on_ctrl_mousewheel), ("<ButtonPress-2>", self._start_pan),
             ("<B2-Motion>", self._drag_pan), ("<ButtonRelease-2>", self._stop_pan),
@@ -115,6 +134,12 @@ class QtBreedingMindMap(_TkHost, _StopInit, mind_map.BreedingMindMap):
             ("<Return>", self._activate_selected), ("<e>", self._exclude_selected), ("<m>", self._toggle_progress_selected),
         ):
             self.canvas.bind(sequence, handler)
+
+    def _choose_layout(self, mode: str) -> None:
+        PixelRouteMapMixin.layout_mode = mode
+        for name, button in self._layout_buttons.items():
+            button.setChecked(name == mode)
+        self.render(center=True)
 
 
 class QtBreedingTextSteps(_TkHost, _StopInit, route_view.BreedingTextSteps):

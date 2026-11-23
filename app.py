@@ -5942,6 +5942,8 @@ class App(CosmeticControls):
             item_text="已保留：等待后续性格合成",
             status_text="已完成入库",
             nature_text="爆性格：否",
+            location=source,
+            nature=monster.nature or "非目标性格",
             route_role="maternal" if role == "maternal" else "nature",
             route_moves=tuple(sorted(set(monster.moves) & set(candidate.target_moves))),
             kind="completed",
@@ -6014,6 +6016,7 @@ class App(CosmeticControls):
                 kind="target",
                 species_id=species_sprite_id(upper.species),
                 item_keys=("everstone",),
+                nature=candidate.target_nature,
                 children=[upper_history, current_root],
             )
 
@@ -6051,6 +6054,7 @@ class App(CosmeticControls):
             kind="target",
             species_id=species_sprite_id(candidate.target_species or offspring),
             item_keys=("everstone",),
+            nature=candidate.target_nature,
             children=[body_history, staged_branch],
         )
 
@@ -6302,6 +6306,9 @@ class App(CosmeticControls):
                     item_text=f"本只携带：{edge_item or '无需道具'}",
                     status_text="待采购" if state.is_virtual else ("已完成入库" if hatched_result else "库存"),
                     nature_text=nature_badge,
+                    location="待采购" if state.is_virtual else source,
+                    nature=monster.nature or "性格未知",
+                    held_item=edge_item,
                     kind="purchase" if state.is_virtual else "inventory",
                     completed=not state.is_virtual,
                     show_checkbox=True,
@@ -6426,6 +6433,10 @@ class App(CosmeticControls):
                 item_text=item_text,
                 status_text=status,
                 nature_text=nature_status,
+                location="",
+                nature=(step.child.nature if completed and step.child.nature
+                        else (state.nature if state.has_nature and state.nature else "随机")),
+                held_item=edge_item,
                 kind=kind,
                 route_role=route_roles.get(id(state), "iv"),
                 route_moves=tuple(sorted(state.inherited_moves & set(candidate.target_moves))),
