@@ -23,7 +23,7 @@ class CapturePopupTest {
       (view is ViewGroup && (0 until view.childCount).any { includes(view.getChildAt(it),label) })
     fun popup()=android.view.inspector.WindowInspector.getGlobalWindowViews().firstOrNull { includes(it,"自动入库提示 · ") }
     try {
-      i.runOnMainSync { overlay=CaptureOverlay(context,{},{},{},{},{},{},{},{true})
+      i.runOnMainSync { overlay=CaptureOverlay(context,{},{},{},{},{},{},{},{},{true})
         val earlier=SystemClock.uptimeMillis()-1000
         overlay.showSaved(MonsterRecord(species="伊布",gender="F",nature="胆小",ivs=listOf(31,4,9,2,8,30)))
         val shown=popup();assertNotNull(shown)

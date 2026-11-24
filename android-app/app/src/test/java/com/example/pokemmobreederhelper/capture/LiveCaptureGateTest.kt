@@ -29,11 +29,40 @@ class LiveCaptureGateTest {
     gate.next();gate.observe(first,2000);assertFalse(gate.observe(first.copy(id="other",account="new",slot="9"),3000))
   }
   @Test fun natureAndGenderChangesAreDifferentSpecimensEvenWithTheSameIvs() {
-    for (changed in listOf(first.copy(nature="胆小"),first.copy(gender="M"),first.copy(ability="逃跑"),first.copy(isAlpha=true))) {
-      val baseline=if(changed.ability.isNotBlank())first.copy(ability="适应力") else first
-      val gate=LiveCaptureGate();gate.committed(baseline)
+    for (changed in listOf(first.copy(nature="胆小"),first.copy(gender="M"))) {
+      val gate=LiveCaptureGate();gate.committed(first)
       assertFalse(gate.observe(changed,0));assertTrue(gate.observe(changed,500))
     }
+  }
+  @Test fun noiseInOptionalFieldsDoesNotDuplicateTheSameSpecimen() {
+    // 神通力/神逼力 and isAlpha flicker must not save the same Pokémon twice.
+    val noisy = first.copy(ability="逃跑", isAlpha=true, hasHiddenAbility=true,
+      moves=listOf("神逼力"), particles=listOf("dark_crystal"), hasParticles=true, isCostume=true)
+    val gate=LiveCaptureGate();gate.committed(first)
+    gate.observe(noisy,0);assertFalse(gate.observe(noisy,500))
+    assertTrue(gate.isPrevious(noisy))
+    assertTrue(LiveCaptureGate.sameSpecimen(first, noisy))
+  }
+  @Test fun acceptedMaterialMergesFlickeryFieldsConservatively() {
+    val gate=LiveCaptureGate()
+    val firstFrame = first.copy(isAlpha=true, hasHiddenAbility=true,
+      particles=listOf("dark_crystal"), hasParticles=true, moves=listOf("神逼力"))
+    val secondFrame = first.copy(isAlpha=false, hasHiddenAbility=true,
+      particles=emptyList(), hasParticles=false, moves=listOf("神通力","圆瞳"))
+    assertFalse(gate.observe(firstFrame,0))
+    assertTrue(gate.observe(secondFrame,300))
+    val merged = gate.accepted()!!
+    assertFalse(merged.isAlpha)
+    assertTrue(merged.hasHiddenAbility)
+    assertEquals(emptyList<String>(), merged.particles)
+    assertFalse(merged.hasParticles)
+    assertEquals(listOf("神通力","圆瞳"), merged.moves)
+    assertEquals(first.species, merged.species)
+  }
+  @Test fun differentIvSetsAreDifferentSpecimens() {
+    assertFalse(LiveCaptureGate.sameSpecimen(first, second))
+    val gate=LiveCaptureGate();gate.committed(first)
+    gate.observe(second,0);assertTrue(gate.observe(second,300))
   }
   @Test fun missingOptionalFieldsDoNotProduceDuplicatesWhenOcrCatchesUp() {
     val gate=LiveCaptureGate();gate.committed(first.copy(gender="",nature=""))

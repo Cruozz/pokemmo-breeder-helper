@@ -49,6 +49,49 @@ class OcrDumpTest {
     return JSONArray(inside.map(::lineJson))
   }
 
+  private suspend fun dumpObject(name: String, variant: String, image: Bitmap, ocr: CaptureOcr): String {
+    val recognition = ocr.recognize(image)
+    val lines = ocr.lastFirstPassLines
+    val elements = ocr.lastFirstPassElements
+    val levelLine = CapturePanelGeometry.levelLine(lines)
+    val natureRow = lines.firstOrNull {
+      val c = it.text.filterNot(Char::isWhitespace)
+      "性格" in c || "nature" in c
+    }
+    val abilityRow = lines.firstOrNull {
+      val c = it.text.filterNot(Char::isWhitespace)
+      "特性" in c || "ability" in c
+    }
+    val m = recognition.material
+    val marks = recognition.marks
+    return JSONObject().apply {
+      put("name", name)
+      put("variant", variant)
+      put("width", image.width)
+      put("height", image.height)
+      put("lines", JSONArray(lines.map(::lineJson)))
+      put("level_line", levelLine?.let(::lineJson) ?: JSONObject.NULL)
+      put("level_elements", levelLine?.let { elementsInside(it, elements) } ?: JSONArray())
+      put("nature_row", natureRow?.let(::lineJson) ?: JSONObject.NULL)
+      put("nature_elements", natureRow?.let { elementsInside(it, elements) } ?: JSONArray())
+      put("ability_row", abilityRow?.let(::lineJson) ?: JSONObject.NULL)
+      put("ability_elements", abilityRow?.let { elementsInside(it, elements) } ?: JSONArray())
+      put("recognition", JSONObject().apply {
+        put("raw_text", recognition.rawText)
+        put("warnings", JSONArray(recognition.warnings))
+        put("species", m?.species ?: JSONObject.NULL)
+        put("nature", m?.nature ?: JSONObject.NULL)
+        put("ivs", JSONArray(m?.ivs?.map { it ?: JSONObject.NULL } ?: emptyList<Any>()))
+        put("ability", m?.ability ?: JSONObject.NULL)
+        put("has_hidden_ability", m?.hasHiddenAbility ?: false)
+      })
+      put("marks", JSONObject().apply {
+        put("level", marks?.levelRect()?.let { JSONArray(listOf(it.left, it.top, it.right, it.bottom)) } ?: JSONObject.NULL)
+        put("ability", JSONArray(marks?.abilityRects()?.map { JSONArray(listOf(it.left, it.top, it.right, it.bottom)) } ?: emptyList<JSONArray>()))
+      })
+    }.toString() + "\n"
+  }
+
   @Test fun dumpOcrForPushedFrames() = runBlocking {
     val names = String(shell("ls $DIR")).lines().map { it.trim() }
     assumeTrue("no pushed frames", names.isNotEmpty())
@@ -59,6 +102,8 @@ class OcrDumpTest {
       jobs += Triple("$frame.png", "crop", region)
     }
     jobs += Triple("Screenshot_20261124_103112_eu.pokemmo.client.jpg", "full", null)
+    jobs += Triple("Screenshot_20261124_163945_eu.pokemmo.client.jpg", "full", null)
+    jobs += Triple("Screenshot_20261124_163945_eu.pokemmo.client.jpg", "crop", region)
     val context = instrumentation.targetContext
     val out = File(context.getExternalFilesDir(null), "ocr-dump.jsonl")
     out.writeText("")
@@ -75,46 +120,11 @@ class OcrDumpTest {
             (it.height() * decoded.height).roundToInt())
         } ?: decoded
         try {
-          val recognition = ocr.recognize(image)
-          val lines = ocr.lastFirstPassLines
-          val elements = ocr.lastFirstPassElements
-          val levelLine = CapturePanelGeometry.levelLine(lines)
-          val natureRow = lines.firstOrNull {
-            val c = it.text.filterNot(Char::isWhitespace)
-            "性格" in c || "nature" in c
+          out.appendText(dumpObject(name, variant, image, ocr))
+          // 梦妖 flicker probe: 10 consecutive recognizes on the same crop.
+          if (name.startsWith("Screenshot_20261124_163945") && variant == "crop") {
+            for (i in 1..10) out.appendText(dumpObject(name, "crop_$i", image, ocr))
           }
-          val abilityRow = lines.firstOrNull {
-            val c = it.text.filterNot(Char::isWhitespace)
-            "特性" in c || "ability" in c
-          }
-          val m = recognition.material
-          val marks = recognition.marks
-          out.appendText(JSONObject().apply {
-            put("name", name)
-            put("variant", variant)
-            put("width", image.width)
-            put("height", image.height)
-            put("lines", JSONArray(lines.map(::lineJson)))
-            put("level_line", levelLine?.let(::lineJson) ?: JSONObject.NULL)
-            put("level_elements", levelLine?.let { elementsInside(it, elements) } ?: JSONArray())
-            put("nature_row", natureRow?.let(::lineJson) ?: JSONObject.NULL)
-            put("nature_elements", natureRow?.let { elementsInside(it, elements) } ?: JSONArray())
-            put("ability_row", abilityRow?.let(::lineJson) ?: JSONObject.NULL)
-            put("ability_elements", abilityRow?.let { elementsInside(it, elements) } ?: JSONArray())
-            put("recognition", JSONObject().apply {
-              put("raw_text", recognition.rawText)
-              put("warnings", JSONArray(recognition.warnings))
-              put("species", m?.species ?: JSONObject.NULL)
-              put("nature", m?.nature ?: JSONObject.NULL)
-              put("ivs", JSONArray(m?.ivs?.map { it ?: JSONObject.NULL } ?: emptyList<Any>()))
-              put("ability", m?.ability ?: JSONObject.NULL)
-              put("has_hidden_ability", m?.hasHiddenAbility ?: false)
-            })
-            put("marks", JSONObject().apply {
-              put("level", marks?.levelRect()?.let { JSONArray(listOf(it.left, it.top, it.right, it.bottom)) } ?: JSONObject.NULL)
-              put("ability", JSONArray(marks?.abilityRects()?.map { JSONArray(listOf(it.left, it.top, it.right, it.bottom)) } ?: emptyList<JSONArray>()))
-            })
-          }.toString() + "\n")
         } finally {
           if (image !== decoded) image.recycle()
           decoded.recycle()

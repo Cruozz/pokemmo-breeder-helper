@@ -63,6 +63,10 @@ class InventoryCaptureService : Service() {
   private var automatic = false
   private var pending: CaptureRecognition? = null
   private var pendingImage: Bitmap? = null
+  private var lastFrame: Bitmap? = null
+  private var lastRecognition: CaptureRecognition? = null
+  /** Identity of the specimen suppressed after 「跳过」 until a different page appears. */
+  private var skipHold: SkipHold? = null
   private var saving = false
   private var saved = 0
   private val batch = UUID.randomUUID().toString()
@@ -83,7 +87,7 @@ class InventoryCaptureService : Service() {
     override fun run() {
       if (closed) return
       reader?.let(::frame)
-      main.postDelayed(this, 250L)
+      main.postDelayed(this, 100L)
     }
   }
 
@@ -105,8 +109,8 @@ class InventoryCaptureService : Service() {
       automatic = prefs.getBoolean("minimized", false)
       region = if (prefs.contains("left")) RectF(prefs.getFloat("left",0f), prefs.getFloat("top",0f),
         prefs.getFloat("right",1f), prefs.getFloat("bottom",1f)) else null
-      overlay = CaptureOverlay(this, ::captureCurrent, ::nextSpecimen, ::togglePause, ::configure, ::calibrate, ::stopSelf,
-        { confirmPreview(finish = true) }, ::changeMode)
+      overlay = CaptureOverlay(this, ::captureCurrent, ::nextSpecimen, ::skipSpecimen, ::togglePause, ::configure,
+        ::calibrate, ::stopSelf, { confirmPreview(finish = true) }, ::changeMode)
       projection = getSystemService(MediaProjectionManager::class.java).getMediaProjection(Activity.RESULT_OK, token)
       projection!!.registerCallback(object : MediaProjection.Callback() {
         override fun onStop() { stopSelf() }
@@ -214,7 +218,11 @@ class InventoryCaptureService : Service() {
         Log.i("CaptureTiming","frame full=${fullW}x${fullH} crop=${current.width}x${current.height} recognize_ms=$recognizeMs cached=$cached complete=${frameKey!=null} particle='${result.material?.particles?.joinToString(",") ?: ""}' key_changed=$keyChanged")
         withContext(Dispatchers.Main) {
           if(!closed && epoch==generation && visible && !paused && !interacting && !saving &&
-            !LiveCaptureState.editing.get() && pending==null) accept(result,current,now)
+            !LiveCaptureState.editing.get() && pending==null) {
+            lastRecognition=result
+            lastFrame?.recycle();lastFrame=current.copy(Bitmap.Config.ARGB_8888,false)
+            accept(result,current,now)
+          }
         }
       } catch (_: CancellationException) { }
       catch(error: Exception) {
@@ -223,7 +231,7 @@ class InventoryCaptureService : Service() {
     }
   }
 
-  private suspend fun queueIncomplete(result: CaptureRecognition, bitmap: Bitmap) {
+  private suspend fun queueIncomplete(result: CaptureRecognition, bitmap: Bitmap, partialKey: String) {
     val material=result.material ?: return
     val destination=position
     val child=material.copy(id=UUID.randomUUID().toString(),account=destination.account,
@@ -235,7 +243,7 @@ class InventoryCaptureService : Service() {
       withContext(Dispatchers.IO+NonCancellable) { store.append(draft,bitmap) }
       reviewFrame?.recycle();reviewFrame=bitmap.copy(Bitmap.Config.ARGB_8888,false)
       reviewId=child.id;reviewPosition=destination;reviewRevision++
-      partialGate.committed(result.fingerprint)
+      partialGate.committed(partialKey)
       position=destination.next();persist(position)
       message("反复识别未完整，已转待审核；可继续切换下一只")
     } catch(error:Exception) { paused=true;message("待审核保存失败，已暂停：${error.message}") }
@@ -244,12 +252,26 @@ class InventoryCaptureService : Service() {
 
   private suspend fun accept(result: CaptureRecognition, bitmap: Bitmap, now: Long) {
     val material = result.material
+    val hold = skipHold
+    if (hold != null && material != null) {
+      if (hold.matches(material, ocr.lastLevelLine)) {
+        Log.i("CaptureTiming","gate decision=skipped-specimen")
+        message("已跳过，请切换到下一只")
+        return
+      }
+      skipHold = null
+    }
     if (LiveCaptureGate.key(material) == null) {
       Log.i("CaptureTiming","gate decision=incomplete")
       gate.observe(null, now)
+      val knownIvs = material?.ivs?.count { it != null } ?: 0
+      val partialKey = if (material == null || (material.species.isBlank() && knownIvs < 3)) "" else
+        listOf(material.species, material.gender, material.nature,
+          material.ivs.joinToString(",") { it?.toString() ?: "?" },
+          ocr.lastLevelLine ?: "").joinToString("|")
       if (material == null) partialGate.observe("", now)
-      if (material != null && partialGate.observe(result.fingerprint, now)) {
-        queueIncomplete(result, bitmap)
+      if (material != null && partialGate.observe(partialKey, now)) {
+        queueIncomplete(result, bitmap, partialKey)
         return
       }
       message(if (material != null) "未完整："+material.species.ifBlank { "名称待确认" }+" · "+material.ivText+"；请保持详情页可见" else "等待精灵详情，请打开个体值页或重新定位")
@@ -267,7 +289,7 @@ class InventoryCaptureService : Service() {
       return
     }
     Log.i("CaptureTiming","gate decision=accepted settle_ms=${now-gate.since()}")
-    pending = result
+    pending = result.copy(material = gate.accepted() ?: material)
     if (reviewId != null && reviewFrame?.sameAs(bitmap) == true) {
       pendingReviewId = reviewId; pendingPosition = reviewPosition
     } else { pendingReviewId = null; pendingPosition = null }
@@ -329,27 +351,64 @@ class InventoryCaptureService : Service() {
   }
 
   private fun confirmPreview(finish: Boolean = false) {
+    skipHold = null
     if (saving || interacting) { message("正在处理，请稍候"); return }
     if (pending == null) { message("等待新的识别结果，仓位不会提前跳格"); return }
     scope.launch(Dispatchers.Main) { savePending(finish) }
   }
   private fun captureCurrent() {
     if (saving || interacting) return
+    skipHold = null
     pending = null; pendingImage?.recycle(); pendingImage = null
     overlay?.preview(null)
     paused = false; gate.resetObservation(); generation++
     message("重新识别当前画面，确认前不会入库")
   }
   private fun nextSpecimen() { confirmPreview() }
+  private fun skipSpecimen() {
+    if (saving || interacting) { message("正在处理，请稍后"); return }
+    val source = pendingImage ?: lastFrame
+    if (source == null) { message("还没有画面"); return }
+    val frame = source.copy(Bitmap.Config.ARGB_8888, false)
+    if (frame == null) { message("还没有画面"); return }
+    val recognition = pending ?: lastRecognition
+    val base = pending?.material ?: recognition?.material ?: MonsterRecord()
+    val destination = position
+    val child = base.copy(id = UUID.randomUUID().toString(), account = destination.account,
+      page = destination.box.toString(), slot = destination.slot.toString(),
+      source = "mobile-live-review", verified = false)
+    val draft = CaptureDraft(child, (recognition?.warnings ?: emptyList()) + "已跳过，请对照截图补填资料后入库。",
+      recognition?.rawText ?: "", "skip-" + child.id, child.id + ".jpg",
+      "实时采集 · " + destination.account + " · 仓" + destination.box + " 第" + destination.slot + "个 · 跳过待补", batch)
+    val levelLine = ocr.lastLevelLine
+    skipHold = if (base.species.isNotBlank() || base.gender.isNotBlank() || base.nature.isNotBlank() ||
+      base.ivs.any { it != null } || !levelLine.isNullOrBlank())
+      SkipHold(base.species, base.gender, base.nature, levelLine, base.ivs) else null
+    scope.launch(Dispatchers.Main) {
+      saving = true
+      try {
+        withContext(Dispatchers.IO + NonCancellable) { store.append(draft, frame) }
+        reviewRevision++
+        position = destination.next(); persist(position)
+        pending = null; pendingImage?.recycle(); pendingImage = null
+        overlay?.preview(null)
+        gate.next()
+        message("已跳过，转入待核对；仓位已推进到 格" + position.slot)
+      } catch (error: Exception) {
+        skipHold = null
+        paused = true; message("跳过保存失败，已暂停：" + error.message)
+      } finally { frame.recycle(); saving = false }
+    }
+  }
   private fun changeMode(minimized: Boolean): Boolean {
     if (saving || interacting) { message("正在处理，请稍候再切换"); return false }
-    automatic = minimized; generation++; gate.resetObservation()
+    automatic = minimized; generation++; gate.resetObservation(); skipHold = null
     if (minimized && pending != null && !paused) scope.launch(Dispatchers.Main) { savePending(false) }
     message(if (paused) "已暂停，点继续恢复" else if (minimized) "自动识别入库已开启" else "手动核对：识别后点下一只确认入库")
     return true
   }
   private fun togglePause() {
-    paused = !paused; generation++; gate.resetObservation()
+    paused = !paused; generation++; gate.resetObservation(); skipHold = null
     overlay?.dismissPopup()
     message(if (paused) "已暂停，当前预览与库存保留" else "继续采集，请保持精灵详情可见")
     if (!paused && automatic && pending != null) scope.launch(Dispatchers.Main) { savePending(false) }
@@ -359,6 +418,7 @@ class InventoryCaptureService : Service() {
     interacting = true; generation++
     val accounts = (repository.inventory.value.map { it.account } + prefs.getStringSet("accounts", emptySet()).orEmpty()).distinct().sorted()
     overlay?.configure(position, accounts, onDone = { value ->
+      skipHold = null
       position = value
       persist(position)
       message(if (pending != null) "当前预览将保存到新仓位，请核对后点下一只" else "位置已更新，等待新的精灵画面")
@@ -370,6 +430,7 @@ class InventoryCaptureService : Service() {
     if (frame == null) { message("还没有画面，请先返回游戏"); return }
     interacting = true; generation++
     overlay?.calibrate(frame, region, onDone = { selected ->
+      skipHold = null
       region = selected; gate.resetObservation()
       prefs.edit().putFloat("left", selected.left).putFloat("top",selected.top)
         .putFloat("right",selected.right).putFloat("bottom",selected.bottom).apply()
@@ -401,6 +462,7 @@ class InventoryCaptureService : Service() {
       if (ocrProvider.isInitialized()) runCatching { ocr.close() }
       reviewFrame?.recycle();reviewFrame=null
       cachedFrame?.recycle(); cachedFrame = null; cachedRecognition = null
+      lastFrame?.recycle(); lastFrame = null; lastRecognition = null
       pendingImage?.recycle(); pendingImage = null; pending = null
       LiveCaptureState.mutable.value = LiveCaptureStatus(saved = saved, message = finalMessage)
     }

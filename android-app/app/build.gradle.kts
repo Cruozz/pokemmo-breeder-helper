@@ -15,8 +15,8 @@ android {
         applicationId = "com.example.pokemmobreederhelper"
         minSdk = 26
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.10.3"
+        versionCode = 22
+        versionName = "0.10.4"
         buildConfigField("String", "PLANNER_RULES_VERSION", "\"$plannerRulesVersion\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
@@ -36,6 +36,8 @@ android {
             // Instrumentation fixtures must never clear the installed user app.
             if (providers.gradleProperty("isolatedDeviceTests").orNull == "true") {
                 applicationIdSuffix = ".devtest"
+                // The isolated test app must not be confused with the installed user app.
+                resValue("string", "app_name", "孵蛋助手测试版")
             }
         }
         release {
@@ -51,6 +53,7 @@ android {
       compose = true
       aidl = false
       buildConfig = true
+      resValues = true
       shaders = false
     }
 

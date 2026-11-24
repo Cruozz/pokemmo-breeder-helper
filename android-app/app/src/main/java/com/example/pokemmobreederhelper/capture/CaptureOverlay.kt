@@ -35,7 +35,7 @@ internal object CaptureColors {
 
 /** A small touchable control observes outside DOWN events without intercepting the game. */
 internal class CaptureOverlay(private val context: Context, retry: () -> Unit, next: () -> Unit,
-  pause: () -> Unit, settings: () -> Unit, locate: () -> Unit, stop: () -> Unit,
+  skip: () -> Unit, pause: () -> Unit, settings: () -> Unit, locate: () -> Unit, stop: () -> Unit,
   finish: () -> Unit, private val modeChanged: (Boolean) -> Boolean) {
   private val themed = ContextThemeWrapper(context, com.example.pokemmobreederhelper.R.style.CaptureOverlayTheme)
   private val wm = context.getSystemService(WindowManager::class.java)
@@ -68,6 +68,7 @@ internal class CaptureOverlay(private val context: Context, retry: () -> Unit, n
   private val top = row()
   private val bubble = button("自动") { changeMode(false) }.apply { contentDescription = "展开手动采集" }
   private val nextButton = button("下一只", true) { next() }
+  private val skipButton = button("跳过") { skip() }
   private val finishButton = button("保存并结束") { finish() }
   private val pauseButton = button("暂停") { pause() }
   private val params = WindowManager.LayoutParams(dp(264), -2, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
@@ -105,7 +106,7 @@ internal class CaptureOverlay(private val context: Context, retry: () -> Unit, n
     panel.addView(positionButton,LinearLayout.LayoutParams(-1,dp(48)))
     panel.addView(result,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(4); bottomMargin=dp(4) })
     panel.addView(status,LinearLayout.LayoutParams(-1,-2))
-    val actions=row(); add(actions,nextButton); add(actions,finishButton); panel.addView(actions)
+    val actions=row(); add(actions,nextButton); add(actions,skipButton); add(actions,finishButton); panel.addView(actions)
     val toolbar=row(); add(toolbar,button("重识别") { retry() }); add(toolbar,pauseButton); add(toolbar,button("范围") { locate() }.apply { contentDescription="识别范围" }); panel.addView(toolbar)
     panel.addView(button("结束采集") { stop() }.apply { setTextColor(CaptureColors.danger) },LinearLayout.LayoutParams(-1,dp(48)))
     draggable(header, false); draggable(bubble, true)
