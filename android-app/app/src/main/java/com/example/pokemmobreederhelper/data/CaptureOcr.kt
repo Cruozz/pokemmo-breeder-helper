@@ -1,6 +1,8 @@
 package com.example.pokemmobreederhelper.data
 
 import android.graphics.Bitmap
+import android.os.SystemClock
+import android.util.Log
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
@@ -30,12 +32,17 @@ class CaptureOcr(private val bridge: PlannerBridge) : AutoCloseable {
   private fun line(text: String, box: android.graphics.Rect) = CaptureLine(text,
     listOf(listOf(box.left,box.top),listOf(box.right,box.top),listOf(box.right,box.bottom),listOf(box.left,box.bottom)))
   suspend fun recognize(bitmap: Bitmap): CaptureRecognition {
+    var retryPasses=0; var retryMs=0L; var parseMs=0L
+    var t0=SystemClock.elapsedRealtime()
     val text=read(bitmap)
+    val ocrMs=SystemClock.elapsedRealtime()-t0
     var lines=text.textBlocks.flatMap { it.lines }.mapNotNull { it.boundingBox?.let { b -> line(it.text,b) } }
     val elements=text.textBlocks.flatMap { it.lines }.flatMap { it.elements }
       .mapNotNull { it.boundingBox?.let { b -> line(it.text,b) } }
     val gender=CapturePanelGeometry.gender(bitmap,lines)
+    t0=SystemClock.elapsedRealtime()
     val particle=particleMatcher.recognize(bitmap,lines)
+    val particleMs=SystemClock.elapsedRealtime()-t0
     val region=CapturePanelGeometry.movesRegion(lines,elements,bitmap.width,bitmap.height)
     if(region!=null) {
       // Read only the move names, excluding the colorful type badges to their left.
@@ -43,6 +50,7 @@ class CaptureOcr(private val bridge: PlannerBridge) : AutoCloseable {
       val scale=if(region.height()<160) 3f else 2f
       val enlarged=Bitmap.createScaledBitmap(crop,(crop.width*scale).roundToInt(),(crop.height*scale).roundToInt(),true)
       try {
+        t0=SystemClock.elapsedRealtime()
         val moves=read(enlarged).textBlocks.flatMap { it.lines }.mapNotNull { item ->
           item.boundingBox?.let { b -> line(item.text,android.graphics.Rect(
             region.left+(b.left/scale).roundToInt(),region.top+(b.top/scale).roundToInt(),
@@ -57,9 +65,12 @@ class CaptureOcr(private val bridge: PlannerBridge) : AutoCloseable {
         if(moves.isNotEmpty()) lines=lines.filterNot {
           val b=CapturePanelGeometry.box(it);b.centerY() in region.top..region.bottom
         }+moves
+        retryPasses++;retryMs+=SystemClock.elapsedRealtime()-t0
       } finally { if(enlarged!==crop)enlarged.recycle();if(crop!==bitmap)crop.recycle() }
     }
+    t0=SystemClock.elapsedRealtime()
     var result=bridge.parseCapture(AppJson.codec.encodeToString(lines),gender,particle)
+    parseMs+=SystemClock.elapsedRealtime()-t0
     fun finish(parsed: CaptureRecognition): CaptureRecognition {
       val material=parsed.material ?: return parsed
       // Alpha and the hidden-ability diamond are image checks the parser cannot
@@ -78,12 +89,16 @@ class CaptureOcr(private val bridge: PlannerBridge) : AutoCloseable {
           val crop=Bitmap.createBitmap(bitmap,region.left,region.top,region.width(),region.height())
           val enlarged=Bitmap.createScaledBitmap(crop,crop.width*3,crop.height*3,true)
           try {
+            t0=SystemClock.elapsedRealtime()
             val retry=read(enlarged).textBlocks.flatMap { it.lines }.mapNotNull { row -> row.boundingBox?.let { box ->
               line(row.text,android.graphics.Rect(region.left+box.left/3,region.top+box.top/3,
                 region.left+box.right/3,region.top+box.bottom/3))
             } }
+            retryPasses++;retryMs+=SystemClock.elapsedRealtime()-t0
             val revised=lines.filterNot { CapturePanelGeometry.box(it).centerY() in region.top..region.bottom }+retry
+            t0=SystemClock.elapsedRealtime()
             val improved=bridge.parseCapture(AppJson.codec.encodeToString(revised),gender,particle)
+            parseMs+=SystemClock.elapsedRealtime()-t0
             if((improved.material?.ivs?.count { it!=null } ?: 0) > (result.material?.ivs?.count { it!=null } ?: 0)) {
               lines=revised; result=improved
             }
@@ -102,20 +117,26 @@ class CaptureOcr(private val bridge: PlannerBridge) : AutoCloseable {
           val crop=Bitmap.createBitmap(bitmap,cropBox.left,cropBox.top,cropBox.width(),cropBox.height())
           val enlarged=Bitmap.createScaledBitmap(crop,crop.width*2,crop.height*2,true)
           try {
+            t0=SystemClock.elapsedRealtime()
             val retry=read(enlarged).textBlocks.flatMap { it.lines }.mapNotNull { item -> item.boundingBox?.let { bb ->
               line(item.text,android.graphics.Rect(cropBox.left+bb.left/2,cropBox.top+bb.top/2,cropBox.left+bb.right/2,cropBox.top+bb.bottom/2))
             } }
+            retryPasses++;retryMs+=SystemClock.elapsedRealtime()-t0
             val replacement=retry.firstOrNull { CapturePanelGeometry.levelLine(listOf(it))!=null }
             if(replacement!=null) {
               val revised=lines.map { if(it===anchor) replacement else it }
+              t0=SystemClock.elapsedRealtime()
               val improved=bridge.parseCapture(AppJson.codec.encodeToString(revised),gender,particle)
-              if(improved.material?.species?.isNotBlank()==true)return finish(improved)
+              parseMs+=SystemClock.elapsedRealtime()-t0
+              if(improved.material?.species?.isNotBlank()==true)return finish(improved).also {
+                Log.i("CaptureTiming","recognize ocr_ms=$ocrMs particle_ms=$particleMs retry_passes=$retryPasses retry_ms=$retryMs parse_ms=$parseMs") }
             }
           } finally { enlarged.recycle();if(crop!==bitmap)crop.recycle() }
         }
       }
     }
-    return finish(result)
+    return finish(result).also {
+      Log.i("CaptureTiming","recognize ocr_ms=$ocrMs particle_ms=$particleMs retry_passes=$retryPasses retry_ms=$retryMs parse_ms=$parseMs") }
   }
   override fun close() = recognizer.close()
 }

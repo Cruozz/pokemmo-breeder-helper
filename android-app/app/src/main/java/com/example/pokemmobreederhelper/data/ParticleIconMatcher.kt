@@ -22,6 +22,7 @@ import kotlin.math.*
  */
 internal class ParticleIconMatcher(context: Context) {
   private val entries = ParticleCatalog.entries(context)
+  private var lastWinner: String? = null
   private val originals: List<IntArray> = run {
     val atlas = BitmapFactory.decodeResource(context.resources, R.drawable.particle_atlas,
       BitmapFactory.Options().apply { inScaled = false })
@@ -88,6 +89,19 @@ internal class ParticleIconMatcher(context: Context) {
     val sizeMax = minOf(round(h * 1.6).toInt(), roiW, roiH)
     val scores = ArrayList<Pair<Double, String>>(entries.size)
     for (index in entries.indices) scores += Double.POSITIVE_INFINITY to entries[index].id
+    // The decision needs only the best error s0 and whether the runner-up is
+    // within s0 + 5, so a template whose error cannot go below
+    // min(38, globalBest) + 5 cannot change the outcome. Since
+    // error >= sqrt(SSD / (3 * count)), pruning positions whose SSD exceeds
+    // limitErr^2 * 3 * count is exact — skipped work could not have produced a
+    // decision-relevant score. Trying the previous winner first tightens
+    // globalBest early when the same specimen repeats; order changes nothing.
+    var globalBest = Double.POSITIVE_INFINITY
+    val order = entries.indices.toMutableList()
+    lastWinner?.let { winner ->
+      val first = entries.indexOfFirst { it.id == winner }
+      if (first >= 0) { order.remove(first); order.add(0, first) }
+    }
     for (size in sizeMin..sizeMax) {
       val pw = roiW - size + 1; val ph = roiH - size + 1
       val npos = pw * ph
@@ -113,7 +127,7 @@ internal class ParticleIconMatcher(context: Context) {
         val (mn, mx) = slidingMinMax(ch[c], roiW, roiH, size)
         winMin[c] = mn; winMax[c] = mx
       }
-      for (index in entries.indices) {
+      for (index in order) {
         var best = scores[index].first
         for (interp in 0..1) {
           val t = template(index, size, interp == 1)
@@ -121,8 +135,10 @@ internal class ParticleIconMatcher(context: Context) {
           if (count < 6) continue
           val visit = visitOrder(t, size, roiW, meanR.toInt(), meanG.toInt(), meanB.toInt())
           val nonmask = size * size - count
-          // A combo only matters when its error can reach 38 + the 5-point gap.
-          val limit = (43.0 * 43.0 * count * 3).toLong()
+          // A combo only matters when its error can still drop below
+          // min(38, globalBest) + 5 or beat this template's own best.
+          val limitErr = minOf(minOf(38.0, globalBest) + 5.0, best)
+          val limit = (limitErr * limitErr * count * 3).toLong()
           var value = Long.MAX_VALUE; var bx = 0; var by = 0
           for (pos in 0 until npos) {
             val bound = minOf(value, limit)
@@ -170,12 +186,13 @@ internal class ParticleIconMatcher(context: Context) {
           if (error < best) best = error
         }
         scores[index] = best to scores[index].second
+        if (best < globalBest) globalBest = best
       }
     }
     scores.sortBy { it.first }
     // A weak resemblance is not evidence that a particle exists.
     return if (scores.size >= 2 && scores[0].first <= 38 && scores[1].first - scores[0].first >= 5)
-      scores[0].second else ""
+      scores[0].second.also { lastWinner = it } else ""
   }
 
   /** Desktop _icon_region: badge slot bounded by the name row and panel edge. */

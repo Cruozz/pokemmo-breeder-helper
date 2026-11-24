@@ -12,6 +12,7 @@ import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.*
 import android.provider.Settings
+import android.util.Log
 import android.view.WindowManager
 import androidx.core.app.NotificationCompat
 import com.example.pokemmobreederhelper.MainActivity
@@ -67,6 +68,8 @@ class InventoryCaptureService : Service() {
   private val batch = UUID.randomUUID().toString()
   private val gate = LiveCaptureGate()
   private val partialGate = PartialCaptureGate()
+  private var lastFrameKey: String? = null
+  private var lastStatus: String? = null
   private var reviewRevision = 0
   private var reviewFrame: Bitmap? = null
   private var reviewId: String? = null
@@ -194,12 +197,21 @@ class InventoryCaptureService : Service() {
         val right=(crop.right*bitmap.width).toInt().coerceIn(left+1,bitmap.width)
         val bottom=(crop.bottom*bitmap.height).toInt().coerceIn(top+1,bitmap.height)
         val current=Bitmap.createBitmap(bitmap,left,top,right-left,bottom-top)
+        val fullW=bitmap.width; val fullH=bitmap.height
         cropped=current; if(current!==bitmap)bitmap.recycle()
-        val result = if(cachedRecognition!=null && cachedFrame?.sameAs(current)==true) cachedRecognition!! else {
+        val cached=cachedRecognition!=null && cachedFrame?.sameAs(current)==true
+        var recognizeMs=-1L
+        val result = if(cached) cachedRecognition!! else {
+          val t0=SystemClock.elapsedRealtime()
           val recognized=ocr.recognize(current)
+          recognizeMs=SystemClock.elapsedRealtime()-t0
           cachedFrame?.recycle(); cachedFrame=current.copy(Bitmap.Config.ARGB_8888,false)
           cachedRecognition=recognized; recognized
         }
+        val frameKey=LiveCaptureGate.key(result.material)
+        val keyChanged=frameKey!=lastFrameKey
+        lastFrameKey=frameKey
+        Log.i("CaptureTiming","frame full=${fullW}x${fullH} crop=${current.width}x${current.height} recognize_ms=$recognizeMs cached=$cached complete=${frameKey!=null} particle='${result.material?.particles?.joinToString(",") ?: ""}' key_changed=$keyChanged")
         withContext(Dispatchers.Main) {
           if(!closed && epoch==generation && visible && !paused && !interacting && !saving &&
             !LiveCaptureState.editing.get() && pending==null) accept(result,current,now)
@@ -233,6 +245,7 @@ class InventoryCaptureService : Service() {
   private suspend fun accept(result: CaptureRecognition, bitmap: Bitmap, now: Long) {
     val material = result.material
     if (LiveCaptureGate.key(material) == null) {
+      Log.i("CaptureTiming","gate decision=incomplete")
       gate.observe(null, now)
       if (material == null) partialGate.observe("", now)
       if (material != null && partialGate.observe(result.fingerprint, now)) {
@@ -243,11 +256,17 @@ class InventoryCaptureService : Service() {
       return
     }
     if (gate.isPrevious(material)) {
+      Log.i("CaptureTiming","gate decision=previous-specimen")
       gate.observe(material, now)
       message("与上一只资料相同，等待新的精灵画面")
       return
     }
-    if (!gate.observe(material, now)) return
+    val wasCandidate=gate.isCurrentCandidate(material)
+    if (!gate.observe(material, now)) {
+      Log.i("CaptureTiming","gate decision="+(if(wasCandidate) "same-candidate-waiting" else "new-candidate"))
+      return
+    }
+    Log.i("CaptureTiming","gate decision=accepted settle_ms=${now-gate.since()}")
     pending = result
     if (reviewId != null && reviewFrame?.sameAs(bitmap) == true) {
       pendingReviewId = reviewId; pendingPosition = reviewPosition
@@ -278,7 +297,9 @@ class InventoryCaptureService : Service() {
     try {
       // A stop during disk I/O still completes the inventory write and next-position metadata.
       withContext(NonCancellable) {
+        val saveT0=SystemClock.elapsedRealtime()
         val insertion = withContext(Dispatchers.IO) { repository.insertCapture(child) }
+        Log.i("CaptureTiming","save result=$insertion ms=${SystemClock.elapsedRealtime()-saveT0}")
         if (insertion == CaptureInsertResult.SLOT_OCCUPIED) {
           withContext(Dispatchers.IO) { store.append(draft.copy(warnings = draft.warnings + "此仓位已有其他素材，未覆盖库存，请核对位置。"), bitmap) }
           paused = true
@@ -362,6 +383,7 @@ class InventoryCaptureService : Service() {
   }
   private fun message(text: String) {
     if (closed) return
+    if (text != lastStatus) { lastStatus = text; Log.i("CaptureTiming","status=$text") }
     LiveCaptureState.mutable.value = LiveCaptureStatus(true, paused, saved, text, automatic, pending != null && !saving, reviewRevision)
     overlay?.render(position, saved, text, paused, pending != null && !saving)
   }

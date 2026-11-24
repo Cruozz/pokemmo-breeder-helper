@@ -10,6 +10,9 @@ internal class LiveCaptureGate(private val settleMs: Long = 500L) {
   private var last: MonsterRecord? = null
   private var pending = false
 
+  /** Elapsed-realtime when the current candidate was first observed. */
+  fun since() = since
+  fun isCurrentCandidate(material: MonsterRecord?) = key(material) == candidate
   fun observe(material: MonsterRecord?, now: Long): Boolean {
     val key = key(material)
     if (key == null) { resetObservation(); return false }

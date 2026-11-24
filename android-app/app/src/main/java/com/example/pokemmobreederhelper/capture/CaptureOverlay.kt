@@ -26,9 +26,11 @@ internal object CaptureColors {
   val tint = Color.rgb(255,244,200)
   val border = Color.rgb(40,48,64)
   val danger = Color.rgb(160,40,24)
-  val male = Color.rgb(30,91,184)
-  val female = Color.rgb(185,46,110)
-  val perfect = Color.rgb(32,104,56)
+  val male = Color.rgb(30,100,210)
+  val female = Color.rgb(222,60,140)
+  val perfect = Color.rgb(22,150,62)
+  val hidden = Color.rgb(0,130,190)
+  val particle = Color.rgb(130,70,190)
 }
 
 /** A small touchable control observes outside DOWN events without intercepting the game. */

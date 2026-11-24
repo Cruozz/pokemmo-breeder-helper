@@ -10,6 +10,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -43,10 +44,15 @@ internal fun OverlayAppearanceSettings(onDismiss: () -> Unit) {
       Surface(color=Color(CaptureColors.surface),shape=MaterialTheme.shapes.small,modifier=Modifier.fillMaxWidth().alpha(value.opacity)) {
         Column(Modifier.padding(8.dp)) {
           Text(buildAnnotatedString {
-            append("皮卡丘  ");withStyle(SpanStyle(color=Color(CaptureColors.male))){append("公")};append(" · 固执")
+            append("皮卡丘  ");withStyle(SpanStyle(color=Color(CaptureColors.male),fontWeight=FontWeight.Bold)){append("公")};append(" · 固执")
           },fontSize=value.fontSp.sp,color=Color(CaptureColors.ink))
           Text(buildAnnotatedString {
-            append("HP ");withStyle(SpanStyle(color=Color(CaptureColors.perfect))){append("31")};append("   攻 28   防 20\n特攻 0   特防 15   速 6")
+            withStyle(SpanStyle(color=Color(CaptureColors.perfect))){append("31")};append("/28/20/0/15/6")
+          },fontSize=(value.fontSp-1).coerceAtLeast(8f).sp,color=Color(CaptureColors.ink))
+          Text(buildAnnotatedString {
+            withStyle(SpanStyle(color=Color(CaptureColors.hidden))){append("梦特")}
+            append("  ·  ")
+            withStyle(SpanStyle(color=Color(CaptureColors.muted))){append("无粒子")}
           },fontSize=(value.fontSp-1).coerceAtLeast(8f).sp,color=Color(CaptureColors.ink))
         }
       }
