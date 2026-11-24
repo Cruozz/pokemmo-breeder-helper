@@ -3,7 +3,7 @@ package com.example.pokemmobreederhelper.capture
 import com.example.pokemmobreederhelper.data.MonsterRecord
 
 /** A confirmed/previewed specimen stays excluded until a different complete result settles. */
-internal class LiveCaptureGate(private val settleMs: Long = 500L) {
+internal class LiveCaptureGate(private val settleMs: Long = 240L) {
   private var candidate = ""
   private var since = 0L
   private var observations = 0

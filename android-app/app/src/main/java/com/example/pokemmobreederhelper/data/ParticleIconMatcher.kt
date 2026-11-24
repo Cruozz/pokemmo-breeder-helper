@@ -8,9 +8,12 @@ import com.example.pokemmobreederhelper.R
 import kotlin.math.*
 
 /**
- * Port of the desktop particle badge matcher (particle_vision.py): the bounded
- * name-row badge slot, masked SQDIFF over OpenCV-equivalent resizes, a
- * background-composited silhouette correlation, and the winner-margin decision.
+ * Port of the desktop particle badge matcher (particle_vision.py), adapted to
+ * the mobile summary page: the badge slot sits above the name row, right-aligned
+ * to the portrait frame, so the ROI is bounded there and normalized to the
+ * 24 px template scale (area-averaged downsample, matching cv2 INTER_AREA).
+ * Masked SQDIFF over OpenCV-equivalent resizes, a background-composited
+ * silhouette correlation, and the winner-margin decision follow the desktop.
  * Weak or ambiguous matches return "" — never "unknown".
  *
  * The desktop relies on cv2.matchTemplate's vectorised scan. This port keeps
@@ -48,11 +51,20 @@ internal class ParticleIconMatcher(context: Context) {
   fun recognize(bitmap: Bitmap, lines: List<CaptureLine>): String {
     val region = iconRegion(bitmap, lines) ?: return ""
     val roi = region.first; val h = region.second
-    val roiW = roi.width(); val roiH = roi.height()
+    var roiW = roi.width(); var roiH = roi.height()
     if (roiW <= 0 || roiH <= 0) return ""
-    val npix = roiW * roiH
-    val pixels = IntArray(npix)
+    var npix = roiW * roiH
+    var pixels = IntArray(npix)
     bitmap.getPixels(pixels, 0, roiW, roi.left, roi.top, roiW, roiH)
+    // Templates are authored at 24 px; the badge cell is 2.5h, so downscale the
+    // ROI to that scale first (area averaging, like cv2 INTER_AREA).
+    val cell = 2.5 * h
+    val f = 24.0 / cell
+    if (f < 1) {
+      val nw = max(1, round(roiW * f).toInt()); val nh = max(1, round(roiH * f).toInt())
+      pixels = resampleArea(pixels, roiW, roiH, nw, nh)
+      roiW = nw; roiH = nh; npix = nw * nh
+    }
     val ch = arrayOf(IntArray(npix), IntArray(npix), IntArray(npix))
     var minR = 255; var maxR = 0; var minG = 255; var maxG = 0; var minB = 255; var maxB = 0
     var meanR = 0L; var meanG = 0L; var meanB = 0L
@@ -84,9 +96,10 @@ internal class ParticleIconMatcher(context: Context) {
         }
       }
     }
-    // The badge shares the name row's UI scale.
-    val sizeMin = max(8, floor(h * .8).toInt())
-    val sizeMax = minOf(round(h * 1.6).toInt(), roiW, roiH)
+    // At the normalized scale the badge is ~24 px; unscaled it is ~0.83–1.17·cell.
+    val sizeMin = if (f < 1) 20 else max(8, round(cell * .83).toInt())
+    val sizeMax = if (f < 1) 28 else minOf(round(cell * 1.17).toInt(), roiW, roiH)
+    if (sizeMax < sizeMin) return ""
     val scores = ArrayList<Pair<Double, String>>(entries.size)
     for (index in entries.indices) scores += Double.POSITIVE_INFINITY to entries[index].id
     // The decision needs only the best error s0 and whether the runner-up is
@@ -104,6 +117,7 @@ internal class ParticleIconMatcher(context: Context) {
     }
     for (size in sizeMin..sizeMax) {
       val pw = roiW - size + 1; val ph = roiH - size + 1
+      if (pw <= 0 || ph <= 0) continue
       val npos = pw * ph
       // Window sums (shared by every template at this size).
       val boxSum = IntArray(npos * 3); val boxSq = IntArray(npos * 3)
@@ -195,19 +209,16 @@ internal class ParticleIconMatcher(context: Context) {
       scores[0].second.also { lastWinner = it } else ""
   }
 
-  /** Desktop _icon_region: badge slot bounded by the name row and panel edge. */
+  /** Mobile badge slot: above the name row, right-aligned to the portrait frame. */
   private fun iconRegion(bitmap: Bitmap, lines: List<CaptureLine>): Pair<Rect, Int>? {
     val name = CapturePanelGeometry.levelLine(lines) ?: return null
     val b = CapturePanelGeometry.box(name)
     val h = max(8, round(b.height().toDouble()).toInt())
     val nameRight = ceil(b.right.toDouble()).toInt()
-    val top = max(0, floor(b.top - h * .6).toInt())
-    val bottom = min(bitmap.height, ceil(b.bottom + h * .15).toInt())
-    // A separated gender glyph may be absent from the OCR name box.
+    // The portrait's persistent vertical frame, searched beside the name row.
     var left = max(0, ceil(nameRight + h.toDouble()).toInt())
     var right = min(bitmap.width, ceil(nameRight + h * 12.0).toInt())
-    if (right <= left || bottom <= top) return null
-    // Stop at the portrait's persistent vertical frame, not image.width.
+    if (right <= left) return null
     val y0 = max(0, floor(b.top - h * 2.0).toInt())
     val y1 = min(bitmap.height, ceil(b.bottom + h * .3).toInt())
     var edge = -1
@@ -227,11 +238,16 @@ internal class ParticleIconMatcher(context: Context) {
         if (hits.toDouble() / stripH >= .85) { edge = c; break }
       }
     }
-    if (edge >= 0) right = left + edge
-    else if (right < bitmap.width) return null
-    left = max(left, floor(right - h * 2.8).toInt())
-    if (right - left < h * .8) return null
-    return Rect(left, top, right, bottom) to h
+    val panelEdge = if (edge >= 0) left + edge
+      else if (right < bitmap.width) return null else right
+    // The badge cell is ~2.5h tall, its right edge ~0.7h left of the frame.
+    val cell = 2.5 * h
+    val l = max(0, floor(panelEdge - .7 * h - 1.35 * cell).toInt())
+    val t = max(0, floor(b.top - 1.15 * cell).toInt())
+    val r = min(bitmap.width, panelEdge)
+    val bo = min(bitmap.height, ceil(b.top + .1 * h).toInt())
+    if (r <= l || bo <= t) return null
+    return Rect(l, t, r, bo) to h
   }
 
   /** Patch checks + silhouette correlation + error for the chosen position. */
@@ -393,6 +409,39 @@ internal class ParticleIconMatcher(context: Context) {
       }
     }
     return outMin to outMax
+  }
+
+  /** cv2 INTER_AREA: each output pixel is the coverage-weighted mean of the
+   * source pixels under its footprint, per channel, rounded. */
+  private fun resampleArea(src: IntArray, sw: Int, sh: Int, dw: Int, dh: Int): IntArray {
+    val xs = sw.toDouble() / dw; val ys = sh.toDouble() / dh
+    val dst = IntArray(dw * dh)
+    for (y in 0 until dh) {
+      val y0 = y * ys; val y1 = y0 + ys
+      val sy0 = y0.toInt(); val sy1 = minOf(sh - 1, ceil(y1).toInt() - 1)
+      for (x in 0 until dw) {
+        val x0 = x * xs; val x1 = x0 + xs
+        val sx0 = x0.toInt(); val sx1 = minOf(sw - 1, ceil(x1).toInt() - 1)
+        var sr = 0.0; var sg = 0.0; var sb = 0.0; var area = 0.0
+        for (sy in sy0..sy1) {
+          val wy = minOf(y1, sy + 1.0) - maxOf(y0, sy.toDouble())
+          if (wy <= 0) continue
+          for (sx in sx0..sx1) {
+            val wx = minOf(x1, sx + 1.0) - maxOf(x0, sx.toDouble())
+            if (wx <= 0) continue
+            val w = wx * wy; val p = src[sy * sw + sx]
+            sr += ((p shr 16) and 255) * w; sg += ((p shr 8) and 255) * w; sb += (p and 255) * w
+            area += w
+          }
+        }
+        if (area <= 0) continue
+        val rr = (sr / area + .5).toInt().coerceIn(0, 255)
+        val gg = (sg / area + .5).toInt().coerceIn(0, 255)
+        val bb = (sb / area + .5).toInt().coerceIn(0, 255)
+        dst[y * dw + x] = (0xFF shl 24) or (rr shl 16) or (gg shl 8) or bb
+      }
+    }
+    return dst
   }
 
   private fun build(index: Int, size: Int, linear: Boolean): Template {

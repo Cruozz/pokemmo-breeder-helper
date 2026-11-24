@@ -34,4 +34,17 @@ class WarehousePanelOcrTest {
       assertFalse(result.verified)
     } } finally { image.recycle() }
   }
+
+  @Test fun tinyFrameDoesNotCrashRecognizer()=runBlocking {
+    // A 400x180 page made retry crops smaller than ML Kit's 32px minimum.
+    val image=Bitmap.createBitmap(400,180,Bitmap.Config.ARGB_8888)
+    val c=Canvas(image);c.drawColor(Color.rgb(70,80,90))
+    val p=Paint(Paint.ANTI_ALIAS_FLAG).apply { color=Color.WHITE;textSize=14f;typeface=Typeface.create("sans-serif",Typeface.BOLD) }
+    c.drawText("Lv.50 伊布",30f,42f,p)
+    val rows=listOf("能力值:" to "121/97","个体值:" to "7/31","性格:" to "胆小","特性:" to "适应力")
+    rows.forEachIndexed { n,row -> c.drawText(row.first,20f,74f+n*26,p);c.drawText(row.second,110f,74f+n*26,p) }
+    try { CaptureOcr(PlannerBridge(InstrumentationRegistry.getInstrumentation().targetContext)).use { ocr ->
+      ocr.recognize(image)
+    } } finally { image.recycle() }
+  }
 }

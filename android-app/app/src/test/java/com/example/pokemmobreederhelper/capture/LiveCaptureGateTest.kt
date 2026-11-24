@@ -9,7 +9,7 @@ class LiveCaptureGateTest {
   private val second = first.copy(ivs=listOf(31,30,1,2,3,4))
   @Test fun stableCompleteResultsSaveOnce() {
     val gate=LiveCaptureGate()
-    assertFalse(gate.observe(first,0));assertFalse(gate.observe(first,250));assertTrue(gate.observe(first,500))
+    assertFalse(gate.observe(first,0));assertTrue(gate.observe(first,250));assertFalse(gate.observe(first,500))
     assertFalse(gate.observe(first,1000));gate.committed(first)
     assertFalse(gate.observe(first,1600));assertFalse(gate.observe(second,1700));assertTrue(gate.observe(second,2200))
   }

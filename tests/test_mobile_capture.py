@@ -56,6 +56,35 @@ def test_partial_iv_screen_is_kept_for_manual_name_selection():
     assert result["material"]["ivs"] == [31, 31, 31, 0, 0, 31]
 
 
+def test_move_named_like_a_species_is_never_guessed_as_species():
+    """Video frame 1 regression: 怪力 is a move and a species; an unreadable
+    name row must not adopt it."""
+    result = parse(
+        line("LL 17 ??'飞草", 20),
+        line("个体值:", 60, width=70), line("31/8/31/31/31/31", 60, x=100),
+        line("性格:害羞(Bashful)", 100),
+        line("特性:收获", 140),
+        line("标记:", 180),
+        line("种子炸弹", 220, x=100), line("终极吸取", 250, x=100),
+        line("光合作用", 280, x=100), line("怪力", 310, x=100))
+    assert result["material"]["species"] == ""
+    assert "怪力" in result["material"]["moves"]
+
+
+def test_bare_species_name_above_the_iv_label_is_still_reviewed():
+    """The fallback still resolves a name row: items above the IV label are
+    eligible even though move lines below it are not."""
+    result = parse(
+        line("热带龙", 20),
+        line("个体值:", 60, width=70), line("31/8/31/31/31/31", 60, x=100),
+        line("性格:害羞(Bashful)", 100),
+        line("标记:", 140),
+        line("种子炸弹", 180, x=100), line("终极吸取", 210, x=100),
+        line("光合作用", 240, x=100), line("怪力", 270, x=100))
+    assert result["material"]["species"] == "热带龙"
+    assert "怪力" in result["material"]["moves"]
+
+
 def test_blank_and_gameplay_frames_are_skipped():
     assert parse()["material"] is None
     assert parse(line("交易行", 20), line("金币 123456", 60))["material"] is None

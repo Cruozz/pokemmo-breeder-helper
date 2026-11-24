@@ -82,8 +82,17 @@ def parse_capture(lines_json: str, visual_gender: str = "", visual_particle: str
     record = database.get(parsed["species"], fuzzy=False) if parsed["species"] else None
     if record is None:
         # Handle a split level/name line and "name Lv.50", but never guess from arbitrary prose.
+        move_items = {id(item) for item in selected[1:]}
+        move_names = {normalize_move(move) for move in parsed["moves"]}
+        label_top = min((OCRProcessor._top(label.box) for label in labels), default=None)
         names = set()
         for item in items:
+            # A move that is also a species name (怪力) is not the species.
+            if id(item) in move_items or normalize_move(item.text) in move_names:
+                continue
+            # The name row sits above the IV labels.
+            if label_top is not None and OCRProcessor._center_y(item.box) >= label_top:
+                continue
             candidate = re.sub(r"(?i)\bL(?:[vw][.,，·]?|[.,，·])\s*\d+", "", item.text)
             candidate = re.sub(r"^(?:名字|名称|名稱|种族|種族|精灵|精靈)\s*[:：]\s*", "", candidate)
             candidate = candidate.replace("♀", "").replace("♂", "").strip(" ：:")
