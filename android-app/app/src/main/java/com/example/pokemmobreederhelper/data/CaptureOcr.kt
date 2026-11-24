@@ -60,6 +60,14 @@ class CaptureOcr(private val bridge: PlannerBridge) : AutoCloseable {
       } finally { if(enlarged!==crop)enlarged.recycle();if(crop!==bitmap)crop.recycle() }
     }
     var result=bridge.parseCapture(AppJson.codec.encodeToString(lines),gender,particle)
+    fun finish(parsed: CaptureRecognition): CaptureRecognition {
+      val material=parsed.material ?: return parsed
+      // Alpha and the hidden-ability diamond are image checks the parser cannot
+      // see; the parser only reports which OCR boxes to inspect.
+      return parsed.copy(material=material.copy(
+        isAlpha=CaptureVisualMarks.alpha(bitmap,parsed.marks?.levelRect()),
+        hasHiddenAbility=CaptureVisualMarks.hiddenAbility(bitmap,parsed.marks?.abilityRects() ?: emptyList())))
+    }
     if(result.material?.ivs?.any { it==null }==true) {
       val label=lines.firstOrNull { Regex("个[体休][值直慎]|個[體休][值直慎]|(?i)\\bivs?\\b").containsMatchIn(it.text.filterNot(Char::isWhitespace)) }
       if(label!=null) {
@@ -101,13 +109,13 @@ class CaptureOcr(private val bridge: PlannerBridge) : AutoCloseable {
             if(replacement!=null) {
               val revised=lines.map { if(it===anchor) replacement else it }
               val improved=bridge.parseCapture(AppJson.codec.encodeToString(revised),gender,particle)
-              if(improved.material?.species?.isNotBlank()==true)return improved
+              if(improved.material?.species?.isNotBlank()==true)return finish(improved)
             }
           } finally { enlarged.recycle();if(crop!==bitmap)crop.recycle() }
         }
       }
     }
-    return result
+    return finish(result)
   }
   override fun close() = recognizer.close()
 }

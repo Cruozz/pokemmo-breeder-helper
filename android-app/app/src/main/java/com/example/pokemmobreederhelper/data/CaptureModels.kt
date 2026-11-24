@@ -1,10 +1,24 @@
 package com.example.pokemmobreederhelper.data
 
+import android.graphics.Rect
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class CaptureLine(val text: String, val box: List<List<Int>>, val alternatives: List<String> = emptyList())
+
+/** OCR anchor boxes reported by the parser for on-device visual checks. */
+@Serializable
+data class CaptureMarks(
+  val level: List<List<Double>>? = null,
+  val ability: List<List<List<Double>>> = emptyList(),
+) {
+  private fun rect(box: List<List<Double>>) = Rect(
+    box.minOf { it[0] }.toInt(), box.minOf { it[1] }.toInt(),
+    box.maxOf { it[0] }.toInt(), box.maxOf { it[1] }.toInt())
+  fun levelRect(): Rect? = level?.takeIf { it.isNotEmpty() }?.let(::rect)
+  fun abilityRects(): List<Rect> = ability.filter { it.isNotEmpty() }.map(::rect)
+}
 
 @Serializable
 data class CaptureRecognition(
@@ -12,6 +26,7 @@ data class CaptureRecognition(
   val warnings: List<String> = emptyList(),
   @SerialName("raw_text") val rawText: String = "",
   val fingerprint: String = "",
+  val marks: CaptureMarks? = null,
 )
 
 @Serializable

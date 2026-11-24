@@ -33,6 +33,12 @@ def parse_capture(lines_json: str, visual_gender: str = "", visual_particle: str
         if isinstance(options, list):
             alternatives[id(item)] = [str(value)[:1000] for value in options[:8]]
     parsed = OCRProcessor.parse(items)
+    # OCR anchor boxes for the Kotlin visual checks (Alpha icon, hidden-ability
+    # diamond). Image analysis stays on-device; only geometry crosses the bridge.
+    level_items = OCRProcessor._level_items(items)
+    _ability_text, ability_items = OCRProcessor._find_ability(items)
+    marks = {"level": level_items[0].box if level_items else None,
+             "ability": [item.box for item in ability_items]}
     if visual_gender in {"M", "F"}:
         parsed["gender"] = visual_gender
         # The colored symbol is often transcribed as a terminal 8. Only strip it
@@ -96,7 +102,8 @@ def parse_capture(lines_json: str, visual_gender: str = "", visual_particle: str
                 break
     # Empty frames and transitions are not candidates; partial detail pages remain reviewable.
     if record is None and not has_iv_label:
-        return json.dumps({"material": None, "warnings": [], "raw_text": parsed["raw_text"]}, ensure_ascii=False)
+        return json.dumps({"material": None, "warnings": [], "raw_text": parsed["raw_text"],
+                           "marks": marks}, ensure_ascii=False)
     warnings = ["请对照画面核对性别、头目、梦特及技能；未显示的字段不会自动补全。"]
     if record is None:
         warnings.append("精灵名称未确认，请手动选择。")
@@ -118,4 +125,5 @@ def parse_capture(lines_json: str, visual_gender: str = "", visual_particle: str
     # A grouping key is not an inventory identity: identical creatures can be separate specimens.
     fingerprint = hashlib.sha256(re.sub(r"\s+", "", parsed["raw_text"]).encode()).hexdigest()
     return json.dumps({"material": material.to_dict(), "warnings": warnings,
-                       "raw_text": parsed["raw_text"], "fingerprint": fingerprint}, ensure_ascii=False)
+                       "raw_text": parsed["raw_text"], "fingerprint": fingerprint,
+                       "marks": marks}, ensure_ascii=False)
