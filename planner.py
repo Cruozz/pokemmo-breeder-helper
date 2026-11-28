@@ -550,6 +550,15 @@ def _make_report_with_candidates(
             lines.append("")
     else:
         lines.append("当前库存没有找到能严格保证目标结果的完整孵化链。")
+        if selected_moves and offspring_record is not None:
+            gap = _egg_move_gap_lines(
+                available_inventory, planning_inventory, offspring_record, selected_moves,
+                target_alpha=target_alpha, allow_alpha_materials=allow_alpha_materials, cost_pricing=cost_pricing,
+            )
+            if gap:
+                lines.append("")
+                lines.append("遗传技能缺口（技能须先传到下列与目标同蛋组的精灵，再传入目标）：")
+                lines.extend(gap)
         lines.append("")
 
     if missing:
@@ -561,6 +570,51 @@ def _make_report_with_candidates(
     lines.append("")
     lines.append("提示：当前规划覆盖种类、普通/头目、性别、IV、性格、蛋组、梦特潜力与所选遗传技能；特殊性别比例费用仍需人工确认。")
     return "\n".join(lines), candidates
+
+
+def _egg_move_gap_lines(
+    available: list[Monster], planning: list[Monster], offspring_record, moves, *,
+    target_alpha: bool, allow_alpha_materials: bool, cost_pricing=None,
+) -> list[str]:
+    """Per selected move: owned entry species of its egg chains and why they were unusable."""
+    species_db, reference = get_species_database(), get_reference_database()
+    planning_ids = {monster.id for monster in planning}
+    alpha_blocked = False
+    lines = []
+    for move in moves:
+        entries = list(dict.fromkeys(
+            route.direct_donor.species for route in reference.egg_move_routes(offspring_record.id, move)
+        ))
+        if not entries:
+            continue
+        parts = []
+        for name in entries[:4]:
+            record = species_db.get(name)
+            family = [item.display_name for item in species_db.evolution_line(record)] if record else [name]
+            owned = [monster for monster in available if monster.planner_usable and monster.species in family]
+            label = "／".join(family)
+            if not owned:
+                parts.append(f"{label} 库存没有")
+                continue
+            protected = sum(monster.id not in planning_ids for monster in owned)
+            wrong_tier = sum(monster.id in planning_ids and monster.is_alpha != target_alpha for monster in owned)
+            usable = len(owned) - protected - wrong_tier
+            detail = [f"可用 {usable} 只"]
+            if wrong_tier and target_alpha:
+                detail.append(f"普通 {wrong_tier} 只（头目目标不能用）")
+            elif wrong_tier:
+                detail.append(f"头目 {wrong_tier} 只" + ("（未允许使用头目素材）" if not allow_alpha_materials else ""))
+                alpha_blocked = alpha_blocked or (usable == 0 and not allow_alpha_materials)
+            if protected:
+                detail.append(f"目标 X 项为 31 受保护 {protected} 只")
+            parts.append(f"{label} " + "，".join(detail))
+        lines.append(f"- {move}：{'；'.join(parts)}")
+    if alpha_blocked:
+        lines.append("勾选“普通目标允许使用头目素材”后重新规划，可用这些头目素材做技能支线（成品仍为普通）。")
+    snapshot = getattr(cost_pricing, "snapshot", None)
+    if lines and getattr(cost_pricing, "require_market_availability", False) and (snapshot is None or snapshot.stale):
+        lines.append("交易行宝可梦行情目前已过期，规划不会自动补购遗传链素材；可在“成本与报价”中为所需素材手动报价后重新规划。")
+    return lines
 
 
 def make_report(

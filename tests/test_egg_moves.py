@@ -203,6 +203,19 @@ class EggMovePlanningTests(unittest.TestCase):
         self.assertTrue(any(line.kind == "技能准备" and line.unit_price is None for line in candidate.cost_report().lines))
         self.assertEqual(len(candidate.root.used_ids), 4)
 
+    def test_failed_skill_plan_explains_protected_chain_entry_species(self):
+        from breeding_cost import PriceBook
+        # No market data: purchases are unavailable, exactly like the stale feed.
+        report, candidates = make_report_with_candidates(
+            [monster("male", "始祖大鸟", "M"), monster("crawdaunt", "铁螯龙虾", "F", is_alpha=True)],
+            "始祖大鸟", "F", "", "31/x/x/x/x/x", [], allow_ditto=False, target_moves=["掉包"],
+            cost_pricing=PriceBook({"require_market_availability": True}, None),
+        )
+        self.assertFalse(candidates, report)
+        self.assertIn("掉包：龙虾小兵／铁螯龙虾 可用 0 只，头目 1 只（未允许使用头目素材）", report)
+        self.assertIn("勾选“普通目标允许使用头目素材”", report)
+        self.assertIn("行情目前已过期", report)
+
     def test_sketch_route_requires_explicit_preparation_instead_of_a_free_move(self):
         _, candidate = self.plan([
             monster("f", "伊布", "F"), monster("m", "图图犬", "M"),

@@ -207,6 +207,7 @@ class App(CosmeticControls):
         self.bulk_workspace = None
         self.editing_monster_id: str | None = None
         self.current_candidates = []
+        self.last_plan_report = ""
         self.target_species_results: list[SpeciesRecord] = []
         self.selected_target_species_id: int | None = None
         self.nature_picker_window: Toplevel | None = None
@@ -5582,6 +5583,7 @@ class App(CosmeticControls):
         self.active_plan = None
         self.proposed_plan = None
         self.current_candidates = []
+        self.last_plan_report = ""
         self.plan_candidate_cache.clear()
         self.expanded_completed_sources.clear()
         self.selected_plan_step_number = None
@@ -5801,6 +5803,8 @@ class App(CosmeticControls):
             messagebox.showerror("规划失败", error)
             return
         self.current_candidates = candidates
+        # Keep a failed run's explanation visible across later redraws.
+        self.last_plan_report = "" if candidates else report
         self.proposed_plan = build_execution_plan(candidates[0]) if candidates else None
         if self.proposed_plan is not None:
             self.proposed_plan.planning_options = {**dict(getattr(self, "pending_plan_options", {})), **candidates[0].cosmetic_options}
@@ -6555,7 +6559,10 @@ class App(CosmeticControls):
     def refresh_plan_status(self) -> None:
         if not hasattr(self, "plan_status_var"):
             return
-        self._render_plan_tree(self.current_candidates[0] if self.current_candidates else None)
+        self._render_plan_tree(
+            self.current_candidates[0] if self.current_candidates else None,
+            "" if self.current_candidates else getattr(self, "last_plan_report", ""),
+        )
         if self.active_plan is not None and self.plan_view_mode == "active":
             self.plan_status_var.set(self.active_plan.status_text())
         elif self.proposed_plan:
@@ -6849,6 +6856,7 @@ class App(CosmeticControls):
                         self.plan_candidate_cache[restored_plan.id] = cached_candidate
                     except Exception:
                         cached_candidate = None
+                self.last_plan_report = ""
                 if cached_candidate is not None:
                     self.current_candidates = [cached_candidate]
                 else:
