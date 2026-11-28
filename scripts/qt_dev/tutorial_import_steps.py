@@ -1,9 +1,9 @@
-# Tutorial screenshots for the 导入ZIP flow: inventory page with the button highlighted,
-# then the import preview window (real dump.zip via GAME_DUMP env var, sandboxed inventory).
+# Tutorial screenshots for the 导入ZIP flow (unmarked) plus widget rectangles for callouts.
+# Uses the real dump.zip from GAME_DUMP against a sandboxed demo inventory.
+import json
 import os
 from PySide6.QtCore import QPoint, QRect
-from PySide6.QtGui import QColor, QPainter, QPen
-from PySide6.QtWidgets import QApplication, QPushButton
+from PySide6.QtWidgets import QApplication, QCheckBox, QComboBox, QPushButton, QSpinBox
 from qt_ui import compat
 from qt_ui.app_dialogs import ChildWindow
 from models import Monster
@@ -27,32 +27,31 @@ for _ in range(3):
     qapp.processEvents()
 
 
-def mark(pixmap, widget, ref_widget):
-    top = widget.mapTo(ref_widget, QPoint(0, 0))
-    rect = QRect(top, widget.size()).adjusted(-5, -5, 5, 5)
-    painter = QPainter(pixmap)
-    pen = QPen(QColor(220, 40, 30))
-    pen.setWidth(6)
-    painter.setPen(pen)
-    painter.drawRect(rect)
-    painter.end()
+def rect(widget, ref):
+    top = widget.mapTo(ref, QPoint(0, 0))
+    return [top.x(), top.y(), top.x() + widget.width(), top.y() + widget.height()]
 
 
-pm = window.grab()
-mark(pm, app.inventory_game_import_button, window)
-pm.save(str(OUT / "tut_inventory.png"))
-print("shot tut_inventory", flush=True)
+def union(*boxes):
+    return [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
+
+
+geometry = {"inventory_button": rect(app.inventory_game_import_button, window)}
+window.grab().save(str(OUT / "tut_inventory.png"))
 
 app.import_game_dump()
-dialogs = [w for w in QApplication.topLevelWidgets()
-           if isinstance(w, ChildWindow) and w.windowTitle() == "导入ZIP" and w.isVisible()]
-assert len(dialogs) == 1, dialogs
-dialog = dialogs[0]
+dialog = next(w for w in QApplication.topLevelWidgets()
+              if isinstance(w, ChildWindow) and w.windowTitle() == "导入ZIP" and w.isVisible())
 for _ in range(3):
     qapp.processEvents()
-pm = dialog.grab()
-for button in dialog.findChildren(QPushButton):
-    if button.text() == "导入":
-        mark(pm, button, dialog)
-pm.save(str(OUT / "tut_dialog.png"))
-print("shot tut_dialog", dialog.size(), flush=True)
+spins = dialog.findChildren(QSpinBox)
+geometry.update(
+    dialog_account=rect(dialog.findChildren(QComboBox)[0], dialog),
+    dialog_pages=union(*(rect(s, dialog) for s in spins)),
+    dialog_pages_frame=rect(spins[0].parentWidget(), dialog),
+    dialog_checks=union(*(rect(c, dialog) for c in dialog.findChildren(QCheckBox))),
+    dialog_import=rect(next(b for b in dialog.findChildren(QPushButton) if b.text() == "导入"), dialog),
+)
+dialog.grab().save(str(OUT / "tut_dialog.png"))
+(OUT / "tut_geometry.json").write_text(json.dumps(geometry), encoding="utf-8")
+print("geometry", geometry, flush=True)
