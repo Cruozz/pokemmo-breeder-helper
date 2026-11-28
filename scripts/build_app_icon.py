@@ -1,4 +1,7 @@
-"""Draw the pixel-art app icon (a Ditto in front of a Pokémon egg) and write assets/app-icon.png/.ico.
+"""Draw the pixel-art app icon (a Ditto in front of a Pokémon egg) for Windows and Android.
+
+Writes assets/app-icon.png/.ico and the Android launcher (android-app/.../breeder_launcher.png: the
+432 px adaptive-icon layer plus the legacy mipmaps), with the art on the red GBA title-bar colour.
 
 Everything is drawn on small pixel grids (32×32, plus a hand-tuned 16×16 for tiny icon sizes) and
 only ever scaled by whole numbers with nearest-neighbour, so the pixels stay crisp:
@@ -16,6 +19,11 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+ANDROID_RES = ROOT / "android-app" / "app" / "src" / "main" / "res"
+ANDROID_BACKGROUND = (200, 60, 40, 255)  # title_bar #C83C28
+# (folder, canvas px, art scale): the adaptive layer keeps the art inside the 66/108 safe zone.
+ANDROID_SIZES = (("drawable-nodpi", 432, 7), ("mipmap-mdpi", 48, 1), ("mipmap-hdpi", 72, 2),
+                 ("mipmap-xhdpi", 96, 2), ("mipmap-xxhdpi", 144, 4), ("mipmap-xxxhdpi", 192, 5))
 PALETTE = {
     "K": (42, 26, 58, 255),      # outline
     "P": (180, 140, 216, 255),   # Ditto
@@ -121,6 +129,15 @@ def render(grid: list[list[str]], scale: int) -> Image.Image:
     return image.resize((size * scale, size * scale), Image.Resampling.NEAREST)
 
 
+def on_background(grid: list[list[str]], canvas: int, scale: int) -> Image.Image:
+    """The art scaled by a whole number and centred (by its drawn pixels) on the Android background."""
+    art = render(grid, scale)
+    left, top, right, bottom = art.getbbox()
+    image = Image.new("RGBA", (canvas, canvas), ANDROID_BACKGROUND)
+    image.alpha_composite(art, ((canvas - (right - left)) // 2 - left, (canvas - (bottom - top)) // 2 - top))
+    return image
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preview", action="store_true")
@@ -130,6 +147,8 @@ def main() -> None:
     render(big, 32).save(assets / "app-icon.png", optimize=True)
     frames = [render(small, 1), render(big, 1), render(small, 3), render(big, 2), render(big, 4), render(big, 8)]
     frames[-1].save(assets / "app-icon.ico", format="ICO", sizes=[frame.size for frame in frames], append_images=frames[:-1])
+    for folder, canvas, scale in ANDROID_SIZES:
+        on_background(big, canvas, scale).save(ANDROID_RES / folder / "breeder_launcher.png", optimize=True)
     if args.preview:
         sheet = Image.new("RGBA", (256 + 128 + 64 + 48 + 32 + 16 + 70, 256), (200, 60, 44, 255))
         x = 10
