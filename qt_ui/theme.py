@@ -185,6 +185,8 @@ QPushButton[variant="danger"]:hover {{ border-image: {url('danger_hover')} 4 4 4
 QPushButton[variant="primary"]:disabled, QPushButton[variant="blue"]:disabled, QPushButton[variant="danger"]:disabled {{ border-image: {url('button_disabled')} 4 4 4 4 stretch stretch; color: {c['disabled']}; }}
 QPushButton#MapLayoutToggle:checked {{ border-image: {url('primary')} 4 4 4 4 stretch stretch; }}
 QPushButton#MapLayoutToggle:checked:hover {{ border-image: {url('primary_hover')} 4 4 4 4 stretch stretch; }}
+QPushButton#DexSegment:checked {{ border-image: {url('primary')} 4 4 4 4 stretch stretch; }}
+QPushButton#DexSegment:checked:hover {{ border-image: {url('primary_hover')} 4 4 4 4 stretch stretch; }}
 QLabel#CycleValue, QFrame#WindowRed QLabel#CycleValue {{ font-size: 24px; color: {c['accent']}; }}
 QWidget#TabPage {{ background: transparent; }}
 QFrame#CostCard {{ background: {c['info_soft']}; border: 2px solid {c['frame']}; }}
