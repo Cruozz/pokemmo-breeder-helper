@@ -1,161 +1,144 @@
-"""Draw the pixel-art app icon (a Ditto in front of a Pokémon egg) for Windows and Android.
+"""Draw the pixel-art app icon (a Ditto wearing the top of an eggshell) for Windows and Android.
 
-Writes assets/app-icon.png/.ico and the Android launcher (android-app/.../breeder_launcher.png: the
-432 px adaptive-icon layer plus the legacy mipmaps), with the art on the red GBA title-bar colour.
+The art is drawn on a 32×32 grid and only scaled by whole numbers with nearest-neighbour, so the
+pixels stay crisp. Writes assets/app-icon.png (1024 px) and assets/app-icon.ico, and the Android
+launcher breeder_launcher.png: the 432 px adaptive-icon layer (full pink background, art inside the
+safe zone) plus legacy mipmaps (the framed icon).
 
-Everything is drawn on small pixel grids (32×32, plus a hand-tuned 16×16 for tiny icon sizes) and
-only ever scaled by whole numbers with nearest-neighbour, so the pixels stay crisp:
-
-    python scripts/build_app_icon.py            (needs Pillow, e.g. PYTHONPATH=vendor)
-    python scripts/build_app_icon.py --preview  (also writes a side-by-side preview to %TEMP%)
+    python scripts/build_app_icon.py   (needs Pillow, e.g. PYTHONPATH=vendor)
 """
 from __future__ import annotations
 
-import argparse
 import math
-import os
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID_RES = ROOT / "android-app" / "app" / "src" / "main" / "res"
-ANDROID_BACKGROUND = (200, 60, 40, 255)  # title_bar #C83C28
-# (folder, canvas px, art scale): the adaptive layer keeps the art inside the 66/108 safe zone.
-ANDROID_SIZES = (("drawable-nodpi", 432, 7), ("mipmap-mdpi", 48, 1), ("mipmap-hdpi", 72, 2),
-                 ("mipmap-xhdpi", 96, 2), ("mipmap-xxhdpi", 144, 4), ("mipmap-xxxhdpi", 192, 5))
-PALETTE = {
-    "K": (42, 26, 58, 255),      # outline
-    "P": (180, 140, 216, 255),   # Ditto
-    "L": (218, 196, 242, 255),   # Ditto light
-    "D": (134, 98, 184, 255),    # Ditto shade
-    "W": (255, 246, 220, 255),   # egg
-    "H": (255, 255, 255, 255),   # egg light
-    "C": (226, 206, 160, 255),   # egg shade
-    "G": (104, 192, 112, 255),   # egg spot
-    "g": (60, 142, 74, 255),     # egg spot shade
-}
+N = 32
+INK = (44, 28, 64)
+DITTO = [(120, 82, 176), (160, 120, 212), (192, 156, 236), (226, 204, 252)]
+EGG = [(214, 188, 140), (246, 232, 196), (255, 248, 230), (255, 255, 255)]
+SPOT = [(52, 140, 76), (96, 196, 104), (150, 228, 140)]
+BLUSH = (246, 150, 186)
+PINK, PINK_RING = (246, 184, 200), (252, 222, 230)
+SPOT_MID = [(0, 0, 2), (1, 0, 1), (0, 1, 1), (1, 1, 0)]
+SPOT_SMALL = [(0, 0, 1), (1, 0, 0)]
+SAFE_RADIUS = 432 * 33 / 108  # adaptive icon: 66 dp safe circle in the 108 dp layer
 
 
-def _egg(size: int) -> set[tuple[int, int]]:
-    s = size / 32
-    cx, cy, rx, ry = 21.5 * s, 12.6 * s, 6.6 * s, 9.4 * s
+def ellipse(cx, cy, rx, ry):
+    return {(x, y) for y in range(N) for x in range(N) if ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 <= 1}
+
+
+def egg_mask(cx, cy, rx, ry, taper=0.18):
     cells = set()
-    for y in range(size):
-        t = (y + 0.5 - cy) / ry
-        if abs(t) >= 1:
-            continue
-        half = rx * math.sqrt(1 - t * t) * (1 + 0.16 * t)
-        for x in range(size):
-            if abs(x + 0.5 - cx) <= half:
-                cells.add((x, y))
+    for y in range(N):
+        t = (y + .5 - cy) / ry
+        if abs(t) < 1:
+            half = rx * math.sqrt(1 - t * t) * (1 + taper * t)
+            cells |= {(x, y) for x in range(N) if abs(x + .5 - cx) <= half}
     return cells
 
 
-# Hand-drawn Ditto (outline, light, base, shade): a melted blob with two raised arm nubs, dot eyes and a
-# wide smile. (column, row) of the top-left cell on the 32 and 16 grids.
-DITTO = {32: ((1, 14), (
-    "........KKKKKK........",
-    "......KKLLLLLLKK......",
-    ".....KLLPPPPPPPPK.....",
-    ".KK.KLPPPPPPPPPPPK.KK.",
-    "KLLKLPPPPPPPPPPPPPKPDK",
-    "KLPPPPPPPPPPPPPPPPPPDK",
-    ".KPPPPPPKPPPPPKPPPPDK.",
-    "..KPPPPPKPPPPPKPPPPDK.",
-    "..KPPPPPPPPPPPPPPPPDK.",
-    ".KPPPPPKPPPPPPPKPPPPDK",
-    ".KPPPPPPKKKKKKKPPPPPDK",
-    "KLPPPPPPPPPPPPPPPPPPDK",
-    "KPPPPPPPPPPPPPPPPPPPDK",
-    ".KDDPPPPPPPPPPPPPPDDK.",
-    "..KKDDDDDDDDDDDDDDKK..",
-    "....KKKKKKKKKKKKKK....",
-)), 16: ((0, 6), (
-    "....KKKK....",
-    "...KLLPPK...",
-    "KKKPPPPPPKKK",
-    "KLPPKPPKPPDK",
-    ".KPPPPPPPDK.",
-    "KPPKPPPPKPDK",
-    "KPPPKKKKPPDK",
-    "KLPPPPPPPPDK",
-    ".KDDDDDDDDK.",
-    "..KKKKKKKK..",
-))}
-
-
-def _outline(mask: set[tuple[int, int]], size: int) -> set[tuple[int, int]]:
+def outline(mask):
     return {(x + dx, y + dy) for x, y in mask for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
-            if 0 <= x + dx < size and 0 <= y + dy < size and (x + dx, y + dy) not in mask}
+            if 0 <= x + dx < N and 0 <= y + dy < N and (x + dx, y + dy) not in mask}
 
 
-def draw(size: int) -> list[list[str]]:
-    grid = [["." for _ in range(size)] for _ in range(size)]
-    egg = _egg(size)
-    for x, y in _outline(egg, size):
-        grid[y][x] = "K"
-    xs = [x for x, _ in egg]
-    ys = [y for _, y in egg]
-    left, right, top, bottom = min(xs), max(xs), min(ys), max(ys)
-    for x, y in egg:
-        u = (x - left) / max(1, right - left)
-        v = (y - top) / max(1, bottom - top)
-        grid[y][x] = "C" if u + 0.7 * v > 1.18 or (x + 1, y) not in egg else "W"
-    for hx, hy in ((18, 6), (18, 7), (19, 5), (17, 8)) if size == 32 else ((9, 3), (9, 4)):
-        if (hx, hy) in egg:
-            grid[hy][hx] = "H"
-    spots = [(22, 6, 3), (25, 11, 2), (19, 12, 2), (23, 16, 3)] if size == 32 else [(11, 3, 1), (12, 6, 1), (9, 7, 1)]
-    for sx, sy, r in spots:
-        for y in range(sy, sy + r):
-            for x in range(sx, sx + r):
-                if (x, y) in egg and (x + 1, y) in egg:
-                    grid[y][x] = "g" if (x == sx + r - 1 or y == sy + r - 1) and r > 1 else "G"
-    (left, top), rows = DITTO[size]
-    for dy, row in enumerate(rows):
-        for dx, key in enumerate(row):
-            if key != ".":
-                grid[top + dy][left + dx] = key
-    return grid
+def draw_object(pixels, mask, tones, center, radii):
+    """Fill with sphere-style banding lit from the upper left, then a dark outline."""
+    (cx, cy), (rx, ry) = center, radii
+    lx, ly, lz = -.55, -.7, .6
+    norm = math.sqrt(lx * lx + ly * ly + lz * lz)
+    for x, y in mask:
+        u, v = (x + .5 - cx) / rx, (y + .5 - cy) / ry
+        value = (u * lx + v * ly + math.sqrt(max(0.0, 1 - u * u - v * v)) * lz) / norm
+        pixels[(x, y)] = tones[3 if value > .9 else 2 if value > .55 else 1 if value > .05 else 0]
+    for cell in outline(mask):
+        pixels[cell] = INK
 
 
-def render(grid: list[list[str]], scale: int) -> Image.Image:
-    size = len(grid)
-    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    for y, row in enumerate(grid):
-        for x, key in enumerate(row):
-            if key != ".":
-                image.putpixel((x, y), PALETTE[key])
-    return image.resize((size * scale, size * scale), Image.Resampling.NEAREST)
+def frame(pixels):
+    """Rounded GBA-style tile: dark edge, light inner ring, pink fill."""
+    r = 6
+    mask = {(x, y) for y in range(N) for x in range(N)
+            if not ((x < r or x >= N - r) and (y < r or y >= N - r))
+            or min(math.hypot(x + .5 - cx, y + .5 - cy) for cx in (r, N - r) for cy in (r, N - r)) <= r}
+    edge = {(x, y) for x, y in mask if any((x + dx, y + dy) not in mask for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    ring = {(x, y) for x, y in mask - edge if any((x + dx, y + dy) in edge for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    for cell in mask:
+        pixels[cell] = INK if cell in edge else PINK_RING if cell in ring else PINK
 
 
-def on_background(grid: list[list[str]], canvas: int, scale: int) -> Image.Image:
-    """The art scaled by a whole number and centred (by its drawn pixels) on the Android background."""
-    art = render(grid, scale)
-    left, top, right, bottom = art.getbbox()
-    image = Image.new("RGBA", (canvas, canvas), ANDROID_BACKGROUND)
-    image.alpha_composite(art, ((canvas - (right - left)) // 2 - left, (canvas - (bottom - top)) // 2 - top))
+def draw(framed: bool = True) -> dict[tuple[int, int], tuple]:
+    pixels: dict[tuple[int, int], tuple] = {}
+    if framed:
+        frame(pixels)
+    # Ditto: a melted blob with a domed top, flat base and a raised arm nub on each side.
+    cx, cy, w, h = 16, 19.5, 26, 16
+    ditto = ellipse(cx, cy + h * .15, w * .5, h * .42) | ellipse(cx, cy - h * .12, w * .36, h * .36)
+    ditto = {(x, y) for x, y in ditto if y + .5 <= cy + h * .5}
+    ditto |= ellipse(cx - w * .45, cy - h * .05, w * .13, h * .16) | ellipse(cx + w * .45, cy - h * .1, w * .13, h * .16)
+    draw_object(pixels, ditto, DITTO, (16, 20), (13, 8))
+    for side in (-1, 1):
+        eye = round(16 + side * 4.5 - .5)
+        for x in (eye, eye - side):
+            pixels[(x, 18)] = pixels[(x, 19)] = INK
+        pixels[(eye + side * 2, 20)] = pixels[(eye + side, 20)] = BLUSH
+    for x in range(13, 19):
+        pixels[(x, 23)] = INK
+    pixels[(12, 22)] = pixels[(19, 22)] = INK
+    # The top half of an eggshell, worn as a hat, with a zigzag crack.
+    shell = egg_mask(16, 13, 8, 9, taper=.05)
+    hat = {(x, y) for x, y in shell if y < 11 + (x // 2) % 2}
+    draw_object(pixels, hat, EGG, (16, 9), (8, 6))
+    for (sx, sy), shape in (((13, 6), SPOT_MID), ((19, 8), SPOT_SMALL)):
+        for dx, dy, tone in shape:
+            if (sx + dx, sy + dy) in hat:
+                pixels[(sx + dx, sy + dy)] = SPOT[tone]
+    return pixels
+
+
+def render(pixels, scale: int) -> Image.Image:
+    image = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    for (x, y), color in pixels.items():
+        image.putpixel((x, y), (*color, 255))
+    return image.resize((N * scale, N * scale), Image.Resampling.NEAREST)
+
+
+def adaptive_layer(pixels, canvas: int = 432) -> Image.Image:
+    """Full pink background with the art at the largest whole scale that stays inside the safe circle."""
+    cells = list(pixels)
+    left = min(x for x, _ in cells)
+    right = max(x for x, _ in cells) + 1
+    top = min(y for _, y in cells)
+    bottom = max(y for _, y in cells) + 1
+    mid_x, mid_y = (left + right) / 2, (top + bottom) / 2
+    reach = max(math.hypot(x + dx - mid_x, y + dy - mid_y) for x, y in cells for dx in (0, 1) for dy in (0, 1))
+    scale = int(SAFE_RADIUS // reach)
+    art = render(pixels, scale)
+    image = Image.new("RGBA", (canvas, canvas), (*PINK, 255))
+    image.alpha_composite(art, (round(canvas / 2 - mid_x * scale), round(canvas / 2 - mid_y * scale)))
     return image
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--preview", action="store_true")
-    args = parser.parse_args()
-    big, small = draw(32), draw(16)
+    framed, bare = draw(), draw(framed=False)
     assets = ROOT / "assets"
-    render(big, 32).save(assets / "app-icon.png", optimize=True)
-    frames = [render(small, 1), render(big, 1), render(small, 3), render(big, 2), render(big, 4), render(big, 8)]
+    render(framed, 32).save(assets / "app-icon.png", optimize=True)
+    tile32 = render(framed, 1)
+    frames = [tile32.resize((16, 16), Image.Resampling.BOX), tile32, render(framed, 2).resize((48, 48), Image.Resampling.BOX),
+              render(framed, 2), render(framed, 4), render(framed, 8)]
     frames[-1].save(assets / "app-icon.ico", format="ICO", sizes=[frame.size for frame in frames], append_images=frames[:-1])
-    for folder, canvas, scale in ANDROID_SIZES:
-        on_background(big, canvas, scale).save(ANDROID_RES / folder / "breeder_launcher.png", optimize=True)
-    if args.preview:
-        sheet = Image.new("RGBA", (256 + 128 + 64 + 48 + 32 + 16 + 70, 256), (200, 60, 44, 255))
-        x = 10
-        for frame in reversed(frames):
-            sheet.alpha_composite(frame, (x, 0))
-            x += frame.width + 10
-        sheet.save(Path(os.environ.get("TEMP", ".")) / "app-icon-preview.png")
+    adaptive_layer(bare).save(ANDROID_RES / "drawable-nodpi" / "breeder_launcher.png", optimize=True)
+    for folder, canvas, scale in (("mipmap-mdpi", 48, 1), ("mipmap-hdpi", 72, 2), ("mipmap-xhdpi", 96, 3),
+                                  ("mipmap-xxhdpi", 144, 4), ("mipmap-xxxhdpi", 192, 6)):
+        image = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+        offset = (canvas - N * scale) // 2
+        image.alpha_composite(render(framed, scale), (offset, offset))
+        image.save(ANDROID_RES / folder / "breeder_launcher.png", optimize=True)
 
 
 if __name__ == "__main__":
