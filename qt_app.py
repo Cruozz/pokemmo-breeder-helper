@@ -186,7 +186,9 @@ def main() -> int:
     configure_high_dpi()
     backup_user_data()
     qapp = QApplication(sys.argv)
-    qapp.setWindowIcon(QIcon(str(ASSET_DIR / "app-icon.png")))
+    # The .ico carries crisp pre-drawn sizes; Qt would blur the 1024 px PNG down to 16/32 px.
+    icon = QIcon(str(ASSET_DIR / "app-icon.ico"))
+    qapp.setWindowIcon(icon if not icon.isNull() else QIcon(str(ASSET_DIR / "app-icon.png")))
     apply_theme(qapp)
     from qt_ui.qt_app_window import QtApp, QtMainWindow, legacy
 

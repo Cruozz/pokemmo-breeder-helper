@@ -115,11 +115,29 @@ class LiveViewTests(unittest.TestCase):
     def test_paused_timer_does_not_make_network_calls(self):
         client = Mock()
         page = self.page(client=client)
+        page.catch_up.clear()
         page.network_enabled = True
         page.auto_var.set(False)
         page.after_cancel(page.poll_after)
         page._tick()
         client.fetch.assert_not_called()
+
+    def test_opening_with_outdated_data_catches_up_once_even_when_paused(self):
+        page = self.page()
+        page.network_enabled = True
+        page.auto_var.set(False)
+        page.after_cancel(page.poll_after)
+        with patch("live_views.threading.Thread") as worker:
+            page._tick()
+            page.after_cancel(page.poll_after)
+        worker.assert_called_once()
+        self.assertEqual(worker.call_args.kwargs["args"][2], ["cave", "alpha"])
+        page.in_flight = False
+        self.assertEqual(page.automatic_kinds(time.time(), time.monotonic() + 60), [])
+        fresh = self.page()
+        fresh._apply_result("cave", self.cave, None)
+        fresh._apply_result("alpha", self.alpha, None)
+        self.assertEqual(fresh.automatic_kinds(time.time(), time.monotonic()), [])
 
     def test_navigation_and_cave_content_fit_minimum_window(self):
         with patch("app.LiveWorkspace", side_effect=lambda parent: LiveWorkspace(parent, cache_path=self.cache, autostart=False)):
@@ -162,6 +180,7 @@ class LiveViewTests(unittest.TestCase):
 
     def test_cave_uses_fixed_slots_even_when_alpha_is_paused(self):
         page = self.page()
+        page.catch_up.clear()
         page.auto_var.set(False)
         due = page.cave_due_at
         self.assertEqual(page.automatic_kinds(due - 0.01, time.monotonic()), [])
@@ -174,6 +193,7 @@ class LiveViewTests(unittest.TestCase):
 
     def test_cave_catchup_is_one_request_and_failure_does_not_minute_poll(self):
         page = self.page()
+        page.catch_up.clear()
         page.auto_var.set(False)
         due = page.cave_due_at
         with patch("live_views.time.time", return_value=due + 21601), patch("live_views.threading.Thread") as worker:

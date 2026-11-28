@@ -333,7 +333,10 @@ class MarketWorkspace(ttk.Frame):
         self.minimum_interval = snapshot.minimum_interval
         self.next_due = time.monotonic() + snapshot.interval
         self.auto_check.configure(text=f'自动刷新（{snapshot.interval // 60}分钟）')
-        self.status.set(f"{'本机缓存' if cached else '来源旧快照' if snapshot.stale else '已更新'} · 网站更新 {format_time(snapshot.updated_at)} · 采集 {format_time(snapshot.source_at)}（北京时间）")
+        # The site's "stale" flag follows its Pokémon feed; item quotes carry their own times.
+        self.status.set(f"{'本机缓存' if cached else '已更新'} · 网站更新 {format_time(snapshot.updated_at)}（北京时间）"
+                        + (f" · 宝可梦行情停在 {format_time(snapshot.source_at)}，来源网站未再更新，仅供参考" if snapshot.stale
+                           else f" · 采集 {format_time(snapshot.source_at)}"))
         if not cached:
             self.fetched_at = time.time()
             try:

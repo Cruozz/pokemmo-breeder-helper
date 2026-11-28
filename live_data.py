@@ -21,6 +21,10 @@ SOURCE_URLS = {"alpha": BASE_URL + "/", "cave": BASE_URL + "/rotations"}
 MAX_RESPONSE_BYTES = 3 * 1024 * 1024
 INTERVALS = {"30 秒": 30, "1 分钟": 60, "3 分钟": 180, "5 分钟": 300}
 BEIJING_TZ = timezone(timedelta(hours=8))
+# One alpha per in-game day: slots start every 6 h at 00/06/12/18 UTC, the alpha appears within the
+# first 4 h 45 min of its slot and stays 75 min.
+ALPHA_SLOT = 21600
+ALPHA_WINDOW = 4 * 3600 + 45 * 60
 
 
 def next_cave_refresh(now: float) -> float:
@@ -203,15 +207,25 @@ def local_time(timestamp: float | None) -> str:
     return datetime.fromtimestamp(timestamp).astimezone().strftime("%m-%d %H:%M") if timestamp else "未提供"
 
 
+def local_clock(timestamp: float) -> str:
+    return datetime.fromtimestamp(timestamp).astimezone().strftime("%H:%M")
+
+
 def alpha_status(report: AlphaReport, now: float) -> str:
     if report.reported_at is not None and report.reported_at > now + 120:
         return "时间异常，请核对电脑时间"
     if report.expires_at is None:
         return "结束时间未提供，当前是否出现待确认"
-    if now >= report.expires_at:
-        return "预计已结束 · 暂无新的头目上报"
-    minutes = max(1, int((report.expires_at - now + 59) // 60))
-    return f"预计仍在出现 · 约剩 {minutes} 分钟"
+    if now < report.expires_at:
+        minutes = max(1, int((report.expires_at - now + 59) // 60))
+        return f"预计仍在出现 · 约剩 {minutes} 分钟"
+    slot = now // ALPHA_SLOT * ALPHA_SLOT
+    upcoming = f"下一只最早 {local_clock(slot + ALPHA_SLOT)} 出现"
+    if report.expires_at - 75 * 60 >= slot:
+        return "预计已结束 · 本时段头目已出现过 · " + upcoming
+    if now < slot + ALPHA_WINDOW:
+        return f"上一只预计已结束 · 本时段（{local_clock(slot)}–{local_clock(slot + ALPHA_WINDOW)}）还没人上报，可能随时出现"
+    return "预计已结束 · 本时段没有上报 · " + upcoming
 
 
 def cave_status(report: CaveRotation, now: float) -> str:

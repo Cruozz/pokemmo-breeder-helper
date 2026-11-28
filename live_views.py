@@ -78,6 +78,9 @@ class LiveWorkspace(ttk.Frame):
         self.network_enabled = autostart
         self.cave_due_at = next_cave_refresh(time.time())
         self.active_kinds = set()
+        # Opening the page fetches each outdated feed once, even with the alpha timer paused or before
+        # the next fixed cave slot; afterwards only the timer, the fixed slots and manual refresh apply.
+        self.catch_up = {"alpha", "cave"}
         self.poll_after = None
         self.database = get_species_database()
         self.atlas = PortraitAtlas()
@@ -225,13 +228,16 @@ class LiveWorkspace(ttk.Frame):
             # next fixed slot or an explicit manual refresh, never minute polling.
             self.cave_due_at = next_cave_refresh(wall)
         self.active_kinds = set(kinds)
+        self.catch_up.difference_update(kinds)
         self.refresh_button.configure(state="disabled")
         threading.Thread(target=LiveWorkspace._fetch, args=(self.client, self.result_queue, kinds),
                          name="pokemmo-live-info", daemon=True).start()
 
     def automatic_kinds(self, wall, mono):
-        kinds = ["cave"] if wall >= self.cave_due_at else []
-        if self.auto_var.get() and mono >= self.feeds["alpha"].next_due:
+        cave = self.feeds["cave"].data
+        cave_outdated = not (isinstance(cave, CaveRotation) and cave.starts_at <= wall < cave.expires_at)
+        kinds = ["cave"] if wall >= self.cave_due_at or ("cave" in self.catch_up and cave_outdated) else []
+        if (self.auto_var.get() and mono >= self.feeds["alpha"].next_due) or ("alpha" in self.catch_up and not self.feeds["alpha"].confirmed):
             kinds.append("alpha")
         return kinds
 
@@ -329,6 +335,8 @@ class LiveWorkspace(ttk.Frame):
             text = cave_status(state.data, now)
             if self._stale(state, now) and state.data.starts_at <= now < state.data.expires_at:
                 text = "当前轮换待确认 · " + text
+            if not any(state.data.singles + state.data.rare_singles):
+                text += " · 来源本轮只提供群怪资料"
             self.cave_status.set(text)
 
     def _stale(self, state, now):

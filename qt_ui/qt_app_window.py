@@ -206,7 +206,8 @@ class QtApp(QtDialogsMixin, legacy.App):
         icon = Label()
         pixmap = QPixmap(str(ASSET_DIR / "app-icon.png"))
         if not pixmap.isNull():
-            icon.setPixmap(pixmap.scaled(28, 28, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+            # Pixel art: nearest-neighbour down to the 32 px grid it was drawn on.
+            icon.setPixmap(pixmap.scaled(32, 32, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.FastTransformation))
         row.addWidget(icon)
         title = Label("孵蛋助手")
         title.setObjectName("TitleText")

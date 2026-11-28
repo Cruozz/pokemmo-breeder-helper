@@ -80,6 +80,7 @@ class QtLiveWorkspace(_TkHost, _StopInit, live_views.LiveWorkspace):
         self.network_enabled = autostart
         self.cave_due_at = next_cave_refresh(time.time())
         self.active_kinds = set()
+        self.catch_up = {"alpha", "cave"}
         self.poll_after = None
         self.database = get_species_database()
         self.atlas = PortraitAtlas()

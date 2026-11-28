@@ -52,6 +52,15 @@ class LiveDataTests(unittest.TestCase):
         self.assertIn("待确认", alpha_status(unknown, 1790625000))
         self.assertIn("时间异常", alpha_status(report, report.reported_at - 1000))
 
+    def test_ended_alpha_explains_the_current_time_slot(self):
+        slot = 1790618400  # 00:00 UTC; slots last 6 h and alphas appear in the first 4 h 45 min.
+        earlier = AlphaReport("Salamence", 373, "Hoenn", "Sky Pillar", slot - 3 * 3600, slot - 3 * 3600 + 4500)
+        self.assertIn("还没人上报，可能随时出现", alpha_status(earlier, slot + 3600))
+        self.assertIn("本时段没有上报", alpha_status(earlier, slot + 5 * 3600))
+        current = AlphaReport("Salamence", 373, "Hoenn", "Sky Pillar", slot + 3600, slot + 3600 + 4500)
+        self.assertIn("本时段头目已出现过", alpha_status(current, slot + 3 * 3600))
+        self.assertIn("下一只最早", alpha_status(current, slot + 3 * 3600))
+
     def test_cave_categories_and_utc_window(self):
         cave = parse_cave(CAVE_HTML)
         self.assertEqual(cave.singles[0], "Venomoth")

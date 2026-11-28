@@ -160,7 +160,8 @@ class PriceBook:
             catalog = load_catalog()
             matches = [item for item in catalog["items"] if item["name"] in {"不变之石", "不变石"}]
             usable = [snapshot.items[item["id"]] for item in matches if item["id"] in snapshot.items]
-            usable = [quote for quote in usable if quote.price is not None and not quote.stale and not snapshot.stale and quote.at is not None]
+            # Item quotes carry their own time; the snapshot-wide stale flag follows the Pokémon feed.
+            usable = [quote for quote in usable if quote.price is not None and not quote.stale and quote.at is not None]
             self.auto_everstone = {"price": usable[0].price, "at": usable[0].at} if len(usable) == 1 else None
 
     def to_dict(self, *, include_materials=True):
