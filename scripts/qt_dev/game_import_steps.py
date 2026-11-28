@@ -27,7 +27,8 @@ else:
     app.accounts = ["角色甲", "角色乙"]
     save_inventory(app.inventory)
 
-compat.filedialog.askopenfilename = classmethod(lambda cls, **kw: str(path))
+starts = []
+compat.filedialog.askopenfilename = classmethod(lambda cls, **kw: starts.append(kw.get("initialdir")) or str(path))
 app._select_workspace_mode("inventory")
 qapp.processEvents()
 button = app.inventory_game_import_button
@@ -35,7 +36,7 @@ assert button.isVisible() and button.geometry().right() <= button.parentWidget()
 shot("game_import_inventory_before")
 
 app.import_game_dump()
-dialogs = [w for w in QApplication.topLevelWidgets() if isinstance(w, ChildWindow) and w.windowTitle() == "导入游戏导出" and w.isVisible()]
+dialogs = [w for w in QApplication.topLevelWidgets() if isinstance(w, ChildWindow) and w.windowTitle() == "导入ZIP" and w.isVisible()]
 assert len(dialogs) == 1, dialogs
 dialog = dialogs[0]
 for _ in range(3):
@@ -67,4 +68,7 @@ if not real:
     assert next(item for item in stored.values() if item.species == "皮卡丘").position_label == "6-1,6"
     assert not dialog.isVisible()
     print("status:", app.status_var.get())
+    compat.filedialog.askopenfilename = classmethod(lambda cls, **kw: starts.append(kw.get("initialdir")) or "")
+    app.import_game_dump()
+    assert starts[-1] == str(Path(path)), starts
     shot("game_import_inventory_after")

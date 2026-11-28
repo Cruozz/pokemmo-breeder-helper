@@ -136,7 +136,7 @@ def run_self_test(report_path: Path) -> int:
         app.import_game_dump()
         qapp.processEvents()
         previews = [widget for widget in qapp.topLevelWidgets()
-                    if isinstance(widget, ChildWindow) and widget.windowTitle() == "导入游戏导出" and widget.isVisible()]
+                    if isinstance(widget, ChildWindow) and widget.windowTitle() == "导入ZIP" and widget.isVisible()]
         report["game_import_preview"] = bool(previews)
         assert previews
         previews[0].destroy()

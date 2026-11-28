@@ -10,7 +10,8 @@ import zipfile
 
 from game_dump import NO_MONSTERS, SOURCE, box_summary, infer_box_pages, load_game_dump, plan_import, remap_boxes, suggest_account
 from models import Monster
-from storage import data_dir, load_inventory, save_imported_inventory, save_inventory, undo_last_inventory_deletion
+from storage import (data_dir, load_game_dump_path, load_inventory, save_game_dump_path, save_imported_inventory, save_inventory,
+                     undo_last_inventory_deletion)
 
 
 def game_monster(object_id: str, slot: int, species_id: int, species_name: str, ivs: str, **extra) -> dict:
@@ -159,6 +160,11 @@ class GameDumpTests(unittest.TestCase):
         self.assertEqual([item.moves for item in load_inventory()], [["十万伏特"]])
         self.assertEqual([item.id for item in undo_last_inventory_deletion()], ["drop"])
         self.assertEqual({item.id for item in load_inventory()}, {"keep", "drop"})
+
+    def test_remembers_the_last_dump_path(self):
+        self.assertEqual(load_game_dump_path(), "")
+        save_game_dump_path(r"E:\Games\PokeMMO\dump\resources\dump.zip")
+        self.assertEqual(load_game_dump_path(), r"E:\Games\PokeMMO\dump\resources\dump.zip")
 
 
 if __name__ == "__main__":

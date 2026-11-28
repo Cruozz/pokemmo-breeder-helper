@@ -8,7 +8,7 @@ from collections import Counter
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QSpinBox
 
 from game_dump import ImportPlan, box_summary, infer_box_pages, load_game_dump, plan_import, remap_boxes, suggest_account
-from storage import save_accounts, save_active_plan, save_imported_inventory
+from storage import load_game_dump_path, save_accounts, save_active_plan, save_game_dump_path, save_imported_inventory
 
 from .compat import BooleanVar, StringVar, filedialog, messagebox
 from .theme import PIXEL_UI_COLORS
@@ -18,20 +18,29 @@ from .widgets import window_frame
 GENDER_NAMES = {"F": "母", "M": "公", "N": "无性别"}
 
 
+def _remembered_start() -> str:
+    """The dump.zip used last time (preselected in the file dialog), or its folder if the file is gone."""
+    text = load_game_dump_path()
+    if not text:
+        return ""
+    remembered = Path(text)
+    return str(remembered) if remembered.is_file() else str(remembered.parent) if remembered.parent.is_dir() else ""
+
+
 def open_game_import(app) -> None:
     path = filedialog.askopenfilename(
         title="选择 PokeMMO 导出的 dump.zip（游戏目录\\dump\\resources）",
-        filetypes=[("PokeMMO 导出", ("*.zip", "*.json")), ("所有文件", "*.*")],
-        initialdir=getattr(app, "game_dump_dir", ""),
+        filetypes=[("PokeMMO 导出 ZIP", ("*.zip", "*.json")), ("所有文件", "*.*")],
+        initialdir=_remembered_start(),
     )
     if not path:
         return
-    app.game_dump_dir = str(Path(path).parent)
     try:
         dump = load_game_dump(path, species_db=app.species_db, reference_db=app.reference_db)
     except ValueError as exc:
         messagebox.showerror("导入失败", str(exc))
         return
+    save_game_dump_path(str(Path(path)))
     if not dump.stored:
         messagebox.showwarning("没有仓库精灵", "导出文件里没有仓库中的精灵。队伍和对战盒没有仓位，不会导入。")
         return
@@ -41,7 +50,7 @@ def open_game_import(app) -> None:
     account_var = StringVar(value=suggested or app.account_var.get().strip() or (accounts[0] if accounts else ""))
     replace_var, remove_var = BooleanVar(value=False), BooleanVar(value=False)
     window = app._new_child_window()
-    window.title("导入游戏导出")
+    window.title("导入ZIP")
     window.resize(1080, 780)
     window.minsize(820, 560)
     window.grab_set()
@@ -61,7 +70,7 @@ def open_game_import(app) -> None:
     replace_check = Checkbutton("", replace_var)
     remove_check = Checkbutton("", remove_var)
     window.body.addWidget(window_frame(
-        "游戏导出",
+        "ZIP 内容",
         Label("、".join(notes), style="Section.TLabel", wrap=True),
         Label(f"文件：{path}", style="Muted.TLabel", wrap=True),
         account_row,
@@ -201,7 +210,7 @@ def open_game_import(app) -> None:
         app.refresh_plan_status()
         replaced = len(plan.conflicts) if replace else 0
         app.status_var.set(
-            f"已导入游戏导出到“{plan.account}”：更新 {len(plan.updated)} 只、新增 {len(plan.added) + replaced} 只"
+            f"已导入 ZIP 到“{plan.account}”：更新 {len(plan.updated)} 只、新增 {len(plan.added) + replaced} 只"
             + (f"（替换 {replaced} 只）" if replaced else "") + (f"、删除 {len(plan.missing)} 只" if remove else "")
             + f"；导入前库存已备份到 {backup.name}。")
         window.destroy()

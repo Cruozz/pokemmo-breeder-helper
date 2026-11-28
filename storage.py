@@ -59,6 +59,24 @@ def load_accounts() -> list[str]:
     return _account_labels(values)
 
 
+def load_game_dump_path() -> str:
+    """The dump.zip chosen last time, so "导入ZIP" opens on it again."""
+    with closing(_connect()) as connection:
+        row = connection.execute("SELECT value FROM metadata WHERE key='game_dump_path'").fetchone()
+    try:
+        value = json.loads(row["value"]) if row is not None else ""
+    except (json.JSONDecodeError, TypeError):
+        value = ""
+    return value if isinstance(value, str) else ""
+
+
+def save_game_dump_path(path: str) -> None:
+    with closing(_connect()) as connection:
+        connection.execute("INSERT OR REPLACE INTO metadata(key, value) VALUES ('game_dump_path', ?)",
+                           (json.dumps(str(path), ensure_ascii=False),))
+        connection.commit()
+
+
 def _account_labels(accounts: list[str]) -> list[str]:
     return list(dict.fromkeys(str(value).strip() for value in accounts if str(value).strip()))
 
