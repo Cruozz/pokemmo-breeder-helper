@@ -183,6 +183,26 @@ class EggMovePlanningTests(unittest.TestCase):
         self.assertTrue(all(step.child.moves == ["污泥攻击"] for step in plan.steps))
         self.assertEqual(len(candidate.root.used_ids), 4)
 
+    def test_cross_group_donor_that_can_relearn_the_move_is_prepared_first(self):
+        # User rule (2026-11-28): an owned donor whose own form learns the move
+        # (here Gulpin at Lv.10, via the Move Reminder) counts as a carrier
+        # after an explicit preparation step, even through other egg groups.
+        report, candidate = self.plan([
+            monster("bulba", "妙蛙种子", "F"),
+            monster("mudkip", "水跃鱼", "F", ivs=[1] * 6),
+            monster("shellos", "无壳海兔", "F", ivs=[1] * 6),
+            monster("gulpin", "溶食兽", "M", ivs=[1] * 6),
+        ], ["污泥攻击"], species="妙蛙种子")
+        self.assertEqual(candidate.root.purchases, 0)
+        self.assertEqual(candidate.root.inherited_moves, frozenset({"污泥攻击"}))
+        self.assertIn("配种前准备 溶食兽：升级至 10 级学习", report)
+        plan = build_execution_plan(candidate)
+        self.assertEqual([step.child.species for step in plan.steps], ["无壳海兔", "水跃鱼", "妙蛙种子"])
+        self.assertTrue(any(item["move"] == "污泥攻击" and "升级至 10 级" in item["method"]
+                            for step in plan.steps for item in step.preparations))
+        self.assertTrue(any(line.kind == "技能准备" and line.unit_price is None for line in candidate.cost_report().lines))
+        self.assertEqual(len(candidate.root.used_ids), 4)
+
     def test_sketch_route_requires_explicit_preparation_instead_of_a_free_move(self):
         _, candidate = self.plan([
             monster("f", "伊布", "F"), monster("m", "图图犬", "M"),

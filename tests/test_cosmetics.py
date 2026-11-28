@@ -157,6 +157,22 @@ def test_zero_v_male_costume_can_convert_with_a_braced_one_v_ditto():
     assert candidates[0].root.used_ids==frozenset({"costume","ditto"})
 
 
+@pytest.mark.parametrize("particles", [(), ("sarcophagus",)])
+def test_conversion_only_ditto_may_be_an_allowed_alpha_and_carry_the_target_particle(particles):
+    # User report 2026-11-28 (5V Archeops + 灵棺): with Ditto limited to the one-time
+    # maternal conversion, owned alpha Dittos were skipped even with alpha materials
+    # allowed, so the route bought a Ditto and the 灵棺 Ditto could never be used.
+    male=specimen("male", "M", [31,31,1,1,1,1])
+    ditto=specimen("ditto", "N", [31,31,1,1,1,1], species="百变怪", particles=particles);ditto.is_alpha=True
+    options={"particle_mode":"target","target_particles":list(particles)} if particles else {}
+    report,candidates=make_report_with_candidates([male,ditto],"伊布","F","","31/31/x/x/x/x",["陆上"],
+        allow_ditto=False,allow_alpha_materials=True,convert_maternal_with_ditto=True,cosmetic_options=options)
+    assert candidates,report
+    root=candidates[0].root
+    assert root.used_ids==frozenset({"male","ditto"}) and root.purchases==0 and not root.is_alpha
+    assert root.particles==frozenset(particles)
+
+
 def test_unidentified_particle_flag_survives_ignore_mode_breeding():
     mother=specimen("unknown", "F", [31,1,1,1,1,1]);mother.has_particles=True
     father=specimen("father", "M", [1,31,1,1,1,1])

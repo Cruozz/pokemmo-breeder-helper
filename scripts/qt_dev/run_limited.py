@@ -1,8 +1,9 @@
 ﻿"""Run a command inside a Windows Job Object so a runaway child can never take the machine down.
 
-Limits: 1 GB committed memory per process, 40 s CPU time per process, wall-clock timeout (default 60 s).
+Limits: 1 GB committed memory per process, CPU time per process (default 40 s, ``--cpu N`` for
+planner-only runs), wall-clock timeout (default 60 s).
 On timeout or exit the whole job is terminated, which also covers processes stuck in DLL teardown.
-Usage: python run_limited.py [--timeout N] -- <command> [args...]
+Usage: python run_limited.py [--timeout N] [--cpu N] -- <command> [args...]
 """
 import ctypes, subprocess, sys, time
 from ctypes import wintypes
@@ -31,14 +32,19 @@ kernel32.OpenProcess.restype = wintypes.HANDLE
 
 args = sys.argv[1:]
 timeout = 60.0
-if args[:1] == ["--timeout"]:
-    timeout, args = float(args[1]), args[2:]
+cpu_seconds = 40
+while args[:1] in (["--timeout"], ["--cpu"]):
+    if args[0] == "--timeout":
+        timeout = float(args[1])
+    else:
+        cpu_seconds = int(args[1])
+    args = args[2:]
 if args[:1] == ["--"]:
     args = args[1:]
 job = kernel32.CreateJobObjectW(None, None)
 info = EXTENDED()
 info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_PROCESS_TIME | JOB_OBJECT_LIMIT_PROCESS_MEMORY | JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE | JOB_OBJECT_LIMIT_PRIORITY_CLASS
-info.BasicLimitInformation.PerProcessUserTimeLimit = 40 * 10_000_000
+info.BasicLimitInformation.PerProcessUserTimeLimit = cpu_seconds * 10_000_000
 info.BasicLimitInformation.PriorityClass = BELOW_NORMAL_PRIORITY_CLASS
 info.ProcessMemoryLimit = 1024 * 1024 * 1024
 assert kernel32.SetInformationJobObject(wintypes.HANDLE(job), 9, ctypes.byref(info), ctypes.sizeof(info)), ctypes.get_last_error()

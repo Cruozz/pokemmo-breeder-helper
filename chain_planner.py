@@ -3817,12 +3817,19 @@ def find_chain_candidates(
         # A 0V intermediate mother can be essential to a cross-group egg
         # chain even though she does not know the requested move yet.
         can_receive_move = bool(required_moves & reference_db.inheritable_moves(monster.species))
+        # An owned donor whose own form learns the move (level-up / Move
+        # Reminder / Sketch / BP tutor) may be prepared in game before mating
+        # (user rule). It is added below as an explicit preparation variant.
+        preparable_moves = frozenset(
+            move for move in required_moves - monster_moves
+            if monster.species in reference_db.move_preparation_sources(move)
+        ) if required_moves and not is_ditto(monster.species) else frozenset()
         monster_key = normalize_text(monster.species)
         is_target_family = monster_key in family_keys
         is_goal_form = monster_key in goal_keys
         if not is_target_family and not is_goal_form and not reusable_outside_target_line(monster):
             continue
-        if not (mask or has_nature or carries_required_move or can_receive_move or monster.particles or is_target_family or is_goal_form or is_ditto(monster.species)):
+        if not (mask or has_nature or carries_required_move or can_receive_move or preparable_moves or monster.particles or is_target_family or is_goal_form or is_ditto(monster.species)):
             continue
         state_species = planning_species if is_target_family else monster.species
         state_breeding_species = (
@@ -3888,6 +3895,21 @@ def find_chain_candidates(
             gender_species=gender_species if is_target_family else (),
         )
         all_leaf_states.append(state)
+        if (
+            preparable_moves and not is_target_family and not is_goal_form
+            and not set(_group_key(state.egg_groups)) & target_group_keys
+        ):
+            # Only cross-group chain donors: the IV searches already prepare
+            # same-group donors and the target line on the spot. Same used_ids
+            # as the plain leaf, so a route can consume only one of the two.
+            all_leaf_states.append(replace(
+                state,
+                inherited_moves=state.inherited_moves | preparable_moves,
+                move_preparations=tuple(
+                    (monster.species, move, reference_db.move_preparation_sources(move)[monster.species])
+                    for move in sorted(preparable_moves)
+                ),
+            ))
 
     if book is not None:
         for state in all_leaf_states:
@@ -4005,10 +4027,13 @@ def find_chain_candidates(
         return result
 
     if conversion_requested:
+        # Owned alpha Dittos may convert a normal target once the user allows
+        # alpha materials (the child stays normal); otherwise match the target.
         ditto_sources = [
             state
             for state in all_leaf_states
-            if is_ditto(state.species) and state.is_alpha == target_alpha
+            if is_ditto(state.species)
+            and (state.is_alpha == target_alpha or (allow_alpha_materials and not target_alpha))
         ]
         if not ditto_sources:
             ditto_sources = virtual_conversion_dittos()
