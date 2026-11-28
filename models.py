@@ -78,6 +78,8 @@ class Monster:
     usable_unreviewed: bool = False
     unreviewed_fields: list[str] = field(default_factory=list)
     scan_fingerprint: str = ""
+    # PokeMMO's own object id from the "已拥有的宝可梦" export; follows a monster across boxes and characters.
+    game_object_id: str = ""
     created_at: str = ""
     updated_at: str = ""
 
@@ -183,6 +185,7 @@ class Monster:
             unreviewed_fields=list(value.get("unreviewed_fields") or [])
                 + (["position"] if "仓位与等级待核对" in str(value.get("notes", "")) else []),
             scan_fingerprint=str(value.get("scan_fingerprint", "")),
+            game_object_id=str(value.get("game_object_id", "")),
             created_at=str(value.get("created_at", "")),
             updated_at=str(value.get("updated_at", "")),
         )

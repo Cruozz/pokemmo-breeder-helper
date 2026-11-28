@@ -511,6 +511,11 @@ class QtDialogsMixin:
         tree.setFocus()
         self.status_var.set(f"重复检查完成：发现 {len(groups)} 组、{len(pairs)} 对高度重复素材。")
 
+    def import_game_dump(self) -> None:
+        from .game_import import open_game_import
+
+        open_game_import(self)
+
     def open_account_order_dialog(self) -> None:
         from .account_order import QtAccountOrderDialog
 

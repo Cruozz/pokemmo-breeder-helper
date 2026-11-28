@@ -649,13 +649,14 @@ class QtApp(QtDialogsMixin, legacy.App):
         self.inventory_refresh_button = Button("刷新列表", self.refresh_inventory_tree)
         self.inventory_select_all_button = Button("全选当前结果", self.select_all_inventory)
         self.inventory_duplicate_button = Button("重复检查", self.check_inventory_duplicates, "Primary.TButton")
+        self.inventory_game_import_button = Button("导入游戏导出", self.import_game_dump, "Primary.TButton")
         self.inventory_export_button = Button("导出 JSON", self.export_inventory)
         self.inventory_import_button = Button("导入 JSON", self.import_inventory)
         self.inventory_undo_button = Button("撤销删除", self.undo_last_inventory_delete)
         self.inventory_review_button = Button("标记已审核", self.mark_selected_inventory_reviewed)
         self.inventory_delete_button = Button("删除选中", self.delete_selected_inventory, "Danger.TButton")
-        for button in (self.inventory_refresh_button, self.inventory_select_all_button, self.inventory_duplicate_button, self.inventory_export_button,
-                       self.inventory_import_button, self.inventory_undo_button, self.inventory_review_button):
+        for button in (self.inventory_refresh_button, self.inventory_select_all_button, self.inventory_duplicate_button, self.inventory_game_import_button,
+                       self.inventory_export_button, self.inventory_import_button, self.inventory_undo_button, self.inventory_review_button):
             bar.addWidget(button)
         bar.addStretch(1)
         bar.addWidget(self.inventory_delete_button)

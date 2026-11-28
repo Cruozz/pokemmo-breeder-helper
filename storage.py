@@ -388,6 +388,33 @@ def delete_inventory_records(record_ids: list[str] | tuple[str, ...]) -> list[Mo
     return deleted
 
 
+def save_imported_inventory(items: list[Monster], deleted: list[Monster], keep_backups: int = 5) -> Path:
+    """Rewrite inventory after a game-export import in one transaction.
+
+    The rows as they were before the import go to a JSON backup (field updates have no undo of their
+    own); rows the import drops are also kept as one "撤销删除" snapshot.
+    """
+    backup_dir = data_dir() / "import-backups"
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    backup = backup_dir / f"inventory-before-game-import-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}.json"
+    with closing(_connect()) as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        before = [json.loads(row["payload"]) for row in connection.execute("SELECT payload FROM inventory ORDER BY rowid")]
+        backup.write_text(json.dumps(before, ensure_ascii=False), encoding="utf-8")
+        if deleted:
+            connection.execute(
+                "INSERT INTO inventory_delete_history(occurred_at, records) VALUES (?, ?)",
+                (_utc_now(), json.dumps([item.to_dict() for item in deleted], ensure_ascii=False)),
+            )
+        connection.execute("DELETE FROM inventory")
+        for monster in items:
+            _insert_monster(connection, monster)
+        connection.commit()
+    for old in sorted(backup_dir.glob("inventory-before-game-import-*.json"))[:-keep_backups]:
+        old.unlink(missing_ok=True)
+    return backup
+
+
 def delete_accounts_and_inventory(accounts: list[str], remaining_order: list[str], expected_ids: set[str]) -> list[Monster]:
     removed = set(_account_labels(accounts))
     if not removed:

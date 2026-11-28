@@ -1,0 +1,58 @@
+# Game-export import probe: synthetic dump.zip + sandbox inventory, opens the import window,
+# checks the plan summary, imports with "replace conflicts", and screenshots the window and inventory.
+# Set GAME_DUMP to a real dump.zip to preview it against an empty sandbox inventory instead.
+import os
+from PySide6.QtWidgets import QApplication, QCheckBox, QLabel, QPushButton
+from qt_ui import compat
+from qt_ui.app_dialogs import ChildWindow
+from models import Monster
+from storage import load_inventory, save_inventory
+from test_game_dump import game_monster, write_dump
+
+real = os.environ.get("GAME_DUMP", "")
+if real:
+    path = real
+else:
+    path = write_dump(str(OUT), {"pc": [
+        game_monster("1", 120, 547, "风妖精'草", "29/23/29/31/31/31", alpha=True, hidden_ability=True),
+        game_monster("2", 121, 94, "耿鬼'幽毒", "31/31/0/18/25/19", particles=[{"particle_string_id": 10841, "particle_name": "灵棺"}]),
+        game_monster("3", 122, 53, "猫老大'普", "1/2/3/4/5/6", form_id=1, form_name="忍者(Ninja)"),
+    ], "accountPC": [], "battleBox": {}, "party": []})
+    app.inventory = [
+        Monster(id="ocr", account="角色甲", page="3", slot="1", species="风妖精", ivs=[29, 23, 29, 31, 31, 31], moves=["剧毒", "顺凤"]),
+        Monster(id="occupant", account="角色甲", page="3", slot="3", species="皮卡丘", ivs=[0] * 6),
+        Monster(id="gone", account="角色甲", page="4", slot="1", species="伊布", ivs=[2] * 6),
+    ]
+    app.accounts = ["角色甲", "角色乙"]
+    save_inventory(app.inventory)
+
+compat.filedialog.askopenfilename = classmethod(lambda cls, **kw: str(path))
+app._select_workspace_mode("inventory")
+qapp.processEvents()
+button = app.inventory_game_import_button
+assert button.isVisible() and button.geometry().right() <= button.parentWidget().width(), "import button clipped"
+shot("game_import_inventory_before")
+
+app.import_game_dump()
+dialogs = [w for w in QApplication.topLevelWidgets() if isinstance(w, ChildWindow) and w.windowTitle() == "导入游戏导出" and w.isVisible()]
+assert len(dialogs) == 1, dialogs
+dialog = dialogs[0]
+for _ in range(3):
+    qapp.processEvents()
+dialog.grab().save(str(OUT / "game_import_dialog.png"))
+labels = [w.text() for w in dialog.findChildren(QLabel) if "资料一致" in w.text()]
+print("summary:", labels)
+if not real:
+    assert labels and "更新 1" in labels[0] and "新增 1" in labels[0] and "仓位冲突 1" in labels[0] and "游戏中已不在 1" in labels[0], labels
+    checks = dialog.findChildren(QCheckBox)
+    checks[0].setChecked(True)
+    compat.messagebox.askyesno = classmethod(lambda cls, title="", message="", **k: print(f"[ask] {title}: {message} -> yes", flush=True) or True)
+    next(b for b in dialog.findChildren(QPushButton) if b.text() == "导入").click()
+    qapp.processEvents()
+    stored = {item.id: item for item in load_inventory()}
+    assert "occupant" not in stored and "gone" in stored, sorted(stored)
+    assert stored["ocr"].moves == ["剧毒", "顺风"] and stored["ocr"].game_object_id == "1", stored["ocr"]
+    assert sorted(item.species for item in stored.values()) == sorted(["风妖精", "耿鬼", "猫老大", "伊布"])
+    assert not dialog.isVisible()
+    print("status:", app.status_var.get())
+    shot("game_import_inventory_after")

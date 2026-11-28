@@ -122,6 +122,25 @@ def run_self_test(report_path: Path) -> int:
             app._select_workspace_mode(mode)
             qapp.processEvents()
 
+        # Game export import: a tiny dump.zip must parse and open the preview window when frozen.
+        import zipfile
+        from qt_ui.app_dialogs import ChildWindow
+
+        dump_path = sandbox / "dump.zip"
+        with zipfile.ZipFile(dump_path, "w") as archive:
+            archive.writestr("data/monsters.json", json.dumps({"pc": [{
+                "object_id": "1", "slot": 61, "species_id": 25, "species_name": "皮卡丘'电", "gender": 1,
+                "nature_name": "◆爽朗◆(Jolly)", "ivs": "31/0/31/0/31/31", "moves": [{"move_name": "十万伏特", "move_id": 85}],
+            }]}, ensure_ascii=False))
+        compat.filedialog.askopenfilename = classmethod(lambda cls, *_a, **_k: str(dump_path))
+        app.import_game_dump()
+        qapp.processEvents()
+        previews = [widget for widget in qapp.topLevelWidgets()
+                    if isinstance(widget, ChildWindow) and widget.windowTitle() == "导入游戏导出" and widget.isVisible()]
+        report["game_import_preview"] = bool(previews)
+        assert previews
+        previews[0].destroy()
+
         # Verify planner_worker --plan-worker dispatch works when frozen.
         if getattr(sys, "frozen", False):
             import subprocess
