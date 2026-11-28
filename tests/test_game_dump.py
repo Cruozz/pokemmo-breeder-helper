@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from game_dump import NO_MONSTERS, SOURCE, load_game_dump, plan_import, suggest_account
+from game_dump import NO_MONSTERS, SOURCE, box_summary, infer_box_pages, load_game_dump, plan_import, remap_boxes, suggest_account
 from models import Monster
 from storage import data_dir, load_inventory, save_imported_inventory, save_inventory, undo_last_inventory_deletion
 
@@ -93,7 +93,6 @@ class GameDumpTests(unittest.TestCase):
         in_party = Monster(id="party", account="角色甲", page="4", slot="2", species="暴鲤龙", ivs=[1] * 6)
         other = Monster(id="other", account="角色乙", page="3", slot="2", species="耿鬼", ivs=[9] * 6)
         inventory = [ocr_row, occupant, gone, in_party, other]
-        self.assertEqual(suggest_account(inventory, dump), ("角色甲", 1))
 
         plan = plan_import(inventory, dump, "角色甲")
         self.assertEqual([item.existing.id for item in plan.updated], ["ocr"])
@@ -128,6 +127,28 @@ class GameDumpTests(unittest.TestCase):
         self.assertEqual((by_id["traded"].merged.account, by_id["traded"].merged.position_label), ("角色甲", "3-1,6"))
         self.assertTrue(any(change.startswith("账号") for change in by_id["traded"].changes))
         self.assertEqual(by_id["rearranged"].merged.position_label, "3-1,7")
+
+    def test_reordered_box_tabs_keep_the_pages_seen_in_game(self):
+        # Box 2 was dragged to page 8 in the game; the export still calls it box 2.
+        dump = self.dump([
+            game_monster("1", 61, 547, "风妖精'草", "29/23/29/31/31/31"),
+            game_monster("2", 120, 94, "耿鬼'幽毒", "31/31/0/18/25/19"),
+            game_monster("3", 180, 53, "猫老大'普", "1/2/3/4/5/6"),
+        ])
+        rows = [Monster(id="moved", account="角色乙", page="8", slot="2", species="风妖精", ivs=[29, 23, 29, 31, 31, 31]),
+                Monster(id="kept", account="角色乙", page="3", slot="1", species="耿鬼", ivs=[31, 31, 0, 18, 25, 19])]
+        self.assertEqual(suggest_account(rows, dump), ("角色乙", 2))
+        self.assertEqual([(box, count, first.species) for box, count, first in box_summary(dump)], [(2, 1, "风妖精"), (3, 1, "耿鬼"), (4, 1, "猫老大")])
+        pages = infer_box_pages(rows, dump, "角色乙")
+        self.assertEqual(pages, {2: 8, 3: 3})
+        unmapped = {item.existing.id: item for item in plan_import(rows, dump, "角色乙").matched}
+        self.assertIn("仓位 8-1,2→2-1,2", unmapped["moved"].changes)
+        plan = plan_import(rows, remap_boxes(dump, {**pages, 4: 5}), "角色乙")
+        matched = {item.existing.id: item for item in plan.matched}
+        self.assertEqual({key: item.merged.position_label for key, item in matched.items()}, {"moved": "8-1,2", "kept": "3-1,1"})
+        self.assertFalse(any(change.startswith("仓位") for item in matched.values() for change in item.changes))
+        self.assertEqual([item.position_label for item in plan.added], ["5-1,1"])
+        self.assertEqual([item.page for item in dump.stored], ["2", "3", "4"])
 
     def test_import_save_backs_up_and_dropped_rows_can_be_restored(self):
         save_inventory([Monster(id="keep", species="皮卡丘"), Monster(id="drop", species="伊布")])

@@ -2,15 +2,18 @@
 
 The client writes ``dump/resources/dump.zip`` containing ``data/monsters.json`` with exact game
 records, so imported rows count as reviewed data rather than OCR guesses.  A PC ``slot`` is a
-global index over 60-cell boxes laid out row first (10 per row): page = slot // 60 + 1 and
-cell = slot % 60 + 1.  ``party`` and ``battleBox`` have no PC cell; they are only used so those
-monsters are not reported as gone from the game.  The export does not name the character, so
-the caller chooses the account (``suggest_account`` compares occupied cells).
+global index over 60-cell boxes laid out row first (10 per row): box = slot // 60 + 1 and
+cell = slot % 60 + 1.  The box number is the box's original one: reordering box tabs in the game
+changes the page the player sees but not the export, so ``infer_box_pages`` learns the displayed
+page of each box from rows already in the inventory and ``remap_boxes`` applies the user-checked
+order.  ``party`` and ``battleBox`` have no PC cell; they are only used so those monsters are not
+reported as gone from the game.  The export does not name the character, so the caller chooses
+the account (``suggest_account`` compares known monsters).
 """
 from __future__ import annotations
 
-from collections import Counter
-from dataclasses import dataclass, field
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -222,15 +225,45 @@ def _unique_by_identity(items: list[Monster]) -> dict[tuple, Monster]:
 
 
 def suggest_account(inventory: list[Monster], dump: GameDump) -> tuple[str, int]:
-    """The account whose occupied cells best match the export, with the number of matching cells."""
+    """The account holding the most monsters of the export (game id or species + complete IVs), wherever they sit."""
     objects = {item.game_object_id for item in dump.stored if item.game_object_id}
-    cells = {(item.page, item.slot): item for item in dump.stored}
-    scores: Counter[str] = Counter()
-    for item in inventory:
-        incoming = cells.get((item.page, item.slot))
-        if (item.game_object_id and item.game_object_id in objects) or (incoming and _same_specimen(item, incoming)):
-            scores[item.account] += 1
+    identities = {_identity(item) for item in dump.stored} - {None}
+    scores: Counter[str] = Counter(
+        item.account for item in inventory
+        if (item.game_object_id and item.game_object_id in objects) or _identity(item) in identities)
     return scores.most_common(1)[0] if scores else ("", 0)
+
+
+def box_summary(dump: GameDump) -> list[tuple[int, int, Monster]]:
+    """(export box, monster count, first monster by cell) for each box in the export."""
+    boxes: dict[int, list[Monster]] = defaultdict(list)
+    for item in dump.stored:
+        boxes[int(item.page)].append(item)
+    return [(box, len(items), min(items, key=lambda item: int(item.slot))) for box, items in sorted(boxes.items())]
+
+
+def infer_box_pages(inventory: list[Monster], dump: GameDump, account: str) -> dict[int, int]:
+    """Displayed page of each export box, voted by this account's rows of the same monster in the same cell."""
+    own = [item for item in inventory if item.account == account and item.page.isdigit()]
+    by_object = {item.game_object_id: item for item in own if item.game_object_id}
+    by_identity = _unique_by_identity(own)
+    votes: dict[int, Counter[int]] = defaultdict(Counter)
+    for incoming in dump.stored:
+        existing = by_object.get(incoming.game_object_id) or by_identity.get(_identity(incoming))
+        if existing is not None and existing.slot == incoming.slot:
+            votes[int(incoming.page)][int(existing.page)] += 1
+    pages: dict[int, int] = {}
+    for box, counter in sorted(votes.items(), key=lambda entry: -entry[1].most_common(1)[0][1]):
+        page = counter.most_common(1)[0][0]
+        if page not in pages.values():
+            pages[box] = page
+    return pages
+
+
+def remap_boxes(dump: GameDump, pages: dict[int, int]) -> GameDump:
+    """Copy of the export with each box moved to the page the player sees."""
+    stored = [replace(item, page=str(pages.get(int(item.page), int(item.page)))) for item in dump.stored]
+    return replace(dump, stored=stored)
 
 
 def _describe(name: str, old: Any, new: Any) -> str:
