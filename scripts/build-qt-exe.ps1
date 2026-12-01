@@ -142,7 +142,7 @@ if (-not $selfTest.ok -or -not $selfTest.frozen) {
     throw "Qt EXE self-test did not pass: $reportPath"
 }
 
-$zipName = "Pokemmo孵蛋助手V$appVersion-Qt测试版.zip"
+$zipName = "Pokemmo孵蛋助手V$appVersion.zip"
 $zipPath = Join-Path $distRoot $zipName
 if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
 Compress-Archive -LiteralPath @($exePath) -DestinationPath $zipPath -CompressionLevel Optimal -Force

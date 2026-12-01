@@ -195,7 +195,7 @@ def main() -> int:
     window = QtMainWindow()
     window.resize(1180, 900)
     QtApp(window)
-    window.setWindowTitle(f"{legacy.APP_TITLE}（Qt 像素版 {legacy.APP_VERSION}）")
+    window.setWindowTitle(f"{legacy.APP_TITLE}（V{legacy.APP_VERSION}）")
     window.show()
     return qapp.exec()
 
