@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from collections import Counter
 from dataclasses import dataclass
 
 from chain_planner import find_chain_candidates
@@ -240,6 +241,13 @@ def make_report_with_candidates(
                 continue
             candidate.cosmetic_options = policy.to_options(lineage)
             accepted.append(candidate)
+        gap = _particle_gap_lines(
+            inventory, policy, parse_iv_requirements(iv_string), excluded_ids, target_alpha=target_alpha,
+            allow_alpha_materials=allow_alpha_materials, allow_ditto=allow_ditto,
+            convert_maternal_with_ditto=convert_maternal_with_ditto or bool(policy.target_costume),
+        ) if not accepted and policy.target_particles else []
+        if gap:
+            report = "目标粒子缺口（没有可参与本次规划的库存携带者，已跳过路线搜索）：\n" + "\n".join(gap) + "\n\n" + report
         if cosmetic_options and (policy.target_particles or policy.target_costume or policy.particle_mode != "protect"):
             summary = []
             if policy.target_particles:
@@ -250,7 +258,7 @@ def make_report_with_candidates(
             if policy.unique:
                 summary.append("双亲实际携带的全部粒子不得重复，未选作目标的粒子也参与检查")
             report = "\n".join(summary) + "\n\n" + report
-        if not accepted and (policy.target_particles or policy.target_costume):
+        if not accepted and not gap and (policy.target_particles or policy.target_costume):
             report += "\n未找到同时满足粒子、时装主线和个体／性格要求的路线；请核对素材粒子种类及母系。"
         return report, accepted
     finally:
@@ -570,6 +578,40 @@ def _make_report_with_candidates(
     lines.append("")
     lines.append("提示：当前规划覆盖种类、普通/头目、性别、IV、性格、蛋组、梦特潜力与所选遗传技能；特殊性别比例费用仍需人工确认。")
     return "\n".join(lines), candidates
+
+
+def _particle_gap_lines(
+    inventory: list[Monster], policy, target_ivs, excluded_ids, *, target_alpha: bool,
+    allow_alpha_materials: bool, allow_ditto: bool, convert_maternal_with_ditto: bool,
+) -> list[str]:
+    """Per target particle with no usable carrier: who carries it and why each one is blocked."""
+    from chain_planner import leaf_block_reason
+    from cosmetics import particle_names
+    excluded = {str(value) for value in (excluded_ids or ())}
+    lines, alpha_blocked = [], False
+    for particle in sorted(policy.target_particles):
+        groups: dict[str, Counter] = {}
+        for monster in inventory:
+            if particle not in monster.particles:
+                continue
+            reason = "本次手动保护" if monster.id in excluded else leaf_block_reason(
+                monster, target_ivs, target_alpha=target_alpha, allow_alpha_materials=allow_alpha_materials,
+                allow_ditto=allow_ditto, convert_maternal_with_ditto=convert_maternal_with_ditto,
+            )
+            groups.setdefault(reason, Counter())[monster.species] += 1
+        if "" in groups:
+            continue
+        parts = [
+            f"{reason}：" + "、".join(f"{species} {count} 只" for species, count in species.most_common())
+            for reason, species in sorted(groups.items(), key=lambda item: -sum(item[1].values()))
+        ]
+        lines.append(f"- {particle_names([particle])}：" + ("；".join(parts) if parts else "库存没有携带者"))
+        alpha_blocked = alpha_blocked or "头目（未允许使用头目素材）" in groups
+    if alpha_blocked:
+        lines.append("勾选“普通目标允许使用头目素材”后重新规划，可用这些头目携带者把粒子传入（成品仍为普通）。")
+    if lines:
+        lines.append("粒子只能来自库存携带者；交易行补购的素材不带粒子。")
+    return lines
 
 
 def _egg_move_gap_lines(

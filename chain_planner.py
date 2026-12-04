@@ -7,7 +7,7 @@ from functools import lru_cache
 from typing import Iterable
 
 from models import Monster, normalize_gender
-from cosmetics import ACTIVE_COSMETICS, cosmetic_signature, inherit_costume, monster_costume
+from cosmetics import ACTIVE_COSMETICS, cosmetic_signature, inherit_costume, monster_costume, particle_names
 from reference_data import get_reference_database
 from species_data import get_species_database
 from breeding_cost import ACTIVE_BOOK, PriceBook, cost_search, cost_state_rank, material_record
@@ -3657,6 +3657,27 @@ def _nature_floor_parents(
     return candidates
 
 
+def leaf_block_reason(
+    monster: Monster, target_ivs: list[int | None], *, target_alpha: bool, allow_alpha_materials: bool,
+    allow_ditto: bool, convert_maternal_with_ditto: bool,
+) -> str:
+    """Why an inventory record cannot become a planning leaf ("" = usable)."""
+    if not monster.planner_usable:
+        return "未确认，暂不可用"
+    reason = ACTIVE_COSMETICS.get().block_reason(monster)
+    if reason:
+        return reason
+    if monster.gender_unconfirmed:
+        return "性别待确认"
+    if monster.has_unrequested_perfect_iv(target_ivs):
+        return "目标 X 项为 31 受保护"
+    if monster.is_alpha != target_alpha and (target_alpha or not allow_alpha_materials):
+        return "普通（头目目标不能用）" if target_alpha else "头目（未允许使用头目素材）"
+    if is_ditto(monster.species) and not (allow_ditto or convert_maternal_with_ditto):
+        return "百变怪（未启用百变怪）"
+    return ""
+
+
 @cost_search
 def find_chain_candidates(
     inventory: list[Monster],
@@ -3751,17 +3772,17 @@ def find_chain_candidates(
 
     confirmed_inventory = [
         monster for monster in inventory
-        if monster.planner_usable
-        and ACTIVE_COSMETICS.get().allowed(monster)
-        and not monster.gender_unconfirmed
-        and not monster.has_unrequested_perfect_iv(target_ivs)
-        and (
-            monster.is_alpha
-            if target_alpha
-            else allow_alpha_materials or not monster.is_alpha
+        if not leaf_block_reason(
+            monster, target_ivs, target_alpha=target_alpha, allow_alpha_materials=allow_alpha_materials,
+            allow_ditto=allow_ditto, convert_maternal_with_ditto=convert_maternal_with_ditto,
         )
-        and (allow_ditto or convert_maternal_with_ditto or not is_ditto(monster.species))
     ]
+    # Particles exist only on owned specimens (market leaves carry none), so a
+    # target particle without a usable carrier can never be satisfied.
+    missing_particles = ACTIVE_COSMETICS.get().target_particles.difference(
+        *(monster.particles for monster in confirmed_inventory))
+    if missing_particles:
+        return [], [f"目标粒子 {particle_names(missing_particles)} 没有可参与本次规划的库存携带者，已跳过路线搜索。"]
     target_group_keys = set(_group_key(inferred_groups))
     audit_scope = [
         monster for monster in confirmed_inventory

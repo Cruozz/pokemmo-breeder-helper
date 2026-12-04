@@ -113,7 +113,8 @@ class QtBreedingMindMap(_TkHost, PixelRouteMapMixin, _StopInit, mind_map.Breedin
             swatch = Label(text)
             swatch.setStyleSheet(f"color: {color};")
             legend.addWidget(swatch)
-        legend.addWidget(Label("｜ 底色：蓝＝公 粉＝母 灰＝未定 ｜ 角标：绿勾＝已有/已完成 !＝可执行 …＝孵化中 ?＝待采购", style="Muted.TLabel", wrap=True), 1)
+        legend.addWidget(Label("｜ 底色：蓝＝公 粉＝母 灰＝未定 ｜ 角标：绿勾＝已有/已完成 !＝可执行 …＝孵化中 ?＝待采购"
+                               " ｜ 灰色 31＝目标为 X 的项，不计入 V 数", style="Muted.TLabel", wrap=True), 1)
         self.detail_var = StringVar(value="单击节点可在这里查看未截断的完整信息。")
         self.detail_label = Label(textvariable=self.detail_var, style="Muted.TLabel", wrap=True)
         self.canvas = Canvas(background="#ECF6F0")

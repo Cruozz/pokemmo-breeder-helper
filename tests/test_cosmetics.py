@@ -181,3 +181,39 @@ def test_unidentified_particle_flag_survives_ignore_mode_breeding():
     child=build_execution_plan(candidates[0]).steps[-1].child
     assert child.has_particles and not child.particles
     assert not CosmeticPolicy().allowed(child)
+
+
+def sarcophagus_costume_case(**options):
+    # User report 2026-12-04 (5V costume Lucario + 灵棺, only "百变怪转母"): every 灵棺 carrier
+    # was an alpha or wore another costume, and the search ran ~10 minutes before a vague failure.
+    male=specimen("costume", "M", [1]*6, species="喵喵", costume=True)
+    ditto=specimen("ditto", "N", [31,1,1,1,1,1], species="百变怪")
+    alpha_carrier=specimen("alpha-carrier", "M", [1,31,1,1,1,1], species="喵喵", particles=["sarcophagus"]);alpha_carrier.is_alpha=True
+    other_costume=specimen("pharaoh", "M", [1]*6, species="路卡利欧", particles=["sarcophagus"], costume=True)
+    return make_report_with_candidates([male,ditto,alpha_carrier,other_costume],"猫老大","F","","31/31/x/x/x/x",["陆上"],
+        allow_ditto=False,convert_maternal_with_ditto=True,
+        cosmetic_options={"particle_mode":"target","target_particles":["sarcophagus"],"target_costume":True},**options)
+
+
+def test_target_particle_without_usable_carrier_skips_the_search_and_lists_blockers(monkeypatch):
+    import chain_planner
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("a route search ran although the target particle has no usable carrier")
+    for name in ("_maternal_spine_pyramid", "_structured_search", "_canonical_six_iv_pyramid", "_same_species_pyramid"):
+        monkeypatch.setattr(chain_planner, name, forbidden)
+    report,candidates=sarcophagus_costume_case()
+    assert not candidates
+    assert "目标粒子缺口" in report
+    assert "头目（未允许使用头目素材）：喵喵 1 只" in report
+    assert "法老时装，与目标忍者时装不同：路卡利欧 1 只" in report
+    assert "勾选“普通目标允许使用头目素材”" in report
+    assert "未找到同时满足粒子" not in report
+
+
+def test_allowing_alpha_carriers_reopens_the_particle_route():
+    report,candidates=sarcophagus_costume_case(allow_alpha_materials=True)
+    assert candidates,report
+    root=candidates[0].root
+    assert root.used_ids==frozenset({"costume","ditto","alpha-carrier"}) and root.purchases==0
+    assert "sarcophagus" in root.particles and root.costume_id=="ninja" and not root.is_alpha
+    assert "目标粒子缺口" not in report

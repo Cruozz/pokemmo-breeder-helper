@@ -59,6 +59,13 @@ def execution_map(plan: ExecutionPlan, inventory, expanded, species_db) -> MindM
     def values(monster):
         return tuple("X" if v is None else str(v) for v in monster.ivs)
 
+    wanted = tuple(value == 31 for value in plan.candidate_snapshot.get("target_ivs") or ())
+    wanted = wanted if len(wanted) == 6 else ()
+
+    def v_text(monster):
+        # A 31 on a target X stat is shown muted and does not count toward the route's V.
+        return f"{sum(v == 31 and (not wanted or wanted[i]) for i, v in enumerate(monster.ivs[:6]))}V"
+
     def build(step, edge_item="", path=frozenset(), prepared=()):
         if step.child.id in path:
             raise ValueError("执行路线存在循环依赖")
@@ -77,7 +84,7 @@ def execution_map(plan: ExecutionPlan, inventory, expanded, species_db) -> MindM
             preparation_text=tuple(f"{item['species']} · {item['move']}：{item['method']}" for item in prepared),
             title=f"{'已完成' if step.completed else '步骤 ' + str(step.number)} · {child.species}",
             gender=step_display_gender(step),
-            iv_text=f"{sum(v == 31 for v in child.ivs)}V", iv_values=values(child),
+            iv_text=v_text(child), iv_values=values(child), iv_target=wanted,
             detail=(f"实际{gender_name(child.gender)}" if step.completed else step.gender_instruction)
                 + f" · 子代 {child.species}" + (f" · {child.notes}" if child.notes else "")
                 + "".join(f"\n配种前：{item['species']} · {item['move']} · {item['method']}" for item in prepared),
@@ -110,8 +117,9 @@ def execution_map(plan: ExecutionPlan, inventory, expanded, species_db) -> MindM
                 preparation_text=tuple(f"{value['species']} · {value['move']}：{value['method']}" for value in preparations),
                 title=monster.species if monster else label,
                 gender=monster.gender if monster else "",
-                iv_text=f"{sum(v == 31 for v in monster.ivs)}V" if monster else "",
+                iv_text=v_text(monster) if monster else "",
                 iv_values=values(monster) if monster else (),
+                iv_target=wanted if monster else (),
                 detail=(f"{monster.account} {monster.position_label or '未定位'}\n"
                         f"{gender_name(monster.gender)} · {monster.nature or '性格未知'}"
                         + (" · 梦特已解锁" if monster.has_hidden_ability else "")

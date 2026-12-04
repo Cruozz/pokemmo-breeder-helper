@@ -49,6 +49,8 @@ class MindMapNode:
     species_id: int | None = None
     item_keys: tuple[str, ...] = ()
     iv_values: tuple[str, ...] = ()
+    # True where the plan needs a 31. Empty means every 31 counts (older nodes).
+    iv_target: tuple[bool, ...] = ()
     exclude_material_id: str = ""
     egg_move_highlight: bool = False
     route_role: str = ""
@@ -63,6 +65,17 @@ class MindMapNode:
     location: str = ""
     nature: str = ""
     held_item: str = ""
+
+
+def off_target_perfect(node: MindMapNode, index: int) -> bool:
+    """A 31 on a stat the plan does not need: shown muted and never counted."""
+    return (index < len(node.iv_target) and not node.iv_target[index]
+            and index < len(node.iv_values) and str(node.iv_values[index] or "").strip().upper() == "31")
+
+
+def counted_perfect_ivs(node: MindMapNode) -> int:
+    return sum(str(raw or "").strip().upper() == "31" and not off_target_perfect(node, index)
+               for index, raw in enumerate(node.iv_values[:6]))
 
 
 class BreedingMindMap(ttk.Frame):
@@ -586,7 +599,11 @@ class BreedingMindMap(ttk.Frame):
         for index, raw in enumerate(node.iv_values[:6]):
             value = str(raw or "X").upper()
             value_kind = self._iv_value_kind(value)
-            if value_kind == "perfect":
+            if off_target_perfect(node, index):
+                cell_fill = self.colors["surface_alt"]
+                cell_text = self.colors["muted"]
+                cell_border = self.colors["border"]
+            elif value_kind == "perfect":
                 cell_fill = self.colors["success_soft"]
                 cell_text = self.colors["success_text"]
                 cell_border = self.colors["success"]

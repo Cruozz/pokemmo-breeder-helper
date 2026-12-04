@@ -5,7 +5,7 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from tkinter import BOTH, LEFT, X, Canvas, StringVar, ttk
 
-from mind_map import BreedingMindMap, MindMapNode
+from mind_map import BreedingMindMap, MindMapNode, counted_perfect_ivs, off_target_perfect
 
 
 GENDER_FILLS = {"M": "#DBEAFE", "F": "#FCE7F3"}
@@ -227,17 +227,19 @@ class BreedingTextSteps(ttk.Frame):
             self._text(name_x, top + 37, held_item(node), size=9,
                        width=max(30, right - name_x - 10), tags=tags + ("text-held-item",))
         values = node.iv_values
-        count = sum(value == "31" for value in values) if values else None
+        count = counted_perfect_ivs(node) if values else None
         self._text(left + 12, top + 77, f"{count}V" if count is not None else node.iv_text, bold=True, size=9, tags=tags)
         stat_left = left + 65
         cell = max(1, (right - stat_left - 8) / 6)
         for index, stat in enumerate(STAT_NAMES):
             value = values[index] if index < len(values) else "X"
+            perfect = value == "31" and not off_target_perfect(node, index)
             x = stat_left + index * cell
             self.canvas.create_rectangle(x + 2, top + 66, x + cell - 2, top + 99,
-                                         fill="#F0FDF4" if value == "31" else "#FFFFFF", outline="#CBD5E1", tags=tags)
+                                         fill="#F0FDF4" if perfect else "#FFFFFF", outline="#CBD5E1", tags=tags)
             self._text(x + cell / 2, top + 69, stat, size=8, anchor="n", tags=tags)
-            self._text(x + cell / 2, top + 83, value, size=9, bold=value == "31", anchor="n", tags=tags + ("text-iv",))
+            self._text(x + cell / 2, top + 83, value, size=9, bold=perfect, anchor="n", tags=tags + ("text-iv",),
+                       fill=self.colors["muted"] if value == "31" and not perfect else None)
         extra_y = top + 106
         for text in self._skill_lines(node):
             item = self._text(left + 10, extra_y, text, size=9, width=max(80, right - left - 20),

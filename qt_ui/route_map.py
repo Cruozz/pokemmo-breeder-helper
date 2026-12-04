@@ -13,7 +13,7 @@ import math
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFontMetricsF
 
-from mind_map import MindMapNode, ROUTE_LABELS
+from mind_map import MindMapNode, ROUTE_LABELS, off_target_perfect
 
 from .tk_canvas import qt_font
 
@@ -376,9 +376,11 @@ class PixelRouteMapMixin:
             gap = s(2)
             tile_font = self._font(12, bold=True)
             tiles = []
-            for raw in node.iv_values[:6]:
+            for index, raw in enumerate(node.iv_values[:6]):
                 value = str(raw or "").strip().upper()
-                if value == "31":
+                if off_target_perfect(node, index):
+                    tiles.append(("#E4E4EA", "#C8C8D0", "31", "#686878"))
+                elif value == "31":
                     tiles.append(("#78C878", "#389858", "31", "#183818"))
                 elif value in IV_ANY:
                     tiles.append(("#E4E4EA", "#C8C8D0", "X", "#A8A8B0"))

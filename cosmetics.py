@@ -89,25 +89,32 @@ class CosmeticPolicy:
         return self.particle_mode in {"target", "unique"}
 
     def allowed(self, monster) -> bool:
+        return not self.block_reason(monster)
+
+    def block_reason(self, monster) -> str:
+        """Why this policy keeps a material out of the plan ("" = usable)."""
         particles = frozenset(normalize_particles(monster.particles))
         if particles & {"shiny", "secret_shiny"}:
-            return False  # This planner does not manufacture shiny compatibility.
+            return "闪光身份不参与规划"  # This planner does not manufacture shiny compatibility.
         known = {entry["id"] for entry in particle_catalog() if not entry["intrinsic"]}
         has_particles = monster.has_particles or bool(particles)
         if monster.is_costume:
-            if not self.target_costume or monster_costume(monster) != self.target_costume:
-                return False
+            costume = monster_costume(monster)
+            if not self.target_costume or costume != self.target_costume:
+                name = COSTUME_NAMES.get(costume, "其他")
+                return (f"{name}时装，与目标{COSTUME_NAMES.get(self.target_costume, '')}时装不同" if self.target_costume
+                        else f"{name}时装素材保护")
             if self.costume_lineage and (monster.costume_lineage or monster.id) != self.costume_lineage:
-                return False
+                return "不是原时装母系"
         if self.particle_mode == "ignore":
-            return True
+            return ""
         if self.unique and has_particles and (not particles or not particles.issubset(known)):
-            return False
+            return "带未命名粒子"
         if not has_particles or monster.is_costume:
-            return True
+            return ""
         if self.particle_mode == "protect":
-            return False
-        return self.particle_mode == "unique" or bool(particles & self.target_particles)
+            return "粒子素材保护"
+        return "" if self.particle_mode == "unique" or particles & self.target_particles else "带非目标粒子"
 
     def accepts_goal(self, state) -> bool:
         return (self.target_particles.issubset(state.particles)

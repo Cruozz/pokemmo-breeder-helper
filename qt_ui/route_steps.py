@@ -10,6 +10,7 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QFontMetricsF
 
+from mind_map import counted_perfect_ivs, off_target_perfect
 from route_view import text_steps
 
 from .tk_canvas import qt_font
@@ -101,8 +102,7 @@ class KanbanTextStepsMixin:
     # ---- content helpers ----
     def _v_text(self, node) -> str:
         if node.iv_values:
-            count = sum(1 for value in node.iv_values if str(value or "").strip().upper() == "31")
-            return f"{count}V"
+            return f"{counted_perfect_ivs(node)}V"
         return node.iv_text
 
     def _header_items(self, node) -> list[tuple]:
@@ -116,6 +116,8 @@ class KanbanTextStepsMixin:
             items.append(("chip", node.nature, YELLOW, INK, fm.horizontalAdvance(node.nature) + 12))
         for index, raw in enumerate((node.iv_values or ())[:6]):
             value = str(raw or "").strip().upper()
+            if off_target_perfect(node, index):
+                continue
             if value == "31":
                 label = STAT_SHORT[index]
             elif value in IV_ANY or not value.isdigit():
@@ -229,11 +231,7 @@ class KanbanTextStepsMixin:
                 cards_h += row_h + (CARD_GAP if index else 0)
             lane_h = 10 + 24 + 10 + cards_h + LANE_PAD
             done = sum(1 for node in nodes if node.completed or node.kind in ("completed", "inventory"))
-            vmax = max(
-                (sum(1 for value in node.iv_values if str(value or "").strip().upper() == "31")
-                 for node in nodes if node.iv_values),
-                default=0,
-            )
+            vmax = max((counted_perfect_ivs(node) for node in nodes if node.iv_values), default=0)
             self._lanes.append((QRectF(x, y, lane_w, lane_h), stage, count, done, vmax, stage == final_stage))
             cy = y + 10 + 24 + 10
             offset = 0
@@ -415,7 +413,7 @@ class KanbanTextStepsMixin:
         if parent.nature not in NATURE_SKIP:
             parts.append(parent.nature)
         parts += [STAT_SHORT[index] for index, raw in enumerate((parent.iv_values or ())[:6])
-                  if str(raw or "").strip().upper() == "31"]
+                  if str(raw or "").strip().upper() == "31" and not off_target_perfect(parent, index)]
         label = "·".join(parts) or parent.iv_text
         if label:
             self._text(name_x, ry + 15, anchor="w",

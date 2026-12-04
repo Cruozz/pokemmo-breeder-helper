@@ -14,7 +14,7 @@ _APP_IMPORT_STARTED = time.perf_counter()
 
 BASE_DIR = Path(__file__).resolve().parent
 VENDOR_DIR = BASE_DIR / "vendor"
-APP_VERSION = "0.2.52"
+APP_VERSION = "0.2.53"
 APP_TITLE = "Pokemmo孵蛋助手——作者：晨若 QQ1052495869 有问题反馈哦"
 LIVE_PREVIEW_INTERVAL_MS = 300
 BATCH_SCAN_INTERVAL_MS = 350
@@ -5875,6 +5875,15 @@ class App(CosmeticControls):
         )
 
     @staticmethod
+    def _material_iv_view(ivs, target_ivs) -> tuple[str, tuple[bool, ...], tuple[str, ...]]:
+        """V label, needed-31 mask and off-target 31 stats of an owned material on the route map."""
+        wanted = tuple(value == 31 for value in (target_ivs or ())[:6])
+        wanted = wanted if len(wanted) == 6 else ()
+        perfect = [index for index, value in enumerate(ivs[:6]) if value == 31]
+        off_target = tuple(STATS[index] for index in perfect if wanted and not wanted[index])
+        return f"{len(perfect) - len(off_target)}V", wanted, off_target
+
+    @staticmethod
     def _iv_badge(values: list[int | None] | tuple[int | None, ...]) -> str:
         perfect = sum(value == 31 for value in values[:6])
         custom = sum(value is not None and value != 31 for value in values[:6])
@@ -5927,7 +5936,7 @@ class App(CosmeticControls):
     ) -> MindMapNode:
         position = monster.position_label
         source = f"{monster.account} {position}" if position else f"{monster.account} 未定位"
-        material_v = f"{sum(value == 31 for value in monster.ivs[:6])}V"
+        material_v, wanted_ivs, _off_target = self._material_iv_view(monster.ivs, candidate.target_ivs)
         if role == "maternal":
             display_species = candidate.target_species or monster.species
             title = f"已保留{material_v}母体（未爆性格） · {display_species}"
@@ -5942,6 +5951,7 @@ class App(CosmeticControls):
             title=title,
             iv_text=material_v,
             iv_values=tuple("X" if value is None else str(value) for value in monster.ivs[:6]),
+            iv_target=wanted_ivs,
             detail=f"{source} · {gender_name(monster.gender)} · {monster.nature or '非目标性格'}",
             item_text="已保留：等待后续性格合成",
             status_text="已完成入库",
@@ -6010,6 +6020,7 @@ class App(CosmeticControls):
                 route_moves=tuple(sorted((set(upper.moves) | set(current_root.route_moves)) & set(candidate.target_moves))),
                 iv_text=f"{upper_level}V",
                 iv_values=tuple("X" if value is None else str(value) for value in upper.ivs[:6]),
+                iv_target=self._material_iv_view(upper.ivs, candidate.target_ivs)[1],
                 detail=(
                     f"保留的 {upper_level}V 未命中素材，与本轮 {lower_level}V "
                     f"爆性格结果合成为对性 {upper_level}V 性格手"
@@ -6294,6 +6305,7 @@ class App(CosmeticControls):
                 inherited = [move for move in candidate.target_moves if move in state.inherited_moves]
                 if inherited:
                     feature_bits.append("技能 " + "、".join(inherited))
+                leaf_v, wanted_ivs, off_target = self._material_iv_view(monster.ivs, candidate.target_ivs)
                 return MindMapNode(
                     key=f"{map_key_prefix}-leaf-{id(state)}",
                     species_name=monster.species,
@@ -6302,10 +6314,12 @@ class App(CosmeticControls):
                     gender=monster.gender,
                     route_role=route_roles.get(id(state), "iv"),
                     route_moves=tuple(sorted(state.inherited_moves & set(candidate.target_moves))),
-                    iv_text=f"{sum(value == 31 for value in monster.ivs)}V",
+                    iv_text=leaf_v,
                     iv_values=leaf_values,
+                    iv_target=wanted_ivs,
                     detail=f"{source}\n{gender_name(monster.gender)} · {monster.nature or '性格未知'}"
                     + (" · " + " · ".join(feature_bits) if feature_bits else "")
+                    + (f"\n非目标 31：{'、'.join(off_target)}（本路线不需要，不计入 V 数）" if off_target else "")
                     + "".join(f"\n配种前：{species} · {move} · {method}" for species, move, method in state.move_preparations),
                     item_text=f"本只携带：{edge_item or '无需道具'}",
                     status_text="待采购" if state.is_virtual else ("已完成入库" if hatched_result else "库存"),
