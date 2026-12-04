@@ -22,14 +22,22 @@ from . import tk_shim
 tk_shim.install()
 
 import dex_data  # noqa: E402
+from game_clock import game_clock  # noqa: E402
 from guide_data import PERIOD_KEYS, REGIONS, SEASONS, STAT_LABELS, ev_values, get_guide_database, group_hordes  # noqa: E402
 from guide_views import PAGE_TITLES  # noqa: E402
 
 from .dex_widgets import (  # noqa: E402
     CHIP_H, CONDITION_GRID, INK, INK_BLUE, METHOD_COLORS, MUTED, REGION_COLORS, STAT_COLORS, TYPE_COLORS, YELLOW,
     CardGrid, CardList, ChipCloud, EvolutionChain, GenderBar, PortraitDisc, StatBars, chip_width, draw_backdrop,
-    draw_block, draw_chip, draw_condition_grid, draw_frame, pixel_font, shared_sprites, tint,
+    draw_block, draw_chip, draw_condition_grid, draw_frame, draw_now_mark, pixel_font, shared_sprites, tint,
 )
+
+# Current game (season, period); refreshed by QtGuideWorkspace's clock and read while painting cards.
+_game_now = {"key": game_clock().key}
+
+
+def _now() -> tuple[str, str]:
+    return _game_now["key"]
 from .widgets import FlowLayout, window_frame  # noqa: E402
 
 CARD = QSize(138, 166)
@@ -650,7 +658,8 @@ class PokedexPage(_GuidePage):
         x += draw_chip(painter, x, y, f"×{quantity} 群" if quantity > 1 else "单只", YELLOW if quantity > 1 else "#E4E4EC", ink=INK) + 6
         _text(painter, QRect(x, y, grid_x - x - 6, CHIP_H), item["level"], INK_BLUE)
         _text(painter, QRect(rect.x() + 12, y + CHIP_H + 2, grid_x - rect.x() - 18, 14), item["chances"], MUTED)
-        draw_condition_grid(painter, grid_x, rect.y() + 6, item["conditions"])
+        draw_condition_grid(painter, grid_x, rect.y() + 6, item["conditions"], _now())
+        draw_now_mark(painter, rect, grid_x - 6, y, item["conditions"], _now())
         return []
 
 
@@ -664,6 +673,7 @@ class HordePage(_GuidePage):
         self.groups = []
         self.spots = []
         self.selected_species = None
+        self.horde_conditions: dict[int, frozenset] = {}
         segment, self.view_group = _segment(("按精灵", "按地点"), self._switch_view)
         self.header_extra.addWidget(segment)
 
@@ -815,6 +825,15 @@ class HordePage(_GuidePage):
         sizes = sorted({row.quantity for row in group.encounters})
         paint_species_card(painter, rect, group.species_id, group.name, record, selected=selected, hovered=hovered,
                            note=f"{group.location_count}处", badge=_quantity_text(sizes))
+        draw_now_mark(painter, rect, rect.right() - 6, rect.y() + 24, self._horde_conditions(group.species_id), _now(), short=True)
+
+    def _horde_conditions(self, species_id: int) -> frozenset:
+        """Every season/time this species hordes anywhere, regardless of the current filters."""
+        cache = self.horde_conditions
+        if species_id not in cache:
+            cache[species_id] = frozenset().union(*(dex_data.row_conditions(row) for row in self.database.hordes
+                                                    if row.species_id == species_id))
+        return cache[species_id]
 
     def _show_species(self, group, missing: int | None = None) -> None:
         identifier = group.species_id if group is not None else missing
@@ -854,12 +873,14 @@ class HordePage(_GuidePage):
         x += draw_chip(painter, x, y, spot.method, METHOD_COLORS.get(spot.method, "#A8A8B0")) + 4
         x += draw_chip(painter, x, y, _quantity_text(spot.quantities) + " 群", YELLOW, ink=INK) + 6
         _text(painter, QRect(x, y, grid_x - x - 6, CHIP_H), spot.level, INK_BLUE)
-        draw_condition_grid(painter, grid_x, rect.y() + 6, spot.conditions)
-        if not spot.companions:
-            return []
-        y = rect.y() + 6 + 2 * CHIP_H + 4 + 8
-        _text(painter, QRect(rect.x() + 12, y, 36, ICON), "同群", MUTED)
-        return _icon_row(painter, rect.x() + 48, y, rect.right() - 8, spot.companions, self.database)
+        draw_condition_grid(painter, grid_x, rect.y() + 6, spot.conditions, _now())
+        hits = []
+        if spot.companions:
+            icons_y = rect.y() + 6 + 2 * CHIP_H + 4 + 8
+            _text(painter, QRect(rect.x() + 12, icons_y, 36, ICON), "同群", MUTED)
+            hits = _icon_row(painter, rect.x() + 48, icons_y, rect.right() - 8, spot.companions, self.database)
+        draw_now_mark(painter, rect, grid_x - 6, y, spot.conditions, _now())
+        return hits
 
     # ---- 按地点 ----
     @staticmethod
@@ -876,9 +897,11 @@ class HordePage(_GuidePage):
         x += draw_chip(painter, x, y, spot.method, METHOD_COLORS.get(spot.method, "#A8A8B0")) + 4
         x += draw_chip(painter, x, y, _quantity_text(spot.quantities) + " 群", YELLOW, ink=INK) + 6
         _text(painter, QRect(x, y, rect.right() - x - 8, CHIP_H), f"{len(spot.members)} 种群怪", MUTED)
+        chip_y = y
         y += CHIP_H + 4
         ids = sorted(spot.members, key=lambda member: not member.highlighted)
         _icon_row(painter, rect.x() + 12, y, rect.right() - 8, [member.species_id for member in ids], self.database)
+        draw_now_mark(painter, rect, rect.right() - 8, chip_y, spot.conditions, _now())
         return []
 
     def _show_location(self, spot) -> None:
@@ -917,7 +940,8 @@ class HordePage(_GuidePage):
         x += draw_chip(painter, x, y, _quantity_text(member.quantities), YELLOW, ink=INK) + 4
         x = _chips_row(painter, x, y, _ev_chips(record, size), grid_x - 70)
         _text(painter, QRect(x + 2, y, grid_x - x - 8, CHIP_H), member.level, INK_BLUE)
-        draw_condition_grid(painter, grid_x, rect.y() + 6, member.conditions)
+        draw_condition_grid(painter, grid_x, rect.y() + 6, member.conditions, _now())
+        draw_now_mark(painter, rect, grid_x - 6, rect.y() + 7, member.conditions, _now())
         return [(QRect(rect.x() + 8, rect.y() + 2, 60, rect.height() - 4), member.species_id)]
 
 
@@ -1024,7 +1048,8 @@ class EffortPage(_GuidePage):
         x += draw_chip(painter, x, y, spot.region, REGION_COLORS.get(spot.region, "#A8A8B0")) + 6
         x += draw_chip(painter, x, y, spot.method, METHOD_COLORS.get(spot.method, "#A8A8B0")) + 6
         _text(painter, QRect(x, y, grid_x - x - 8, CHIP_H), spot.location)
-        draw_condition_grid(painter, grid_x, rect.y() + 6, spot.conditions)
+        draw_condition_grid(painter, grid_x, rect.y() + 6, spot.conditions, _now())
+        draw_now_mark(painter, rect, None, 0, spot.conditions, _now())
         area_x, area_y = rect.x() + 92, rect.y() + 6 + CHIP_H + 4
         hits = []
         sprites = shared_sprites()
@@ -1055,8 +1080,16 @@ class QtGuideWorkspace(QWidget):
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(12, 8, 12, 12)
+        self.clock_label = _label("", tone="info", wrap=True)
+        outer.addWidget(self.clock_label)
         self.stack = QStackedWidget()
         outer.addWidget(self.stack, 1)
+        # One game minute is 15 real seconds.
+        self.clock_timer = QTimer(self)
+        self.clock_timer.setInterval(15_000)
+        self.clock_timer.timeout.connect(self.update_clock)
+        self.clock_timer.start()
+        self.update_clock()
         self.loading = _label("正在读取本地查询资料…", tone="info", wrap=True)
         self.loading.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.stack.addWidget(self.loading)
@@ -1065,6 +1098,18 @@ class QtGuideWorkspace(QWidget):
         self.poll_timer.setInterval(60)
         self.poll_timer.timeout.connect(self._poll)
         self.poll_timer.start()
+
+    def update_clock(self, now=None) -> None:
+        clock = game_clock(now)
+        self.clock_label.setText(
+            clock.summary() + "\n按服务器 UTC 时间推算（现实 1 小时＝游戏 4 小时，季节按月轮换；闪光大赛等活动期间季节可能加快）。"
+            "分布卡片的小方格里，红框是当前季节和时段；灰掉的卡片现在遇不到。")
+        if clock.key != _game_now["key"]:
+            _game_now["key"] = clock.key
+            for page in self.pages.values():
+                for view in page.findChildren(QWidget):
+                    if isinstance(view, (CardGrid, CardList)):
+                        view.update()
 
     def _load(self) -> None:
         try:
@@ -1104,5 +1149,6 @@ class QtGuideWorkspace(QWidget):
 
     def destroy(self) -> None:
         self.poll_timer.stop()
+        self.clock_timer.stop()
         for page in self.pages.values():
             page.destroy()

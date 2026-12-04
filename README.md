@@ -4,8 +4,8 @@ Windows 只读 OCR、素材库存与孵蛋规划工具，同时提供原生 Andr
 
 | 平台 | 当前版本 | 功能 |
 | --- | --- | --- |
-| Windows | **0.2.55** | OCR、库存、规划与执行、市场行情、离线攻略 |
-| Android | **0.10.10** | 实时浮窗 / 截图 / 录屏采集、库存、规划与执行、费用与补购设置 |
+| Windows | **0.2.56** | OCR、库存、规划与执行、市场行情、离线攻略 |
+| Android | **0.10.11** | 实时浮窗 / 截图 / 录屏采集、库存、规划与执行、费用与补购设置 |
 
 下载见 [GitHub Releases](https://github.com/Cruozz/pokemmo-breeder-helper/releases)。APK 文件名包含 Android 版本；Windows 标签和 APK 版本分别维护。Android 需要 Android 8.0+，支持 arm64-v8a / x86_64。覆盖安装保留数据，请勿为升级卸载应用。
 
@@ -16,8 +16,9 @@ Windows 只读 OCR、素材库存与孵蛋规划工具，同时提供原生 Andr
 - 路线导图更好拖：按住左键在任意位置（包括卡片上）拖动即可平移，单击仍看详情、勾选核销；滚轮上下滚动、Shift+滚轮左右，Ctrl+滚轮缩放（最大 200%），放大后金字塔和横向树底部的精灵都能拖到眼前。
 - “路线”区固定为一屏高：页面滚到路线处，导图或文字步骤连同滚动条完整显示；滚轮先把路线区滚进屏幕，再滚动路线本身，到头后继续滚动页面。修复上方表单和说明较长时文字步骤被挤得看不见的问题。
 - 重绘提速：路线文字改用轻量绘制，缩放一步约快 4 倍，页面滚动时的重绘也更快。
+- 0.2.56：资料页顶部显示当前游戏时间、时段和季节（按服务器 UTC 时间推算，现实 1 小时＝游戏 4 小时，季节按月轮换），以及距下个时段还有多久；群怪分布、精灵图鉴野外分布和努力值纯点的卡片标出“现在可遇／现在遇不到”，遇不到的变灰并写明哪个时段或季节才有，小方格里红框是当前季节和时段。
 - 0.2.55：修复 0.2.54 规划页出现大片空白、按钮行被拉开的问题；文字步骤每次切换都重新排版，万一绘制出错会直接显示错误并写入本机 `ui-errors.log`。
-- 详见 [Windows 0.2.55](docs/releases/windows/DESKTOP_0255_NOTES.md)、[Windows 0.2.54](docs/releases/windows/DESKTOP_0254_NOTES.md) 与 [Android 0.10.10](docs/releases/android/ANDROID_0110_NOTES.md)；孵蛋规则保持 0.2.43。
+- 详见 [Windows 0.2.56](docs/releases/windows/DESKTOP_0256_NOTES.md)、[Windows 0.2.55](docs/releases/windows/DESKTOP_0255_NOTES.md)、[Windows 0.2.54](docs/releases/windows/DESKTOP_0254_NOTES.md) 与 [Android 0.10.11](docs/releases/android/ANDROID_0111_NOTES.md)；孵蛋规则保持 0.2.43。
 
 ### 本地名字词典
 

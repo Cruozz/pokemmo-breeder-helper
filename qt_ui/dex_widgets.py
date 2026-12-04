@@ -137,9 +137,16 @@ def draw_backdrop(painter: QPainter, center: QPoint, radius: int, color) -> None
     painter.drawEllipse(center, button, button)
 
 
-def draw_condition_grid(painter: QPainter, x: int, y: int, conditions) -> QSize:
-    """Seasons across, 晨/昼/夜 down; lit cells are the season/time pairs that apply."""
+NOW_RING = "#D83020"
+
+
+def draw_condition_grid(painter: QPainter, x: int, y: int, conditions, now: tuple[str, str] | None = None) -> QSize:
+    """Seasons across, 晨/昼/夜 down; lit cells are the season/time pairs that apply.
+    `now` (season, period) gets a red ring: the current game season and time of day."""
     conditions = set(conditions)
+    if now in {(season, period) for season in ALL_SEASONS for period in ALL_PERIODS}:
+        column, row = ALL_SEASONS.index(now[0]), ALL_PERIODS.index(now[1])
+        painter.fillRect(x + 11 + column * 12, y + 11 + row * 12, 14, 14, QColor(NOW_RING))
     painter.setPen(QColor(MUTED))
     for column, season in enumerate(ALL_SEASONS):
         painter.drawText(QRect(x + 12 + column * 12, y, 12, 12), Qt.AlignmentFlag.AlignCenter, season)
@@ -156,6 +163,25 @@ def draw_condition_grid(painter: QPainter, x: int, y: int, conditions) -> QSize:
 
 
 CONDITION_GRID = QSize(61, 49)
+
+
+def draw_now_mark(painter: QPainter, rect: QRect, right: int | None, y: int, conditions, now: tuple[str, str] | None,
+                  *, short: bool = False) -> None:
+    """Call last: greys a card that cannot be met at `now` and, unless `right` is None, puts a
+    现在可遇／现在遇不到 chip ending at `right` on row `y` (with the season/time it needs unless `short`)."""
+    from game_clock import unavailable_hint
+
+    if now is None or not conditions:
+        return
+    hint = unavailable_hint(conditions, now)
+    if hint:
+        painter.fillRect(rect.adjusted(2, 2, -2, -2), QColor(240, 240, 244, 150))
+    if right is None:
+        return
+    text = ("现在遇不到" if short else f"现在遇不到 · {hint}") if hint else "现在可遇"
+    width = chip_width(painter.fontMetrics(), text, 4 if short else 6)
+    draw_chip(painter, right - width, y, text, "#E4E4EA" if hint else "#78C878", pad=4 if short else 6,
+              ink=MUTED if hint else INK)
 
 
 class SpriteCache:
