@@ -16,6 +16,7 @@ import route_view
 from mind_map import StringVar
 
 from .compat import Scheduler
+from .diagnostics import log_ui_error
 from .route_map import PixelRouteMapMixin
 from .route_steps import KanbanTextStepsMixin
 from .tk_canvas import Canvas
@@ -155,6 +156,27 @@ class QtBreedingTextSteps(_TkHost, KanbanTextStepsMixin, _StopInit, route_view.B
             self._draw_after = None
         self.deleteLater()
 
+    # A failure here used to leave the board silently on its empty message; show and log it instead.
+    def set_root(self, root, empty_message="暂无可显示的路线"):
+        self._guard(KanbanTextStepsMixin.set_root, root, empty_message)
+
+    def _resize(self, event):
+        self._guard(KanbanTextStepsMixin._resize, event)
+
+    def _draw(self):
+        self._guard(KanbanTextStepsMixin._draw)
+
+    def _guard(self, method, *args) -> None:
+        try:
+            method(self, *args)
+        except Exception as exc:
+            path = log_ui_error("文字步骤", exc)
+            self._draw_after = None
+            self.canvas.delete("all")
+            self.canvas.create_text(16, 16, anchor="nw", fill="#A02818", font=(self.font_family, -12),
+                                    width=max(200, self.canvas.winfo_width() - 32),
+                                    text=f"文字步骤绘制失败：{type(exc).__name__}: {exc}\n详情已写入 {path}，请把此文件发给作者。")
+
     def __init__(self, parent=None, *, colors, font_family, pokemon_photo, item_photo=None,
                  on_step_select=None, on_step_activate=None) -> None:
         _TkHost.__init__(self)
@@ -224,3 +246,9 @@ class QtBreedingRouteView(_TkHost, _StopInit, route_view.BreedingRouteView):
         column.addWidget(self.map, 1)
         column.addWidget(self.text, 1)
         self.text.hide()
+
+    def _show_mode(self) -> None:
+        # Rebuild the board whenever it is shown: cheap, and it can never stay on a stale/empty draw.
+        if self.mode.get() == "text":
+            self._text_dirty = True
+        route_view.BreedingRouteView._show_mode(self)

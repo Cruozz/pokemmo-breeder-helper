@@ -81,6 +81,28 @@ expected = max(520, area.viewport().height() - 20)
 assert route_frame.height() == expected, (route_frame.height(), expected)
 print("route section height", route_frame.height(), "of viewport", area.viewport().height(), flush=True)
 
+
+def assert_compact_rows(tag):
+    # FlowLayout's worst-case minimum used to stretch the page and spread every row apart.
+    layout = area.widget().layout()
+    for index in range(layout.count()):
+        widget = layout.itemAt(index).widget()
+        if widget is None or not widget.isVisible() or widget is route_frame or not widget.hasHeightForWidth():
+            continue
+        wanted = widget.heightForWidth(widget.width())
+        assert abs(widget.height() - wanted) <= 2, (tag, type(widget).__name__, widget.height(), wanted)
+    print(f"{tag}: rows at content height, page {area.widget().height()}", flush=True)
+
+
+for collapsed in (True, False):
+    if app.planner_form.isVisible() == collapsed:
+        app._toggle_planner_details()
+    pump()
+    assert_compact_rows("collapsed form" if collapsed else "expanded form")
+if app.planner_form.isVisible():
+    app._toggle_planner_details()
+pump()
+
 # Wheel over the half-visible map scrolls the page until the map is fully on screen, then the map.
 page_bar, map_bar = area.verticalScrollBar(), canvas.verticalScrollBar()
 page_bar.setValue(0)

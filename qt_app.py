@@ -157,6 +157,30 @@ def run_self_test(report_path: Path) -> int:
             report["plan_worker_output"] = out_file.is_file()
             assert proc.returncode == 0 and out_file.is_file()
 
+        # Route views: a synthetic route must draw in the map and in the text steps when frozen.
+        from chain_planner import find_chain_candidates
+        from models import Monster
+
+        stock = [Monster(id=f"self-test-{index}", species=("飞天螳螂", "凯罗斯")[index % 2], gender="FM"[index % 2],
+                         ivs=[31 if stat == index % 3 else None for stat in range(6)], egg_groups=["虫"])
+                 for index in range(6)]
+        candidates, _missing = find_chain_candidates(stock, "飞天螳螂", "", "", [31, 31, 31, None, None, None], ["虫"], max_results=1)
+        assert candidates, "self-test route not found"
+        app._select_workspace_mode("planner")
+        app.inventory = stock
+        app.current_candidates = candidates
+        app._render_plan_tree(candidates[0])
+        qapp.processEvents()
+        app.plan_map.set_mode("text")
+        for _ in range(5):
+            qapp.processEvents()
+        text_view = app.plan_map.text
+        report["route_map_items"] = len(app.plan_map.map.canvas._items)
+        report["route_text_steps"] = len(text_view.steps)
+        report["route_text_items"] = len(text_view.canvas._items)
+        assert text_view.steps and report["route_text_items"] > 20, report
+        app.plan_map.set_mode("map")
+
         report["species_count"] = len(app.species_db.records)
         report["shortcuts"] = len(app.batch_shortcuts)
         report["ok"] = True
@@ -183,6 +207,9 @@ def main() -> int:
 
     from qt_ui.theme import ASSET_DIR, apply_theme, configure_high_dpi
 
+    from qt_ui.diagnostics import install_excepthook
+
+    install_excepthook()
     configure_high_dpi()
     backup_user_data()
     qapp = QApplication(sys.argv)

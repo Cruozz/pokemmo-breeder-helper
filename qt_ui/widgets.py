@@ -7,16 +7,21 @@ from PySide6.QtWidgets import QAbstractScrollArea, QFrame, QLabel, QLayout, QLay
 
 class ViewportHeight(QObject):
     """Keeps `widget` as tall as the visible part of `area` (minus `margin`), so a section that
-    lives inside a scrolling page fits on screen once the page is scrolled to it."""
+    lives inside a scrolling page fits on screen once the page is scrolled to it.
+
+    It also pins the page to its real content height at the current width. FlowLayout reports a
+    worst-case minimum (every item on its own line), and QScrollArea sizes the page from that
+    minimum, which spread the planner's rows apart and left large empty bands."""
 
     def __init__(self, area: QAbstractScrollArea, widget: QWidget, *, margin: int = 0, minimum: int = 0) -> None:
         super().__init__(area)
         self.area, self.widget, self.margin, self.minimum = area, widget, margin, minimum
         area.viewport().installEventFilter(self)
+        area.widget().installEventFilter(self)
         self.apply()
 
     def eventFilter(self, watched, event) -> bool:
-        if event.type() == QEvent.Type.Resize:
+        if event.type() in (QEvent.Type.Resize, QEvent.Type.LayoutRequest):
             self.apply()
         return False
 
@@ -24,6 +29,12 @@ class ViewportHeight(QObject):
         height = max(self.minimum, self.area.viewport().height() - self.margin)
         if self.widget.minimumHeight() != height or self.widget.maximumHeight() != height:
             self.widget.setFixedHeight(height)
+        page = self.area.widget()
+        layout = page.layout() if page is not None else None
+        if layout is not None and layout.hasHeightForWidth():
+            content = layout.heightForWidth(self.area.viewport().width())
+            if content > 0 and page.minimumHeight() != content:
+                page.setMinimumHeight(content)
 
 
 class FlowLayout(QLayout):
