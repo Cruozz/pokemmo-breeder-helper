@@ -23,7 +23,7 @@ from .theme import ASSET_DIR, PIXEL_UI_COLORS  # noqa: E402
 from .tk_canvas import Canvas  # noqa: E402
 from .route_views import QtBreedingRouteView  # noqa: E402
 from .tk_widgets import Button, Checkbutton, Combobox, Entry, Frame, Label, Listbox, Progressbar, Spinbox, Text, Treeview  # noqa: E402
-from .widgets import FlowLayout, window_frame  # noqa: E402
+from .widgets import FlowLayout, ViewportHeight, window_frame  # noqa: E402
 
 WORKSPACES = (("scan", "扫描素材"), ("inventory", "素材库存"), ("planner", "孵蛋规划"))
 
@@ -855,10 +855,14 @@ class QtApp(QtDialogsMixin, legacy.App):
         column.setSpacing(8)
         for widget in (self.planner_collapsed_bar, self.planner_form, controls, self.plan_status_label, self.plan_route_summary):
             column.addWidget(widget)
-        column.addWidget(window_frame("路线", self.plan_map), 1)
-        page.setMinimumHeight(1250)
+        route_frame = window_frame("路线", self.plan_map)
+        column.addWidget(route_frame)
         self._update_plan_action_states()
-        self._add_workspace("planner", self._scrollable(page))
+        area = self._scrollable(page)
+        # One screen tall: scrolled down to it, the whole map/board and its scrollbars are visible,
+        # however long the form and report above are (they used to squeeze the text steps away).
+        self.plan_route_height = ViewportHeight(area, route_frame, margin=20, minimum=520)
+        self._add_workspace("planner", area)
 
     # ---- author page ----
     def _build_author_workspace(self) -> None:

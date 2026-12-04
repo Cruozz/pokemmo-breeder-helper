@@ -1,8 +1,29 @@
 """Small shared building blocks for the pixel-style Qt UI."""
 from __future__ import annotations
 
-from PySide6.QtCore import QRect, QSize
-from PySide6.QtWidgets import QFrame, QLabel, QLayout, QLayoutItem, QSpacerItem, QVBoxLayout, QWidget, QWidgetItem
+from PySide6.QtCore import QEvent, QObject, QRect, QSize
+from PySide6.QtWidgets import QAbstractScrollArea, QFrame, QLabel, QLayout, QLayoutItem, QSpacerItem, QVBoxLayout, QWidget, QWidgetItem
+
+
+class ViewportHeight(QObject):
+    """Keeps `widget` as tall as the visible part of `area` (minus `margin`), so a section that
+    lives inside a scrolling page fits on screen once the page is scrolled to it."""
+
+    def __init__(self, area: QAbstractScrollArea, widget: QWidget, *, margin: int = 0, minimum: int = 0) -> None:
+        super().__init__(area)
+        self.area, self.widget, self.margin, self.minimum = area, widget, margin, minimum
+        area.viewport().installEventFilter(self)
+        self.apply()
+
+    def eventFilter(self, watched, event) -> bool:
+        if event.type() == QEvent.Type.Resize:
+            self.apply()
+        return False
+
+    def apply(self) -> None:
+        height = max(self.minimum, self.area.viewport().height() - self.margin)
+        if self.widget.minimumHeight() != height or self.widget.maximumHeight() != height:
+            self.widget.setFixedHeight(height)
 
 
 class FlowLayout(QLayout):

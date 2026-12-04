@@ -89,7 +89,8 @@ class QtBreedingMindMap(_TkHost, PixelRouteMapMixin, _StopInit, mind_map.Breedin
 
         toolbar = FlowLayout()
         toolbar.setSpacing(6)
-        toolbar.addWidget(Label("滚轮缩放 · 空白处拖动/中键拖动平移 · 单击看详情 · 勾选框核销 · 双击切换孵化中/展开来源", style="Muted.TLabel", wrap=True), 1)
+        toolbar.addWidget(Label("按住左键拖动平移 · 滚轮上下、Shift+滚轮左右 · Ctrl+滚轮缩放 · 单击看详情 · 勾选框核销 · 双击切换孵化中/展开来源",
+                                style="Muted.TLabel", wrap=True), 1)
         self._layout_buttons = {}
         for mode, text in (("horizontal", "横向树"), ("pyramid", "金字塔")):
             button = Button(text, lambda m=mode: self._choose_layout(m))
@@ -175,6 +176,7 @@ class QtBreedingTextSteps(_TkHost, KanbanTextStepsMixin, _StopInit, route_view.B
         self._key_nodes = {}
         self._result_rect = None
         self.canvas = Canvas(background="#FFF6E9")
+        self.canvas.setMinimumHeight(360)
         self.scrollbar = _NullScrollbar()
         self.canvas.configure(yscrollcommand=self._scrolled)
         column = QVBoxLayout(self)
@@ -182,7 +184,9 @@ class QtBreedingTextSteps(_TkHost, KanbanTextStepsMixin, _StopInit, route_view.B
         column.addWidget(self.canvas, 1)
         self.canvas.bind("<Configure>", self._resize)
         self.canvas.bind("<MouseWheel>", self._wheel)
-        self.canvas.bind("<Button-1>", self._click)
+        self.canvas.bind("<Button-1>", self._press)
+        self.canvas.bind("<B1-Motion>", self._drag)
+        self.canvas.bind("<ButtonRelease-1>", self._release)
         for key, amount in (("Up", -1), ("Down", 1)):
             self.canvas.bind(f"<{key}>", lambda _event, n=amount: self._scroll(n, "units"))
         self.canvas.bind("<Home>", lambda _event: self.canvas.yview_moveto(0))

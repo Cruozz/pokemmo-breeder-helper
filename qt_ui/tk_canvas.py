@@ -6,12 +6,17 @@ pointer), and mouse/keyboard events are dispatched to Tk-style bindings such as 
 from __future__ import annotations
 
 import itertools
+from functools import lru_cache
 from types import SimpleNamespace
 from typing import Any, Callable, Iterable
 
-from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtCore import QPoint, QPointF, QRectF, Qt
 from PySide6.QtGui import QBrush, QColor, QFont, QPainterPath, QPen, QPixmap
-from PySide6.QtWidgets import QFrame, QGraphicsEllipseItem, QGraphicsItem, QGraphicsPathItem, QGraphicsPixmapItem, QGraphicsRectItem, QGraphicsScene, QGraphicsTextItem, QGraphicsView
+from PySide6.QtWidgets import (QAbstractScrollArea, QFrame, QGraphicsEllipseItem, QGraphicsItem, QGraphicsPathItem, QGraphicsPixmapItem,
+                               QGraphicsRectItem, QGraphicsScene, QGraphicsSimpleTextItem, QGraphicsTextItem, QGraphicsView)
+
+TEXT_ITEMS = (QGraphicsTextItem, QGraphicsSimpleTextItem)
+WHEEL_PIXELS = 60  # scroll distance of one 120-unit wheel notch
 
 KEY_NAMES = {
     Qt.Key.Key_Return: "<Return>", Qt.Key.Key_Enter: "<Return>", Qt.Key.Key_Space: "<space>",
@@ -32,6 +37,11 @@ def qt_font(font: Any) -> QFont:
     """Tk font spec -> QFont: (family, size[, 'bold']) where size>0 is points and size<0 is pixels."""
     if isinstance(font, QFont):
         return font
+    return QFont(_cached_font(tuple(font) if isinstance(font, list) else font))
+
+
+@lru_cache(maxsize=256)
+def _cached_font(font: Any) -> QFont:
     family, size, styles = "", 10, ()
     if isinstance(font, (tuple, list)):
         family = str(font[0]) if font else ""
@@ -67,6 +77,9 @@ class Canvas(QGraphicsView):
         self.setFrameShape(QFrame.Shape.NoFrame)
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        # The background brush always covers the exposed area, so Qt can skip the parents.
+        self.viewport().setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, True)
+        self.setOptimizationFlag(QGraphicsView.OptimizationFlag.DontSavePainterState, True)
         self._items: dict[int, QGraphicsItem] = {}
         self._tags: dict[int, tuple[str, ...]] = {}
         self._ids = itertools.count(1)
@@ -258,23 +271,31 @@ class Canvas(QGraphicsView):
         return self._add(item, tags)
 
     def create_text(self, x, y, text: str = "", anchor: str = "center", width: float = 0, fill: str = "#000000", font=None, justify: str = "left", tags=(), margin: float = 0.0, **_kwargs) -> int:
-        item = QGraphicsTextItem()
-        item.document().setDocumentMargin(float(margin))
-        item.setFont(qt_font(font))
-        item.setDefaultTextColor(QColor(fill or "#000000"))
         if width:
+            item = QGraphicsTextItem()
+            item.document().setDocumentMargin(float(margin))
+            item.setFont(qt_font(font))
+            item.setDefaultTextColor(QColor(fill or "#000000"))
             item.setTextWidth(float(width))
-        item.setPlainText(str(text))
+            item.setPlainText(str(text))
+            item._margin = float(margin)
+        else:
+            # Unwrapped labels skip QTextDocument, several times cheaper to build and paint. It does
+            # not clip its own ink, so synthetic-bold pixels need no document margin.
+            item = QGraphicsSimpleTextItem(str(text))
+            item.setFont(qt_font(font))
+            item.setBrush(QColor(fill or "#000000"))
+            item._margin = 0.0
         item._anchor = (float(x), float(y), anchor)
         self._place_text(item)
         self._scene.addItem(item)
         return self._add(item, tags)
 
     @staticmethod
-    def _place_text(item: QGraphicsTextItem) -> None:
+    def _place_text(item) -> None:
         x, y, anchor = item._anchor
         rect = item.boundingRect()
-        margin = item.document().documentMargin()
+        margin = item._margin
         if margin:
             # Anchor against the document rect inside the margin so the ink
             # lands exactly where a margin-free item would put it.
@@ -348,7 +369,7 @@ class Canvas(QGraphicsView):
             if isinstance(item, QGraphicsRectItem) and len(values) == 4:
                 x1, y1, x2, y2 = (float(v) for v in values)
                 item.setRect(QRectF(min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)))
-            elif isinstance(item, (QGraphicsPixmapItem, QGraphicsTextItem)) and len(values) >= 2:
+            elif isinstance(item, (QGraphicsPixmapItem, *TEXT_ITEMS)) and len(values) >= 2:
                 item._anchor = (float(values[0]), float(values[1]), item._anchor[2])
                 self._place_image(item) if isinstance(item, QGraphicsPixmapItem) else self._place_text(item)
         if isinstance(item, QGraphicsRectItem):
@@ -379,7 +400,13 @@ class Canvas(QGraphicsView):
                 if "width" in options:
                     pen.setWidthF(float(options["width"]))
                 item.setPen(pen)
-            if isinstance(item, QGraphicsTextItem):
+            if isinstance(item, QGraphicsSimpleTextItem):
+                if "fill" in options:
+                    item.setBrush(QColor(options["fill"]))
+                if "text" in options:
+                    item.setText(str(options["text"]))
+                    self._place_text(item)
+            elif isinstance(item, QGraphicsTextItem):
                 if "fill" in options:
                     item.setDefaultTextColor(QColor(options["fill"]))
                 if "text" in options:
@@ -502,3 +529,38 @@ class Canvas(QGraphicsView):
         start_x, start_y, h_value, v_value = self._scan_origin
         self.horizontalScrollBar().setValue(h_value - (int(x) - start_x) * gain)
         self.verticalScrollBar().setValue(v_value - (int(y) - start_y) * gain)
+
+    def wheel_scroll(self, delta: int, horizontal: bool = False) -> None:
+        """One wheel step. Inside a scrolling page, first bring this view fully on screen,
+        then scroll the view itself, and hand the step back to the page at either end."""
+        if not delta:
+            return
+        step = -round(delta * WHEEL_PIXELS / 120) or (-1 if delta > 0 else 1)
+        if not horizontal and self._scroll_page(step, reveal_only=True):
+            return
+        bar = self.horizontalScrollBar() if horizontal else self.verticalScrollBar()
+        before = bar.value()
+        bar.setValue(before + step)
+        if bar.value() == before and not horizontal:
+            self._scroll_page(step)
+
+    def _page_area(self) -> QAbstractScrollArea | None:
+        widget = self.parentWidget()
+        while widget is not None and not isinstance(widget, QAbstractScrollArea):
+            widget = widget.parentWidget()
+        return widget
+
+    def _scroll_page(self, step: int, reveal_only: bool = False) -> bool:
+        area = self._page_area()
+        if area is None:
+            return False
+        if reveal_only:
+            top = self.mapTo(area.viewport(), QPoint(0, 0)).y()
+            hidden = top + self.height() - area.viewport().height() if step > 0 else top
+            if (step > 0) != (hidden > 0) or not hidden:
+                return False
+            step = min(step, hidden) if step > 0 else max(step, hidden)
+        bar = area.verticalScrollBar()
+        before = bar.value()
+        bar.setValue(before + step)
+        return bar.value() != before

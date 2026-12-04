@@ -3,7 +3,7 @@
 # viewport width, screenshots 700/1100 collapsed+expanded, and crops a value-tile card.
 import random
 from PySide6.QtCore import QPoint
-from PySide6.QtWidgets import QComboBox, QGraphicsTextItem, QLabel, QPushButton, QWidget
+from PySide6.QtWidgets import QComboBox, QGraphicsSimpleTextItem, QGraphicsTextItem, QLabel, QPushButton, QWidget
 from chain_planner import find_chain_candidates
 from execution import build_execution_plan
 from mind_map import MindMapNode
@@ -95,13 +95,14 @@ mmap._center_on_root()
 qapp.processEvents()
 
 canvas = mmap.canvas
+label = lambda item: item.text() if isinstance(item, QGraphicsSimpleTextItem) else item.toPlainText()
 card_rect = canvas._items[canvas.find_withtag("card:v-step")[0]].sceneBoundingRect()
-texts = {canvas._items[i].toPlainText() for i in canvas.find_withtag("node:v-step")
-         if isinstance(canvas._items[i], QGraphicsTextItem)}
+texts = {label(canvas._items[i]) for i in canvas.find_withtag("node:v-step")
+         if isinstance(canvas._items[i], (QGraphicsTextItem, QGraphicsSimpleTextItem))}
 for wanted in ("31", "X", "悠闲", "锁定"):
     assert wanted in texts, f"missing {wanted!r} on step card: {sorted(texts)}"
-leaf_texts = {canvas._items[i].toPlainText() for i in canvas.find_withtag("node:v-leaf")
-              if isinstance(canvas._items[i], QGraphicsTextItem)}
+leaf_texts = {label(canvas._items[i]) for i in canvas.find_withtag("node:v-leaf")
+              if isinstance(canvas._items[i], (QGraphicsTextItem, QGraphicsSimpleTextItem))}
 assert "性格未知" in leaf_texts, f"missing nature tag on leaf: {sorted(leaf_texts)}"
 view_rect = canvas.mapFromScene(card_rect.adjusted(-6, -26, 6, 6)).boundingRect()
 canvas.viewport().grab().copy(view_rect.intersected(canvas.viewport().rect())).save(str(OUT / "newmap-values.png"))

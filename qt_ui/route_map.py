@@ -9,6 +9,7 @@ double-click and keyboard actions) keep working unchanged.
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFontMetricsF
@@ -55,6 +56,13 @@ NATURE_BADGES = {
 }
 
 IV_ANY = {"", "X", "-", "NONE", "任意"}
+DRAG_THRESHOLD = 4  # pixels of left-button travel before a press becomes a pan instead of a click
+ZOOM_RANGE = (0.4, 2.0)
+
+
+@lru_cache(maxsize=64)
+def font_metrics(font: tuple) -> QFontMetricsF:
+    return QFontMetricsF(qt_font(font))
 
 
 class PixelRouteMapMixin:
@@ -68,7 +76,7 @@ class PixelRouteMapMixin:
         return (self.font_family, size, "bold") if bold else (self.font_family, size)
 
     def _fm(self, font) -> QFontMetricsF:
-        return QFontMetricsF(qt_font(font))
+        return font_metrics(font)
 
     def _elide(self, text: str, font, width: float) -> str:
         if not text or width <= 4:
@@ -475,7 +483,7 @@ class PixelRouteMapMixin:
             )
 
     def set_zoom(self, value: float, anchor: tuple[float, float] | None = None) -> None:
-        next_zoom = max(0.4, min(1.6, round(value, 1)))
+        next_zoom = max(ZOOM_RANGE[0], min(ZOOM_RANGE[1], round(value, 1)))
         if next_zoom == self.zoom:
             return
         if self._center_after_id is not None:
@@ -540,23 +548,45 @@ class PixelRouteMapMixin:
         x, y = self.positions[node.key]
         self.canvas.centerOn(x + self._scaled(CARD_W) / 2, y + self._scaled(CARD_H) / 2)
 
-    # ---- background left-drag pan ----
+    # ---- wheel: scroll, Shift sideways, Ctrl zoom ----
+    def _on_mousewheel(self, event):
+        self.canvas.wheel_scroll(event.delta)
+        return "break"
+
+    def _on_shift_mousewheel(self, event):
+        self.canvas.wheel_scroll(event.delta, horizontal=True)
+        return "break"
+
+    def _on_ctrl_mousewheel(self, event):
+        if event.delta:
+            self.set_zoom(self.zoom + (0.1 if event.delta > 0 else -0.1), (event.x, event.y))
+        return "break"
+
+    # ---- left button: drag anywhere (cards included) pans, a still press-release clicks ----
     def _on_left_press(self, event):
-        result = self._on_click(event)
-        current = self.canvas.find_withtag("current")
-        tags = self.canvas.gettags(current[0]) if current else ()
-        if not any(tag.startswith("node:") for tag in tags):
-            self._panning = True
-            return self._start_pan(event)
-        return result
+        self.canvas.focus_set()
+        self._press_at = (event.x, event.y)
+        self._panning = False
+        self.canvas.scan_mark(event.x, event.y)
+        return "break"
 
     def _on_left_drag(self, event):
-        if getattr(self, "_panning", False):
-            return self._drag_pan(event)
-        return None
+        press = getattr(self, "_press_at", None)
+        if press is None:
+            return "break"
+        if not self._panning:
+            if abs(event.x - press[0]) + abs(event.y - press[1]) < DRAG_THRESHOLD:
+                return "break"
+            self._panning = True
+            self.canvas.configure(cursor="fleur")
+        self.canvas.scan_dragto(event.x, event.y, gain=1)
+        return "break"
 
     def _on_left_release(self, event):
+        # A double click arrives as press, release, double-click, release: the second release
+        # has no press of its own, so it cannot click (and re-toggle a checkbox) again.
+        press, self._press_at = getattr(self, "_press_at", None), None
         if getattr(self, "_panning", False):
             self._panning = False
             return self._stop_pan(event)
-        return None
+        return self._on_click(event) if press is not None else "break"

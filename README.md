@@ -4,8 +4,8 @@ Windows 只读 OCR、素材库存与孵蛋规划工具，同时提供原生 Andr
 
 | 平台 | 当前版本 | 功能 |
 | --- | --- | --- |
-| Windows | **0.2.53** | OCR、库存、规划与执行、市场行情、离线攻略 |
-| Android | **0.10.8** | 实时浮窗 / 截图 / 录屏采集、库存、规划与执行、费用与补购设置 |
+| Windows | **0.2.54** | OCR、库存、规划与执行、市场行情、离线攻略 |
+| Android | **0.10.9** | 实时浮窗 / 截图 / 录屏采集、库存、规划与执行、费用与补购设置 |
 
 下载见 [GitHub Releases](https://github.com/Cruozz/pokemmo-breeder-helper/releases)。APK 文件名包含 Android 版本；Windows 标签和 APK 版本分别维护。Android 需要 Android 8.0+，支持 arm64-v8a / x86_64。覆盖安装保留数据，请勿为升级卸载应用。
 
@@ -13,9 +13,10 @@ Windows 只读 OCR、素材库存与孵蛋规划工具，同时提供原生 Andr
 
 ## 本次更新
 
-- 指定目标粒子时，若库存里没有可参与本次规划的携带者，立即停止计算，并逐只说明携带者为什么不能用（如头目未允许、其他时装受保护）；交易行补购的素材不带粒子。此前这种情况会空算约十分钟才失败。
-- 路线导图、文字步骤和执行中的路线只统计目标需要的 31：目标为 X 的项即使是 31 也显示为灰色、不计入 V 数。例如目标 31/31/31/X/31/31 时，16/21/31/31/11/29 的百变怪显示为 1V。
-- 详见 [Windows 0.2.53](docs/releases/windows/DESKTOP_0253_NOTES.md) 与 [Android 0.10.8](docs/releases/android/ANDROID_0108_NOTES.md)，上一版见 [Windows 0.2.52](docs/releases/windows/DESKTOP_0252_NOTES.md)；孵蛋规则保持 0.2.43。
+- 路线导图更好拖：按住左键在任意位置（包括卡片上）拖动即可平移，单击仍看详情、勾选核销；滚轮上下滚动、Shift+滚轮左右，Ctrl+滚轮缩放（最大 200%），放大后金字塔和横向树底部的精灵都能拖到眼前。
+- “路线”区固定为一屏高：页面滚到路线处，导图或文字步骤连同滚动条完整显示；滚轮先把路线区滚进屏幕，再滚动路线本身，到头后继续滚动页面。修复上方表单和说明较长时文字步骤被挤得看不见的问题。
+- 重绘提速：路线文字改用轻量绘制，缩放一步约快 4 倍，页面滚动时的重绘也更快。
+- 详见 [Windows 0.2.54](docs/releases/windows/DESKTOP_0254_NOTES.md) 与 [Android 0.10.9](docs/releases/android/ANDROID_0109_NOTES.md)，上一版见 [Windows 0.2.53](docs/releases/windows/DESKTOP_0253_NOTES.md)；孵蛋规则保持 0.2.43。
 
 ### 本地名字词典
 

@@ -1,8 +1,8 @@
-﻿# Route-map probe with a synthetic inventory (no user data). Run through run_limited.py + probe.py.
+# Route-map probe with a synthetic inventory (no user data). Run through run_limited.py + probe.py.
 # Renders the candidate preview and the active execution plan in both layouts at several
 # zooms, verifies card geometry/tags/clicks/fit, and saves screenshots to %TEMP%\qt-probe.
 import random
-from PySide6.QtWidgets import QGraphicsPixmapItem, QGraphicsTextItem
+from PySide6.QtWidgets import QGraphicsPixmapItem, QGraphicsSimpleTextItem, QGraphicsTextItem
 from chain_planner import find_chain_candidates
 from execution import build_execution_plan
 from models import Monster
@@ -42,7 +42,7 @@ def check_map(tag):
         allowed = rect.adjusted(-pad, -pad - extra_top, pad, pad)
         for iid in canvas.find_withtag(f"node:{key}"):
             item = canvas._items[iid]
-            if isinstance(item, (QGraphicsTextItem, QGraphicsPixmapItem)):
+            if isinstance(item, (QGraphicsTextItem, QGraphicsSimpleTextItem, QGraphicsPixmapItem)):
                 r = item.sceneBoundingRect()
                 assert allowed.contains(r), f"{tag}: {type(item).__name__} of {key} escapes card: {r} vs {allowed}"
         if node.step_number is not None:

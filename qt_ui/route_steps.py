@@ -13,7 +13,7 @@ from PySide6.QtGui import QFontMetricsF
 from mind_map import counted_perfect_ivs, off_target_perfect
 from route_view import text_steps
 
-from .tk_canvas import qt_font
+from .route_map import DRAG_THRESHOLD, font_metrics
 
 INK = "#1D1B2E"
 MUTED = "#5E5A72"
@@ -60,7 +60,7 @@ class KanbanTextStepsMixin:
         return (self.font_family, -12, "bold") if bold else (self.font_family, -12)
 
     def _fm(self, bold: bool = False) -> QFontMetricsF:
-        return QFontMetricsF(qt_font(self._font(bold)))
+        return font_metrics(self._font(bold))
 
     def _text(self, *args, **kwargs) -> int:
         kwargs.setdefault("margin", 1)
@@ -97,7 +97,36 @@ class KanbanTextStepsMixin:
         return self._yview("scroll", amount, unit)
 
     def _wheel(self, event):
-        return self._scroll(-max(1, abs(event.delta) // 120) * (1 if event.delta > 0 else -1) * 3)
+        self.canvas.wheel_scroll(event.delta)
+        return "break"
+
+    # Left button: drag scrolls the board, a still press-release clicks (stamps, 孵出并核销).
+    def _press(self, event):
+        self.canvas.focus_set()
+        self._press_at = (event.x, event.y)
+        self._dragging = False
+        self.canvas.scan_mark(event.x, event.y)
+        return "break"
+
+    def _drag(self, event):
+        press = getattr(self, "_press_at", None)
+        if press is None:
+            return "break"
+        if not self._dragging:
+            if abs(event.x - press[0]) + abs(event.y - press[1]) < DRAG_THRESHOLD:
+                return "break"
+            self._dragging = True
+            self.canvas.configure(cursor="fleur")
+        self.canvas.scan_dragto(event.x, event.y, gain=1)
+        return "break"
+
+    def _release(self, event):
+        press, self._press_at = getattr(self, "_press_at", None), None
+        if getattr(self, "_dragging", False):
+            self._dragging = False
+            self.canvas.configure(cursor="")
+            return "break"
+        return self._click(event) if press is not None else "break"
 
     # ---- content helpers ----
     def _v_text(self, node) -> str:
