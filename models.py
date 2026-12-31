@@ -118,6 +118,11 @@ class Monster:
         return "/".join("x" if value is None else str(value) for value in self.ivs)
 
     @property
+    def v_count(self) -> int:
+        """An exact 0/30, a target match and an unknown IV are not a V."""
+        return self.ivs.count(31)
+
+    @property
     def planner_usable(self) -> bool:
         if not self.usable_unreviewed:
             return self.verified

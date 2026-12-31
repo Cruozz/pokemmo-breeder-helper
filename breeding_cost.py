@@ -140,6 +140,7 @@ class PriceBook:
         self.require_market_availability = value.get("require_market_availability", False) is True
         self.market_loader = None
         self._purchase_market_checked = False
+        self._stone_checked = False
         self._availability_cache = {}
         self._pricing_revision = 0
         self.frozen = value.get("frozen") is True
@@ -187,10 +188,25 @@ class PriceBook:
         self.materials[row["key"]] = row
         return row
 
+    def _refresh_from_loader(self):
+        if self.market_loader is not None:
+            snapshot = self.market_loader(self.snapshot)
+            if snapshot is not None or self.require_market_availability:
+                self.snapshot = snapshot
+                self.auto_everstone = PriceBook(self.to_dict(), self.snapshot).auto_everstone
+                self._material_lookup.clear()
+                self._availability_cache.clear()
+                self._pricing_revision += 1
+
     def stone_quote(self):
         if self.everstone is not None:
             return self.everstone, "手动报价"
         quote = self.auto_everstone
+        if not (quote and isinstance(quote.get("at"), (int, float)) and (self.frozen or 0 <= time.time() - quote["at"] <= 86400)):
+            if not self._stone_checked and not self._purchase_market_checked and not self.frozen and self.market_loader is not None:
+                self._stone_checked = True
+                self._refresh_from_loader()
+                quote = self.auto_everstone
         if quote and isinstance(quote.get("at"), (int, float)) and (self.frozen or 0 <= time.time() - quote["at"] <= 86400):
             return quote["price"], "规划时行情快照" if self.frozen else "市场挂牌价（24 小时内）"
         return None, "待报价 / 行情已过期"
@@ -199,12 +215,7 @@ class PriceBook:
         """The worker supplies a lazy public-market loader; never blocks Tk."""
         if self.require_market_availability and not self._purchase_market_checked:
             self._purchase_market_checked = True
-            if self.market_loader is not None:
-                self.snapshot = self.market_loader(self.snapshot)
-                self.auto_everstone = PriceBook(self.to_dict(), self.snapshot).auto_everstone
-                self._material_lookup.clear()
-                self._availability_cache.clear()
-                self._pricing_revision += 1
+            self._refresh_from_loader()
 
     def _fresh_quote(self, quote):
         return bool(self.snapshot is not None and not self.snapshot.stale and quote and quote.provided
@@ -479,6 +490,7 @@ def load_price_book(path):
             raise ValueError("报价文件过大")
         value = json.loads(path.read_text(encoding="utf-8"))
         value.setdefault("include_inventory_value", False)
+        value["require_market_availability"] = False
         return PriceBook(value)
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         return PriceBook({"include_inventory_value": False})

@@ -4,6 +4,10 @@ Windows 与 Android 使用各自的应用版本号；同一次 GitHub Release �
 
 ## Windows
 
+- [Windows 0.2.60](windows/DESKTOP_0260_NOTES.md)
+- [Windows 0.2.59](windows/DESKTOP_0259_NOTES.md)
+- [Windows 0.2.58](windows/DESKTOP_0258_NOTES.md)
+- [Windows 0.2.57](windows/DESKTOP_0257_NOTES.md)
 - [Windows 0.2.56](windows/DESKTOP_0256_NOTES.md)
 - [Windows 0.2.55](windows/DESKTOP_0255_NOTES.md)
 - [Windows 0.2.54](windows/DESKTOP_0254_NOTES.md)
@@ -57,6 +61,10 @@ Windows 与 Android 使用各自的应用版本号；同一次 GitHub Release �
 
 ## Android
 
+- [Android 0.10.15](android/ANDROID_0115_NOTES.md)
+- [Android 0.10.14](android/ANDROID_0114_NOTES.md)
+- [Android 0.10.13](android/ANDROID_0113_NOTES.md)
+- [Android 0.10.12](android/ANDROID_0112_NOTES.md)
 - [Android 0.10.11](android/ANDROID_0111_NOTES.md)
 - [Android 0.10.10](android/ANDROID_0110_NOTES.md)
 - [Android 0.10.9](android/ANDROID_0109_NOTES.md)

@@ -1,0 +1,142 @@
+{
+  "manifest": {
+    "edition": "reader",
+    "date": "2026-10-12",
+    "source": "https://github.com/Cruozz/pokemmo-parallel-five-guide",
+    "draft_sha256": "5e795a9334ff4bddb6803f7b6eca9665dd129d1900077ea0ae0ec34020a07b6c"
+  },
+  "source": {
+    "title": "平行通关流程（暂定）",
+    "author": "Lazzy",
+    "date": "2025.9.30—2025.10.4",
+    "video": "https://www.bilibili.com/video/BV1FwxmzmEeR/?vd_source=fad737659a85aca5b3b05b4d80bded59"
+  },
+  "regions": [
+    {
+      "id": "unova",
+      "name": "合众",
+      "en": "UNOVA",
+      "tone": "#55b7c7",
+      "map": "assets/maps/Unova.webp",
+      "ratio": "4096 / 2688",
+      "caps": "20 → 56",
+      "tagline": "从鹿子镇一路走到双龙市，把前期资源压到最低。"
+    },
+    {
+      "id": "kanto",
+      "name": "关东",
+      "en": "KANTO",
+      "tone": "#ee786b",
+      "map": "assets/maps/Kanto.webp",
+      "ratio": "4032 / 3024",
+      "caps": "20 → 62",
+      "tagline": "先拿船票与居合斩，再推进火箭队和联盟。"
+    },
+    {
+      "id": "johto",
+      "name": "城都",
+      "en": "JOHTO",
+      "tone": "#d99a50",
+      "map": "assets/maps/Johto.webp",
+      "ratio": "4032 / 3045",
+      "caps": "20 → 55",
+      "tagline": "塔、井、火箭队基地串起来，冲浪后明显提速。"
+    },
+    {
+      "id": "hoenn",
+      "name": "丰缘",
+      "en": "HOENN",
+      "tone": "#7acb67",
+      "map": "assets/maps/Hoenn.webp",
+      "ratio": "3855 / 2385",
+      "caps": "20 → 58",
+      "tagline": "沿海城市、烟囱山与海底洞窟串成路线。"
+    },
+    {
+      "id": "sinnoh",
+      "name": "神奥",
+      "en": "SINNOH",
+      "tone": "#9b8be9",
+      "map": "assets/maps/Sinnoh.webp",
+      "ratio": "3888 / 3024",
+      "caps": "20 → 60",
+      "tagline": "先推进道馆与银河队，再穿过天冠山前往联盟。"
+    }
+  ],
+  "team": [],
+  "utility": [],
+  "items": [
+    {
+      "item": "水之石",
+      "where": "飞云码头 / 丰缘 109 号路",
+      "region": "合众 · 丰缘",
+      "why": "可选进化道具"
+    },
+    {
+      "item": "奇迹种子",
+      "where": "矢车森林",
+      "region": "合众",
+      "why": "可选携带道具"
+    },
+    {
+      "item": "不融冰",
+      "where": "帆巴仓库",
+      "region": "合众",
+      "why": "可选携带道具"
+    },
+    {
+      "item": "黑色眼镜",
+      "where": "荒野名胜区",
+      "region": "合众",
+      "why": "可选携带道具"
+    },
+    {
+      "item": "柔软沙子",
+      "where": "丰缘 109 号路小女孩",
+      "region": "丰缘",
+      "why": "可选携带道具"
+    },
+    {
+      "item": "神秘水滴",
+      "where": "神奥野原，或直接交易行购买",
+      "region": "神奥",
+      "why": "可选携带道具"
+    },
+    {
+      "item": "学习装置",
+      "where": "飞云 55 楼 / 神奥 206 号路",
+      "region": "合众 · 神奥",
+      "why": "可选经验分配道具"
+    }
+  ],
+  "docxScreenshotTotal": 408,
+  "travelPorts": {
+    "unova": "飞云市码头",
+    "kanto": "枯叶市码头",
+    "johto": "浅葱市码头",
+    "hoenn": "凯那市码头",
+    "sinnoh": "野原市水边的跨区船员"
+  },
+  "contentSources": {
+    "walkthrough": {
+      "title": "PokeMMO 论坛 · 五地区剧情流程",
+      "url": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/"
+    },
+    "parallel": {
+      "title": "PokeMMO 论坛 · 平行通关补充参考",
+      "url": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/"
+    },
+    "caps": {
+      "title": "Game Master Enzo · 五地区等级上限（2024-04-11）",
+      "url": "https://forums.pokemmo.com/index.php?/topic/177407-i-need-to-know-the-highest-level-you-can-reach-before-beat-the-league-in-the-five-regions/"
+    },
+    "fly": {
+      "title": "管理员 Rache · 关东飞翔徽章条件",
+      "url": "https://forums.pokemmo.com/index.php?/topic/52719-cant-use-fly-cs/&comment=1028110&do=findComment"
+    },
+    "travel": {
+      "title": "PokeMMO 论坛 · 跨区与秘传技能说明",
+      "url": "https://forums.pokemmo.com/index.php?/topic/58660-question-about-changing-regions/&comment=1174493&do=findComment"
+    }
+  }
+}

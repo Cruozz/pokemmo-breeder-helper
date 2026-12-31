@@ -1,0 +1,218 @@
+{
+  "phase": {
+    "id": "j3",
+    "order": 9,
+    "region": "johto",
+    "title": "城都 6—7",
+    "npc": "NPC ×52",
+    "cap": "39 → 46",
+    "kicker": "火箭队基地",
+    "summary": "本段从浅葱灯塔 → 浅葱道馆开始，推进至卡吉道馆。",
+    "route": [
+      {
+        "name": "浅葱市",
+        "x": 33.5,
+        "y": 50,
+        "guideIndices": [0],
+        "summary": "回浅葱灯塔顶层送药，再返回浅葱市挑战道馆，飞缘朱市。"
+      },
+      {
+        "name": "缘朱市",
+        "x": 46.5,
+        "y": 34,
+        "guideIndices": [1],
+        "summary": "向右穿过洞窟到卡吉镇，再向上去愤怒之湖，完成红色暴鲤龙的剧情对战后对话红毛，回卡吉。"
+      },
+      {
+        "name": "卡吉镇",
+        "x": 65,
+        "y": 36,
+        "guideIndices": [1, 2, 3],
+        "summary": "进入基地，密码由 NPC 44、45 提供，再打 NPC 46，开门后继续跟着乌鸦走，完成火箭队基地剧情后挑战卡吉道馆，飞神奥。"
+      },
+      {
+        "name": "愤怒之湖",
+        "x": 65,
+        "y": 17,
+        "guideIndices": [1],
+        "summary": "完成红色暴鲤龙的剧情对战"
+      }
+    ],
+    "steps": [
+      ["浅葱市", "回浅葱灯塔顶层送药，再返回浅葱市挑战道馆，飞缘朱市。", "对应执行步骤"],
+      ["缘朱市", "向右穿过洞窟到卡吉镇，再向上去愤怒之湖，完成红色暴鲤龙的剧情对战后对话红毛，回卡吉。", "对应执行步骤"],
+      ["卡吉镇", "进入基地，密码由 NPC 44、45 提供，再打 NPC 46，开门后继续跟着乌鸦走，完成火箭队基地剧情后挑战卡吉道馆，飞神奥。", "对应执行步骤"],
+      ["愤怒之湖", "完成红色暴鲤龙的剧情对战", "对应执行步骤"]
+    ],
+    "focus": "火箭队基地和卡吉道馆是本段的集中战斗点，进基地前先回满血。"
+  },
+  "routePlans": {
+    "start": "回浅葱灯塔送秘药，再挑战浅葱第六馆。",
+    "finish": "愤怒之湖、火箭队基地与卡吉第七馆完成。",
+    "arrival": "回神奥野原市，继续追踪银河队。",
+    "requirements": ["已取得秘药（城都第 7 阶段）", "冲浪"],
+    "reminders": ["入段上限为 39；浅葱馆后为 41，卡吉馆后为 46。"],
+    "sources": ["caps"]
+  },
+  "detailGuides": [
+    {
+      "id": "j3-original-0",
+      "baseIndex": 0,
+      "place": "浅葱灯塔 → 浅葱道馆",
+      "action": "回浅葱灯塔顶层送药，再返回浅葱市挑战道馆。",
+      "npc": "城都 NPC 40",
+      "gain": "浅葱道馆完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image240.webp",
+            "kind": "交付秘药",
+            "caption": "",
+            "visualId": "j3-original-0-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["j3-original-0-media-shot-0"]
+      }
+    },
+    {
+      "id": "j3-original-1",
+      "baseIndex": 1,
+      "place": "缘朱 → 卡吉镇",
+      "action": "飞缘朱向右穿过洞窟到卡吉镇，再向上去愤怒之湖，完成红色暴鲤龙的剧情对战。",
+      "npc": "剧情",
+      "gain": "愤怒之湖剧情",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image244.webp",
+            "kind": "愤怒之湖红色暴鲤龙",
+            "caption": "",
+            "visualId": "j3-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image245.webp",
+            "kind": "岸边阿渡",
+            "caption": "",
+            "visualId": "j3-original-1-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image246.webp",
+            "kind": "卡吉店铺入口",
+            "caption": "",
+            "visualId": "j3-original-1-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["j3-original-1-media-shot-0", "j3-original-1-media-shot-1", "j3-original-1-media-shot-2"]
+      }
+    },
+    {
+      "id": "j3-original-2",
+      "baseIndex": 2,
+      "place": "火箭队基地",
+      "action": "回卡吉进入基地；密码由 NPC 44、45 提供，再打 NPC 46，开门后继续跟着乌鸦走。",
+      "npc": "城都 NPC 41—48",
+      "gain": "密码；顽皮蛋剧情完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image247.webp",
+            "kind": "密码NPC",
+            "caption": "",
+            "visualId": "j3-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image249.webp",
+            "kind": "开门",
+            "caption": "",
+            "visualId": "j3-original-2-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image251.webp",
+            "kind": "打三个皮蛋",
+            "caption": "",
+            "visualId": "j3-original-2-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["j3-original-2-media-shot-0", "j3-original-2-media-shot-1", "j3-original-2-media-shot-2"]
+      }
+    },
+    {
+      "id": "j3-original-3",
+      "baseIndex": 3,
+      "place": "卡吉道馆",
+      "action": "挑战卡吉道馆，转神奥。",
+      "npc": "城都 NPC 49—52",
+      "gain": "卡吉道馆完成；",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image253.webp",
+            "kind": "卡吉馆主",
+            "caption": "",
+            "visualId": "j3-original-3-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "mahogany-gym-hgss",
+            "title": "卡吉道馆",
+            "visualId": "j3-original-3-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 208,
+              "height": 768,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.570280957687565, 0.925990827405378], [0.573979940755923, 0.8177947151880919], [0.33724427934431056, 0.8228038125181225], [0.3409432624126685, 0.8067747414183737], [0.5110969802482698, 0.8037693368288209], [0.5147959633166278, 0.6845532172115256], [0.5036990141115539, 0.5873771123942487], [0.19668248814196476, 0.584371640544114], [0.13010060665234582, 0.584371640544114], [0.12270257842923787, 0.5372863072453974], [0.36313716082281605, 0.5362844945054495], [0.48890308183812226, 0.5372863072453974], [0.5147959633166278, 0.4120593448187055], [0.4926020649064802, 0.28683238239201364], [0.21517746557014647, 0.2898378206118574], [0.21147848250178855, 0.22371797799354823], [0.5221939294533436, 0.22171435251365237], [0.5147959633166278, 0.21269800422383003], [0.1892845220052489, 0.2116961914838821], [0.19298350507360684, 0.3058668580813152], [0.573979940755923, 0.30185960712152354], [0.5813779068926388, 0.23674157724316228], [0.7996185287896773, 0.23273432628337057], [0.7996185287896773, 0.2147016297037259], [0.6664547658104394, 0.2177071015538607], [0.6516587093642235, 0.08346375720705544]]
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 52,
+                "y": 8,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["j3-original-3-media-map-0", "j3-original-3-media-shot-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image240.webp",
+    "assets/docx/image241.webp",
+    "assets/docx/image242.webp",
+    "assets/docx/image243.webp",
+    "assets/docx/image244.webp",
+    "assets/docx/image245.webp",
+    "assets/docx/image246.webp",
+    "assets/docx/image247.webp",
+    "assets/docx/image248.webp",
+    "assets/docx/image249.webp",
+    "assets/docx/image250.webp",
+    "assets/docx/image251.webp",
+    "assets/docx/image252.webp",
+    "assets/docx/image253.webp"
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "phase": {
+    "id": "k4",
+    "order": 19,
+    "region": "kanto",
+    "title": "关东 7",
+    "npc": "NPC ×62",
+    "cap": "50 → 55",
+    "kicker": "红莲岛",
+    "summary": "本段从真新镇 → 红莲岛开始，推进至红莲道馆。",
+    "route": [
+      {
+        "name": "真新镇",
+        "x": 22.7,
+        "y": 74.7,
+        "guideIndices": [0],
+        "summary": "飞真新镇，从真新镇向南使用冲浪，经 21 号水路抵达红莲岛。"
+      },
+      {
+        "name": "红莲岛",
+        "x": 22.7,
+        "y": 91.7,
+        "guideIndices": [0, 1, 2],
+        "summary": "进宝可梦屋，在屋内找到道馆钥匙，拿到后跳转道馆，道馆答题顺序：是、否、否、否、是、否，打完飞神奥。"
+      }
+    ],
+    "steps": [
+      ["真新镇", "飞真新镇，从真新镇向南使用冲浪，经 21 号水路抵达红莲岛。", "对应执行步骤"],
+      ["红莲岛", "进宝可梦屋，在屋内找到道馆钥匙，拿到后跳转道馆，道馆答题顺序：是、否、否、否、是、否，打完飞神奥。", "对应执行步骤"]
+    ],
+    "focus": "关东后半只保留主岛线，七岛内容按文档建议暂不纳入。"
+  },
+  "routePlans": {
+    "start": "从真新镇向南冲浪，经 21 号水路抵达红莲岛。",
+    "finish": "宝可梦屋取得秘密钥匙，完成红莲道馆。",
+    "arrival": "回神奥雪峰市，前往睿智湖。",
+    "requirements": ["冲浪", "秘密钥匙（宝可梦屋）"],
+    "reminders": ["红莲岛在真新镇正南；浅红市在关东南部偏东，两者不能混淆。"],
+    "sources": []
+  },
+  "detailGuides": [
+    {
+      "id": "k4-original-0",
+      "baseIndex": 0,
+      "place": "真新镇 → 红莲岛",
+      "action": "从真新镇向南使用冲浪，经 21 号水路抵达红莲岛。进入宝可梦屋寻找秘密钥匙。",
+      "npc": "转场",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image350.webp",
+            "kind": "真新镇南侧冲浪",
+            "caption": "",
+            "visualId": "k4-original-0-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "cinnabar-island-frlg",
+            "title": "红莲岛",
+            "visualId": "k4-original-0-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 320,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.3552998298655769,
+                  "y": 0.20251043471332375,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.8559972224536578,
+                  "y": 0.2326359449570149,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 35,
+                "y": 20,
+                "label": "宝可梦屋入口",
+                "kind": "story",
+                "detail": "宝可梦屋入口",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 85,
+                "y": 23,
+                "label": "红莲道馆",
+                "kind": "goal",
+                "detail": "红莲道馆",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 60,
+                "y": 58,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["k4-original-0-media-shot-0", "k4-original-0-media-map-1"]
+      }
+    },
+    {
+      "id": "k4-original-1",
+      "baseIndex": 1,
+      "place": "宝可梦屋",
+      "action": "在屋内找到道馆钥匙，拿到后回红莲道馆。",
+      "npc": "关键剧情",
+      "gain": "道馆钥匙",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image351.webp",
+            "kind": "宝可梦屋入口",
+            "caption": "",
+            "visualId": "k4-original-1-media-shot-0",
+            "captionEdited": true,
+            "annotation": {
+              "version": 1,
+              "width": 527,
+              "height": 327,
+              "elements": []
+            }
+          },
+          {
+            "src": "assets/docx/image352.webp",
+            "kind": "地下室秘密钥匙",
+            "caption": "",
+            "visualId": "k4-original-1-media-shot-1",
+            "annotation": {
+              "version": 1,
+              "width": 796,
+              "height": 501,
+              "elements": []
+            },
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "pok-mon-mansion-1f-frlg",
+            "title": "宝可梦屋1F",
+            "visualId": "k4-original-1-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 608,
+              "height": 560,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.2312349574036683, 0.960370674896637], [0.2375871811787398, 0.4172526166403018], [0.2884047290621295, 0.39138985196142867]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "pok-mon-mansion-2f-frlg",
+            "title": "宝可梦屋2F",
+            "visualId": "k4-original-1-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 608,
+              "height": 608,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.13922415108516298, 0.39482754674451104], [0.1875, 0.401724124776906], [0.06853448933568494, 0.4362068833975956], [0.28405176360031653, 0.4758621084279028], [0.4099138194117053, 0.4603448407403354], [0.42198279808307515, 0.2293103316734577], [0.22370693601410965, 0.20517237433071794], [0.23060344827586207, 0.10517238748484645], [0.2823275862068966, 0.10172409846864898]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "pok-mon-mansion-3f-frlg",
+            "title": "宝可梦屋3F",
+            "visualId": "k4-original-1-media-map-2",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 608,
+              "height": 400,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.20025876711541601, 0.16207328585749103], [0.2773917890052518, 0.26552434457298346], [0.47703024696358165, 0.29311126725481673], [0.4974478052181757, 0.7931247177130301]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "pok-mon-mansion-b1f-frlg",
+            "title": "宝可梦屋B1F",
+            "visualId": "k4-original-1-media-map-3",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 608,
+              "height": 560,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.9283888209391123, 0.8534711686304007], [0.7378228952178099, 0.8672646957437291], [0.7282945595552026, 0.5603598356031722], [0.545668822683796, 0.5793259682702047], [0.5599612958880592, 0.8879548548688981], [0.6425399020675108, 0.8396777730618958], [0.5885461817172898, 0.627603050077207], [0.8839234968307942, 0.6396724191875752], [0.8569265760763881, 0.15517658807323864], [0.7298826457886183, 0.15000398251953456], [0.8061090281929983, 0.2051778936556129], [0.8076970538471184, 0.3310434010440581], [0.15977271254094402, 0.3465610861603467], [0.14548026962632873, 0.22069557877190146]]
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "k4-original-1-media-shot-0",
+          "k4-original-1-media-shot-1",
+          "k4-original-1-media-map-0",
+          "k4-original-1-media-map-1",
+          "k4-original-1-media-map-2",
+          "k4-original-1-media-map-3"
+        ]
+      }
+    },
+    {
+      "id": "k4-original-2",
+      "baseIndex": 2,
+      "place": "红莲道馆",
+      "action": "道馆答题顺序：是、否、否、否、是、否。完成答题后挑战馆主。",
+      "npc": "关东 NPC 62",
+      "gain": "关东第 7 馆完成；转神奥",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image353.webp",
+            "kind": "红莲馆主",
+            "caption": "",
+            "visualId": "k4-original-2-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "cinnabar-gym-frlg",
+            "title": "红莲道馆",
+            "visualId": "k4-original-2-media-map-0",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 18.5,
+                "y": 19,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["k4-original-2-media-shot-0", "k4-original-2-media-map-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image350.webp",
+    "assets/docx/image351.webp",
+    "assets/docx/image352.webp",
+    "assets/docx/image353.webp"
+  ]
+}

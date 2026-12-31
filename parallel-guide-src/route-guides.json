@@ -1,0 +1,173 @@
+{
+  "k2": [
+    {
+      "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/",
+      "credit": "PokeMMO 论坛 · TheBirdLord / Visual Guide for Confusing Maps",
+      "caution": "社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+      "title": "岩山隧道",
+      "version": "关东 · 火红／叶绿地形参考 · 1F / B1F",
+      "steps": [
+        "从 9 号路、10 号路进入岩山隧道，对照 1F 的 START。",
+        "沿浅绿色路线走；遇楼梯时切换楼层图，用相同编号衔接。",
+        "回到 1F 的 END 后离开隧道，继续前往紫苑镇。"
+      ],
+      "maps": [
+        {
+          "src": "assets/routes/kanto-rock-1f.webp",
+          "label": "岩山隧道 · 1F",
+          "description": "START 为入口，END 为出口；数字标识跨层楼梯。",
+          "width": 740,
+          "height": 616
+        },
+        {
+          "src": "assets/routes/kanto-rock-b1f.webp",
+          "label": "岩山隧道 · B1F",
+          "description": "与 1F 的楼梯编号配对，不要把两层当成连续平面。",
+          "width": 740,
+          "height": 616
+        }
+      ]
+    }
+  ],
+  "k6": [
+    {
+      "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/",
+      "credit": "PokeMMO 论坛 · TheBirdLord / Visual Guide for Confusing Maps",
+      "caution": "社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+      "title": "关东冠军之路",
+      "version": "关东 · 火红／叶绿地形参考 · 2F 采用 2024 年回帖修订图",
+      "steps": [
+        "从 23 号路进入 1F，先对照入口附近的推石机关与路线。",
+        "按图中楼梯编号往返 1F、2F、3F；到机关位置先确认石块与开关，再继续前进。",
+        "后半程需要跨楼层，不是按三张图各走一次；沿出口标记离洞后前往石英高原。"
+      ],
+      "maps": [
+        {
+          "src": "assets/routes/kanto-victory-1f.webp",
+          "label": "关东冠军之路 · 1F",
+          "description": "浅绿色路径与楼梯编号。",
+          "width": 416,
+          "height": 368
+        },
+        {
+          "src": "assets/routes/kanto-victory-2f.webp",
+          "label": "关东冠军之路 · 2F（修订）",
+          "description": "NoGoodLife 2024-05-29 回帖修订；保留原图机关标记。",
+          "width": 848,
+          "height": 368
+        },
+        {
+          "src": "assets/routes/kanto-victory-3f.webp",
+          "label": "关东冠军之路 · 3F",
+          "description": "对照楼梯编号，注意石块落穴及返回 2F 的衔接。",
+          "width": 736,
+          "height": 368
+        }
+      ]
+    }
+  ],
+  "h4": [
+    {
+      "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/",
+      "credit": "PokeMMO 论坛 · TheBirdLord / Visual Guide for Confusing Maps",
+      "caution": "社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+      "title": "丰缘冠军之路",
+      "version": "丰缘 · 绿宝石地形参考 · 1F / B1F / B2F",
+      "steps": [
+        "从彩幽市进入 1F，以图中 Start 为起点。",
+        "沿浅绿色路线，对照编号切换 B1F 与 B2F；不要只在同一张图找终点。",
+        "地下水路和楼梯衔接完成后返回 1F 的 End，出洞前往联盟。"
+      ],
+      "maps": [
+        {
+          "src": "assets/routes/hoenn-victory-1f.webp",
+          "label": "丰缘冠军之路 · 1F",
+          "description": "入口 Start 与出口 End 位于同层，但需要经过地下层。",
+          "width": 736,
+          "height": 720
+        },
+        {
+          "src": "assets/routes/hoenn-victory-b1f.webp",
+          "label": "丰缘冠军之路 · B1F",
+          "description": "按编号衔接楼梯；注意推石和碎岩位置。",
+          "width": 736,
+          "height": 496
+        },
+        {
+          "src": "assets/routes/hoenn-victory-b2f.webp",
+          "label": "丰缘冠军之路 · B2F",
+          "description": "水路、瀑布与楼梯共同连接前后路段。",
+          "width": 736,
+          "height": 496
+        }
+      ]
+    }
+  ],
+  "u5": [
+    {
+      "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/",
+      "credit": "PokeMMO 论坛 · TheBirdLord / Visual Guide for Confusing Maps",
+      "caution": "社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+      "title": "合众冠军之路",
+      "version": "合众 · 黑／白版本（不是黑2／白2）· 室外与洞内分开对照",
+      "steps": [
+        "从 10 号路通过徽章检查后进入冠军之路，先确认室外图底部入口。",
+        "进出洞口时在两张图之间切换，使用字母标记对应洞口，洞内图按 1F 至 7F 查层。",
+        "室外滑坡可能把你送回低处，下滑前确认目的洞口；到顶部出口后进入联盟。"
+      ],
+      "maps": [
+        {
+          "src": "assets/routes/unova-victory-outside.webp",
+          "label": "合众冠军之路 · 室外",
+          "description": "洞口字母和山体位置对应洞内图。",
+          "width": 753,
+          "height": 587
+        },
+        {
+          "src": "assets/routes/unova-victory-caves.webp",
+          "label": "合众冠军之路 · 洞内 1F–7F",
+          "description": "纵向长图；请打开大图查看洞口字母与红色连接线。",
+          "width": 1552,
+          "height": 2721
+        }
+      ]
+    }
+  ],
+  "s5": [
+    {
+      "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/",
+      "credit": "PokeMMO 论坛 · TheBirdLord / Visual Guide for Confusing Maps",
+      "caution": "社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+      "title": "神奥冠军之路",
+      "version": "神奥 · 社区标注的 D/P/Pt 地形参考；剧情以 PokeMMO 为准",
+      "steps": [
+        "从 223 号水路抵达冠军之路，在 1F 对照入口与楼梯字母。",
+        "按字母标记切换 2F 与 B1F，对照推石区域、水路与瀑布后再返回主层。",
+        "以 1F 上方 Pokémon League 出口为目标；首次通关不要绕去通关后开放的支洞。"
+      ],
+      "maps": [
+        {
+          "src": "assets/routes/sinnoh-victory-1f.webp",
+          "label": "神奥冠军之路 · 1F",
+          "description": "主层连接入口、各层楼梯和 Pokémon League 出口。",
+          "width": 852,
+          "height": 999
+        },
+        {
+          "src": "assets/routes/sinnoh-victory-2f.webp",
+          "label": "神奥冠军之路 · 2F",
+          "description": "按 A / B 等字母与主层连接。",
+          "width": 951,
+          "height": 498
+        },
+        {
+          "src": "assets/routes/sinnoh-victory-b1f.webp",
+          "label": "神奥冠军之路 · B1F",
+          "description": "水路与瀑布区域；原图来自 Psypoke，由社区添加路线。",
+          "width": 635,
+          "height": 614
+        }
+      ]
+    }
+  ]
+}

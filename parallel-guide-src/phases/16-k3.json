@@ -1,0 +1,727 @@
+{
+  "phase": {
+    "id": "k3",
+    "order": 16,
+    "region": "kanto",
+    "title": "关东 5—6",
+    "npc": "NPC ×61",
+    "cap": "46 → 50",
+    "kicker": "西尔佛公司与自行车道",
+    "summary": "彩虹游戏厅 → 紫苑宝可梦塔 → 西尔佛公司 → 金黄道馆 → 自行车道 → 浅红道馆。",
+    "route": [
+      {
+        "name": "彩虹市",
+        "x": 52.1,
+        "y": 47.3,
+        "guideIndices": [0, 3],
+        "summary": "第一次进游戏厅地下基地取检视镜。第二次从西口去 16 号路，唤醒卡比兽。"
+      },
+      {
+        "name": "紫苑镇",
+        "x": 81.5,
+        "y": 47.3,
+        "guideIndices": [1],
+        "summary": "进宝可梦塔救富士老人。回到民居后再对话，领宝可梦之笛。"
+      },
+      {
+        "name": "金黄市",
+        "x": 64.6,
+        "y": 47.3,
+        "guideIndices": [2],
+        "summary": "从彩虹市往东交茶进城。先去西尔佛公司救社长，再去右边的超能力道馆。"
+      },
+      {
+        "name": "浅红市",
+        "x": 56.7,
+        "y": 81,
+        "guideIndices": [3, 4, 5],
+        "summary": "沿自行车道南下，接 18 号路进浅红市。打完道馆，再回枯叶市码头。"
+      }
+    ],
+    "steps": [
+      ["彩虹市", "第一次进游戏厅地下基地取检视镜。第二次从西口去 16 号路，唤醒卡比兽。", "对应执行步骤"],
+      ["紫苑镇", "进宝可梦塔救富士老人。回到民居后再对话，领宝可梦之笛。", "对应执行步骤"],
+      ["金黄市", "从彩虹市往东交茶进城。先去西尔佛公司救社长，再去右边的超能力道馆。", "对应执行步骤"],
+      ["浅红市", "沿自行车道南下，接 18 号路进浅红市。打完道馆，再回枯叶市码头。", "对应执行步骤"]
+    ],
+    "focus": "彩虹市要来两趟：先拿检视镜，打完金黄道馆再回来，往西吹笛开路。"
+  },
+  "routePlans": {
+    "start": "回彩虹市，从游戏厅海报后的暗门下楼。",
+    "finish": "先拿金黄徽章，再完成浅红道馆。",
+    "arrival": "在凯那市下船，回绿岭市宇宙中心。",
+    "requirements": ["茶（金黄市关卡）", "自行车（17 号路）"],
+    "reminders": ["宝可梦之笛在本段救出富士老人后取得，不用提前找。", "西尔佛公司用钥匙卡开门，和游戏厅地下基地的电梯钥匙无关。"],
+    "sources": ["parallel"],
+    "references": [
+      {
+        "title": "PokeMMO · 分区路线",
+        "url": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/"
+      },
+      {
+        "title": "火红／叶绿 · 地下基地",
+        "url": "https://guidestrats.com/pokemon-frlg-walkthrough-part-8/"
+      },
+      {
+        "title": "火红／叶绿 · 钥匙卡",
+        "url": "https://guidestrats.com/pokemon-frlg-card-key/"
+      },
+      {
+        "title": "火红／叶绿 · 公司传送板",
+        "url": "https://strategywiki.org/wiki/Pok%C3%A9mon_FireRed_and_LeafGreen/Silph_Co."
+      }
+    ]
+  },
+  "detailGuides": [
+    {
+      "id": "k3-original-0",
+      "baseIndex": 0,
+      "place": "彩虹游戏厅 → 火箭队基地",
+      "action": "击退海报前的队员，调查海报打开暗门。B4F 要去两次：先走楼梯拿电梯钥匙，再乘电梯去见坂木。",
+      "npc": "关东 NPC 41—45",
+      "gain": "电梯钥匙；西尔佛检视镜",
+      "short": "游戏厅",
+      "trail": [
+        {
+          "title": "B1F 暗门",
+          "map": "rocket-hideout-b1f-frlg",
+          "lines": ["从海报旁的新楼梯进入 B1F。走到右上方标记①，沿楼梯下 B2F。", "这一趟只找下层楼梯，暂时不用找电梯。"]
+        },
+        {
+          "title": "B2F 下楼",
+          "map": "rocket-hideout-b2f-frlg",
+          "lines": ["下楼后留在上方走廊，从右上角往左走。", "在箭头地板前停下，走①标出的楼梯下 B3F。"],
+          "tip": "左边箭头区通往电梯。现在没有钥匙，拿到之后再回来。"
+        },
+        {
+          "title": "B3F 箭头",
+          "map": "rocket-hideout-b3f-frlg",
+          "lines": ["从右上角沿红线向左，到岔口向下，再左拐进入箭头区。", "在黄色砖上停稳，沿红线绕到最下方走廊。往右走，再向上绕到右侧楼梯，下 B4F。"]
+        },
+        {
+          "title": "B4F 钥匙",
+          "map": "rocket-hideout-b4f-frlg",
+          "lines": ["从楼梯出来在左半边。沿红线往上再往左，到桌子旁找火箭队员。", "击败队员，捡起掉在旁边的电梯钥匙。沿来路上楼，穿过 B3F 回 B2F。"],
+          "tip": "右边是坂木的房间，中间有墙。必须先回 B2F 找电梯。"
+        },
+        {
+          "title": "B2F 电梯",
+          "map": "rocket-hideout-b2f-frlg",
+          "lines": [
+            "从右侧进箭头区。两枚朝左的箭头选下面那枚。停在黄砖后下走，踩下方朝右的箭头。",
+            "停住向右走，踩朝右的箭头。再停住后往左，踩朝左的箭头。",
+            "沿右边窄路往下，选上面那枚朝左的箭头。最后踩向右的箭头，从黄砖向上再往右到电梯。"
+          ],
+          "tip": "只数自己主动踩的六枚箭头：← → → ← ← →。电梯选 B4F。"
+        },
+        {
+          "title": "B4F 坂木",
+          "map": "rocket-hideout-b4f-frlg",
+          "lines": ["这次从右下角电梯出来。往上走，处理两名守门队员，进入右上办公室。", "击败坂木，捡起西尔佛检视镜。回电梯选 B1F，离开基地去紫苑镇。"]
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image309.webp",
+            "kind": "彩虹游戏厅入口",
+            "caption": "",
+            "visualId": "k3-original-0-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image310.webp",
+            "kind": "海报前火箭队",
+            "caption": "",
+            "visualId": "k3-original-0-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image312.webp",
+            "kind": "基地首领",
+            "caption": "",
+            "visualId": "k3-original-0-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "rocket-hideout-b1f-frlg",
+            "title": "火箭队基地B1F",
+            "visualId": "k3-original-0-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 448,
+              "height": 544,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.6490332591228759,
+                  "y": 0.08111675254045582,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "rocket-hideout-b2f-frlg",
+            "title": "火箭队基地B2F",
+            "visualId": "k3-original-0-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 512,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.6924090566626165,
+                  "y": 0.12557053254694772,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "rocket-hideout-b3f-frlg",
+            "title": "火箭队基地B3F",
+            "visualId": "k3-original-0-media-map-2",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 352,
+              "height": 432,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.8723219457811341, 0.09878812166768063], [0.5470085075991301, 0.09289766529193902], [0.5084528750064613, 0.28335634799218795], [0.2457923701224243, 0.2755023402447617], [0.2506118140848812, 0.348151565864658], [0.12048646307998369, 0.35207853678181905], [0.11807670065224846, 0.43061821877745693], [0.12771562902366906, 0.42669118194719174], [0.20964641906447715, 0.4247276964886112], [0.20000753113956335, 0.5366466971932223], [0.06265293329796691, 0.5464641903992291], [0.06988213968815905, 0.6034054664373769], [0.34459129492484514, 0.6151863791888602], [0.35182046086853047, 0.7585212790569681], [0.2602507424563018, 0.7624482499741291], [0.2554312984938449, 0.9902132223005123], [0.7156896125362168, 0.9803957290945056], [0.7060506437182894, 0.6917625098128134], [0.6241198536774814, 0.6976530321016591]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "rocket-hideout-b4f-frlg",
+            "title": "火箭队基地B4F",
+            "visualId": "k3-original-0-media-map-3",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 432,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.47461426302132037, 0.6171688465347596], [0.48124117670875055, 0.21856782913481457], [0.2338383888193745, 0.20875003501740982], [0.2382563189188123, 0.13806219421561827], [0.1918682938722701, 0.14002573985607433], [0.18965934736082465, 0.10075469521670422], [0.15431609194805665, 0.1066453980531968]]
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "k3-original-0-media-map-0",
+          "k3-original-0-media-map-1",
+          "k3-original-0-media-map-2",
+          "k3-original-0-media-map-3",
+          "k3-original-0-media-shot-0",
+          "k3-original-0-media-shot-1",
+          "k3-original-0-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "k3-original-1",
+      "baseIndex": 1,
+      "place": "紫苑镇 → 宝可梦塔",
+      "action": "带检视镜进宝可梦塔。逐层上楼，在 6F 通往顶层的楼梯前识破幽灵。上 7F 救出富士老人，回到民居后再和他对话领宝可梦之笛。",
+      "npc": "关东 NPC 46—52",
+      "gain": "宝可梦之笛",
+      "short": "紫苑镇",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image313.webp",
+            "kind": "宝可梦塔入口",
+            "caption": "",
+            "visualId": "k3-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image314.webp",
+            "kind": "救出老人后的民居",
+            "caption": "",
+            "visualId": "k3-original-1-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["k3-original-1-media-shot-0", "k3-original-1-media-shot-1"]
+      }
+    },
+    {
+      "id": "k3-original-2",
+      "baseIndex": 2,
+      "place": "金黄市 → 西尔佛公司 → 金黄道馆",
+      "action": "回彩虹市，从东口走 7 号路，给关卡守卫茶。进金黄市中心的西尔佛公司，按 5F → 3F → 7F → 11F 的顺序走。",
+      "npc": "关东 NPC 53—55（公司）、56（道馆）",
+      "gain": "大师球；金黄徽章",
+      "short": "西尔佛公司",
+      "featured": "西尔佛公司",
+      "trail": [
+        {
+          "title": "5F 钥匙卡",
+          "map": "silph-co-5f-frlg",
+          "lines": [
+            "电梯上 5F，出门往左，沿窄走廊一直往下。踩底部的传送板①。",
+            "传走后退开一步，踩同一块板回来。沿最下边走廊向右，在盆栽旁的 K 点捡钥匙卡。",
+            "贴底墙向左折返，绕开①。刷卡开左下仓库的门，踩纸箱旁的②，传到 3F。"
+          ],
+          "tip": "① 是往返用的，② 才去 3F。拿卡后也可以直接乘电梯去 3F。"
+        },
+        {
+          "title": "3F 刷卡",
+          "map": "silph-co-3f-frlg",
+          "lines": ["从②传来会落在 3F 左下角。沿底边向右，到中间宽走廊向上拐。", "朝左刷卡开门，进有办公桌的房间。踩桌子左下方的①，到 7F。"],
+          "tip": "如果坐电梯来，从电梯向下走，同样找中央走廊左侧的门。"
+        },
+        {
+          "title": "7F 小茂",
+          "map": "silph-co-7f-frlg",
+          "lines": ["落点是左上角的封闭房间。先完成小茂的剧情。", "不出这个房间，往下走，踩同一房间中靠下的传送板①，直达 11F。"],
+          "tip": "上面的板会把你送回 3F。看见右侧大片办公区，说明没进对房间。"
+        },
+        {
+          "title": "11F 社长",
+          "map": "silph-co-11f-frlg",
+          "lines": [
+            "从左上方的传送板沿红线向下，贴底边往右绕，在房间下方用钥匙卡开门。",
+            "从南面进办公室，击败坂木。再找社长对话，拿到大师球后离开大楼。",
+            "去金黄市北侧并排的两间道馆。进右边那间，左边是格斗道场。"
+          ]
+        },
+        {
+          "title": "金黄道馆",
+          "map": "saffron-gym-frlg",
+          "lines": [
+            "从入口右侧①起步。在右下房间选右上角②，传到右中房间。",
+            "在右中房间选左上角③。到右上房间后，踩左下角④。",
+            "到左上房间，再踩左下角⑤，到正中间⑥找馆主。拿到徽章后回彩虹市。"
+          ],
+          "tip": "每次看当前房间的四个角。选板顺序：右上 → 左上 → 左下 → 左下。"
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image315.webp",
+            "kind": "西尔佛公司入口",
+            "caption": "",
+            "visualId": "k3-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image316.webp",
+            "kind": "5F 取钥匙卡",
+            "caption": "",
+            "visualId": "k3-original-2-scene-316"
+          },
+          {
+            "src": "assets/docx/image317.webp",
+            "kind": "5F 左下仓库与传送板②",
+            "caption": "",
+            "visualId": "k3-original-2-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image318.webp",
+            "kind": "3F 左侧办公室",
+            "caption": "",
+            "visualId": "k3-original-2-scene-318"
+          },
+          {
+            "src": "assets/docx/image319.webp",
+            "kind": "7F 小茂所在房间",
+            "caption": "",
+            "visualId": "k3-original-2-media-shot-2",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image320.webp",
+            "kind": "11F 首领",
+            "caption": "",
+            "visualId": "k3-original-2-media-shot-3",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image321.webp",
+            "kind": "金黄馆主",
+            "caption": "",
+            "visualId": "k3-original-2-media-shot-4",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "silph-co-5f-frlg",
+            "title": "西尔佛公司5F",
+            "visualId": "k3-original-2-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 576,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.2907514243749656,
+                  "y": 0.9264660357891028,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.06539392182624658,
+                  "y": 0.9365004990451951,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "silph-co-3f-frlg",
+            "title": "西尔佛公司3F",
+            "visualId": "k3-original-2-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 576,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.375068864303164,
+                  "y": 0.6580432173475722,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "silph-co-7f-frlg",
+            "title": "西尔佛公司7F",
+            "visualId": "k3-original-2-media-map-2",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 496,
+              "height": 304,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.16964094197360655,
+                  "y": 0.4510278677181857,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "silph-co-11f-frlg",
+            "title": "西尔佛公司11F",
+            "visualId": "k3-original-2-media-map-3",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 272,
+              "height": 320,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.1454249873869928, 0.2833650330152379], [0.034542501840576244, 0.2656930563360089], [0.0276123271071942, 0.9804257787459977], [0.37181016544015866, 0.9764986874650856], [0.37643025608010533, 0.5072098951784735], [0.568164560466361, 0.5189911690212098], [0.5635444698264143, 0.4816837359374202]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "saffron-gym-frlg",
+            "title": "金黄道馆",
+            "visualId": "k3-original-2-media-map-4",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 464,
+              "height": 388,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.6371122929719486,
+                  "y": 0.8488678912598193,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.9819133485002881,
+                  "y": 0.8390500971424145,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.7044306102998013,
+                  "y": 0.5209547805767903,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 4,
+                  "x": 0.7027887054984217,
+                  "y": 0.303000555334923,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 5,
+                  "x": 0.016470404044501688,
+                  "y": 0.31674537481811543,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 6,
+                  "x": 0.5008338086326856,
+                  "y": 0.522918260302122,
+                  "size": 36,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 46,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "k3-original-2-media-map-0",
+          "k3-original-2-media-map-1",
+          "k3-original-2-media-map-2",
+          "k3-original-2-media-map-3",
+          "k3-original-2-media-map-4",
+          "k3-original-2-media-shot-0",
+          "k3-original-2-scene-316",
+          "k3-original-2-media-shot-1",
+          "k3-original-2-scene-318",
+          "k3-original-2-media-shot-2",
+          "k3-original-2-media-shot-3",
+          "k3-original-2-media-shot-4"
+        ]
+      },
+      "mapNotes": {
+        "silph-co-5f-frlg": {
+          "mode": "主线路标",
+          "points": [
+            {
+              "id": "K",
+              "x": 62.5,
+              "y": 97.6,
+              "labelX": 64,
+              "labelY": 82,
+              "label": "钥匙卡：底部走廊，盆栽旁",
+              "kind": "item"
+            }
+          ],
+          "paths": [
+            {
+              "kind": "route",
+              "points": [[62.5, 18], [62.5, 25], [29, 25], [29, 86]]
+            },
+            {
+              "kind": "route",
+              "points": [[31, 97], [60.5, 97]]
+            }
+          ]
+        },
+        "silph-co-3f-frlg": {
+          "mode": "主线路标",
+          "points": [
+            {
+              "id": "门",
+              "x": 58,
+              "y": 57,
+              "labelX": 58,
+              "labelY": 46,
+              "label": "面朝左侧刷卡",
+              "kind": "switch"
+            }
+          ],
+          "paths": [
+            {
+              "kind": "route",
+              "points": [[10, 93], [65, 93], [65, 57], [38, 57], [38, 60]]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "k3-original-3",
+      "baseIndex": 3,
+      "place": "彩虹市 → 16、17、18 号路",
+      "action": "这次走彩虹市西口。到 16 号路对卡比兽使用宝可梦之笛，过关卡后骑车沿 17 号路一直往南。到底后转向东，沿 18 号路进浅红市。",
+      "npc": "关东 NPC 57—59",
+      "gain": "抵达浅红市",
+      "short": "自行车道",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image322.webp",
+            "kind": "16 号路卡比兽",
+            "caption": "",
+            "visualId": "k3-original-3-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["k3-original-3-media-shot-0"]
+      }
+    },
+    {
+      "id": "k3-original-4",
+      "baseIndex": 4,
+      "place": "浅红道馆",
+      "action": "道馆的隐形墙由地板上的白点标出。先贴右边绕到最上方，再折回中间找馆主。",
+      "npc": "关东 NPC 60—61",
+      "gain": "关东第六枚徽章",
+      "short": "浅红道馆",
+      "trail": [
+        {
+          "title": "绕过隐形墙",
+          "map": "fuchsia-gym-frlg",
+          "lines": [
+            "从入口向上，到第一条横墙前向右走到底。贴右墙一路往上，到顶端再向左拐。",
+            "走到右上方第一处开口，向下再向左，穿过馆主上方。",
+            "从馆主左侧绕到他下方，向右再向上，面对馆主。拿到徽章后原路出馆。"
+          ]
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image323.webp",
+            "kind": "浅红道馆入口",
+            "caption": "",
+            "visualId": "k3-original-4-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "fuchsia-gym-frlg",
+            "title": "浅红道馆",
+            "visualId": "k3-original-4-media-map-0",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 61,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ],
+            "annotation": {
+              "version": 1,
+              "width": 240,
+              "height": 356,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.5218439800631567, 0.9745352077397539], [0.5334941744628271, 0.7879977786603081], [0.9703740690413611, 0.7801435960984838], [0.9791116415122638, 0.12628092037288186], [0.6936833941832428, 0.12039021753638927], [0.7140711610538157, 0.3835061243389949], [0.3034039838879895, 0.38939682717548746], [0.28592883894618426, 0.6976744155388315], [0.4810685440938109, 0.7016015068197435], [0.4839810682507784, 0.6269865088219154]]
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": ["k3-original-4-media-map-0", "k3-original-4-media-shot-0"]
+      }
+    },
+    {
+      "id": "k3-original-5",
+      "baseIndex": 5,
+      "place": "枯叶市码头 → 丰缘凯那市",
+      "action": "离开浅红道馆，飞回枯叶市。到码头找跨区船员，目的地选丰缘。在凯那市下船，回绿岭市，先去宇宙中心。",
+      "npc": "",
+      "gain": "下一站：绿岭市宇宙中心",
+      "short": "去丰缘",
+      "visuals": {
+        "shots": [],
+        "maps": [],
+        "visualOrder": []
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image309.webp",
+    "assets/docx/image310.webp",
+    "assets/docx/image311.webp",
+    "assets/docx/image312.webp",
+    "assets/docx/image313.webp",
+    "assets/docx/image314.webp",
+    "assets/docx/image315.webp",
+    "assets/docx/image316.webp",
+    "assets/docx/image317.webp",
+    "assets/docx/image318.webp",
+    "assets/docx/image319.webp",
+    "assets/docx/image320.webp",
+    "assets/docx/image321.webp",
+    "assets/docx/image322.webp",
+    "assets/docx/image323.webp"
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "phase": {
+    "id": "s2",
+    "order": 10,
+    "region": "sinnoh",
+    "title": "神奥 6",
+    "npc": "NPC ×46",
+    "cap": "43 → 46",
+    "kicker": "水脉与第六馆",
+    "summary": "本段从野原市 → 秘药开始，推进至水脉道馆。",
+    "route": [
+      {
+        "name": "野原市",
+        "x": 62,
+        "y": 85.5,
+        "guideIndices": [0],
+        "summary": "野原市向右沿路抓目标 NPC，拿到秘药，飞随意镇。"
+      },
+      {
+        "name": "随意镇",
+        "x": 59,
+        "y": 62.5,
+        "guideIndices": [0, 1],
+        "summary": "用秘药清除 210 号路可达鸭，沿山路处理 NPC 35—38。"
+      },
+      {
+        "name": "神和镇",
+        "x": 48,
+        "y": 46,
+        "guideIndices": [1],
+        "summary": "210路，来到神和镇，到洞窟里对战NPC，飞祝庆市。"
+      },
+      {
+        "name": "祝庆市",
+        "x": 17,
+        "y": 77,
+        "guideIndices": [2],
+        "summary": "向左走 218 号路到水脉市。"
+      },
+      {
+        "name": "水脉市",
+        "x": 5.5,
+        "y": 73,
+        "guideIndices": [2, 3],
+        "summary": "挑战道馆，飞合众。"
+      }
+    ],
+    "steps": [
+      ["野原市", "野原市向右沿路抓目标 NPC，拿到秘药，飞随意镇。", "对应执行步骤"],
+      ["随意镇", "用秘药清除 210 号路可达鸭，沿山路处理 NPC 35—38。", "对应执行步骤"],
+      ["神和镇", "210路，来到神和镇，到洞窟里对战NPC，飞祝庆市。", "对应执行步骤"],
+      ["祝庆市", "向左走 218 号路到水脉市。", "对应执行步骤"],
+      ["水脉市", "挑战道馆，飞合众。", "对应执行步骤"]
+    ],
+    "focus": "先用秘药解决道路阻挡，再推进神和镇与水脉道馆。"
+  },
+  "routePlans": {
+    "start": "回野原追踪银河队，取得秘药后前往随意镇。",
+    "finish": "神和镇剧情结束、冲浪可用，完成水脉第六馆。",
+    "arrival": "回合众吹寄市，前往螺丝山。",
+    "requirements": ["秘药（清除 210 号路可达鸭）", "冲浪（神和镇剧情后，用于 218 号路）", "清除浓雾（可选照明）"],
+    "reminders": ["神奥秘药与城都秘药属于不同剧情；不要把两次取药合并。"],
+    "sources": ["parallel"]
+  },
+  "detailGuides": [
+    {
+      "id": "s2-original-0",
+      "baseIndex": 0,
+      "place": "野原市 → 秘药",
+      "action": "野原市向右沿路抓目标 NPC，拿到秘药，飞随意镇向上解决可达鸭剧情。",
+      "npc": "神奥 NPC 34",
+      "gain": "秘药",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image254.webp",
+            "kind": "野原馆主",
+            "caption": "",
+            "visualId": "s2-original-0-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image255.webp",
+            "kind": "追踪NPC",
+            "caption": "",
+            "visualId": "s2-original-0-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image256.webp",
+            "kind": "取得秘药",
+            "caption": "",
+            "visualId": "s2-original-0-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s2-original-0-media-shot-0", "s2-original-0-media-shot-1", "s2-original-0-media-shot-2"]
+      }
+    },
+    {
+      "id": "s2-original-1",
+      "baseIndex": 1,
+      "place": "210号路 → 神和镇",
+      "action": "沿山路处理 NPC 35—38。在神和镇完成银河队、洞窟壁画和长老事件，取得冲浪，飞祝庆。",
+      "npc": "神奥 NPC 35—39",
+      "gain": "神和镇剧情；冲浪",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image257.webp",
+            "kind": "到达神和镇",
+            "caption": "",
+            "visualId": "s2-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image258.webp",
+            "kind": "壁画洞口",
+            "caption": "",
+            "visualId": "s2-original-1-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image259.webp",
+            "kind": "壁画剧情",
+            "caption": "",
+            "visualId": "s2-original-1-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s2-original-1-media-shot-0", "s2-original-1-media-shot-1", "s2-original-1-media-shot-2"]
+      }
+    },
+    {
+      "id": "s2-original-2",
+      "baseIndex": 2,
+      "place": "祝庆 → 水脉市",
+      "action": "向左走 218 号路到水脉市，挑战道馆。",
+      "npc": "神奥 NPC 40",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image260.webp",
+            "kind": "水脉桥上对手战",
+            "caption": "",
+            "visualId": "s2-original-2-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s2-original-2-media-shot-0"]
+      }
+    },
+    {
+      "id": "s2-original-3",
+      "baseIndex": 3,
+      "place": "水脉道馆",
+      "action": "挑战道馆，转合众。",
+      "npc": "神奥 NPC 41—46",
+      "gain": "水脉第 6 馆完成；转合众",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image261.webp",
+            "kind": "水脉馆主",
+            "caption": "",
+            "visualId": "s2-original-3-media-shot-0",
+            "annotation": {
+              "version": 1,
+              "width": 593,
+              "height": 375,
+              "elements": []
+            },
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "canalave-gym-1f-dppt",
+            "title": "水脉道馆1F",
+            "visualId": "s2-original-3-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 400,
+              "height": 258,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.7410269485260478,
+                  "y": 0.2855838127615063,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "canalave-gym-2f-dppt",
+            "title": "水脉道馆2F",
+            "visualId": "s2-original-3-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 480,
+              "height": 331,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.8165855798342162,
+                  "y": 0.2874808435087714,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "canalave-gym-3f-dppt",
+            "title": "水脉道馆3F",
+            "visualId": "s2-original-3-media-map-2",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 480,
+              "height": 332,
+              "elements": []
+            }
+          },
+          {
+            "id": "canalave-gym-4f-dppt",
+            "title": "水脉道馆4F",
+            "visualId": "s2-original-3-media-map-3",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 51.5,
+                "y": 4,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "s2-original-3-media-shot-0",
+          "s2-original-3-media-map-0",
+          "s2-original-3-media-map-1",
+          "s2-original-3-media-map-2",
+          "s2-original-3-media-map-3"
+        ]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image254.webp",
+    "assets/docx/image255.webp",
+    "assets/docx/image256.webp",
+    "assets/docx/image257.webp",
+    "assets/docx/image258.webp",
+    "assets/docx/image259.webp",
+    "assets/docx/image260.webp",
+    "assets/docx/image261.webp"
+  ]
+}

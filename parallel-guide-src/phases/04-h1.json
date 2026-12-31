@@ -1,0 +1,1143 @@
+{
+  "phase": {
+    "id": "h1",
+    "order": 4,
+    "region": "hoenn",
+    "title": "丰缘 1—6",
+    "npc": "NPC ×38",
+    "cap": "20 → 44",
+    "kicker": "沿海与烟囱山",
+    "summary": "本段从古辰镇 / 101、103号路开始，推进至茵郁市 → 120号路 → 第六馆。",
+    "route": [
+      {
+        "name": "未白镇",
+        "x": 17,
+        "y": 67.5,
+        "guideIndices": [0],
+        "summary": "调整时钟，先去隔壁家二楼对话精灵球，再去 101 号路救博士并领取初始伙伴，再一路向北到 103 号路完成对手战，返回研究所。"
+      },
+      {
+        "name": "古辰镇",
+        "x": 17,
+        "y": 57.5,
+        "guideIndices": [0, 1],
+        "summary": "古辰往左102 号路打 NPC 后到橙华。"
+      },
+      {
+        "name": "橙华市",
+        "x": 7.7,
+        "y": 58,
+        "guideIndices": [1, 8],
+        "summary": "进入道馆触发剧情，104 号路进入森林，顺路清 NPC，到卡那兹房子拿居合斩。"
+      },
+      {
+        "name": "卡那兹市",
+        "x": 4.6,
+        "y": 40,
+        "guideIndices": [1, 2],
+        "summary": "挑战卡那兹道馆，向右沿 116 号路进入卡绿隧道处理剧情，再回卡那兹交接任务并返回橙华附件，在老头小屋处前往武斗镇。"
+      },
+      {
+        "name": "武斗镇",
+        "x": 10.8,
+        "y": 83,
+        "guideIndices": [3],
+        "summary": "挑战道馆，然后去左上角石之洞窟，对话门口NPC获得闪光，一路向下找到大吾，再返回武斗找坐船老头，选择去凯那。"
+      },
+      {
+        "name": "凯那市",
+        "x": 29.5,
+        "y": 65,
+        "guideIndices": [4],
+        "summary": "前往送货地点触发水舰队剧情，再进入博物馆推进任务。继续往上110号路，到达紫堇。"
+      },
+      {
+        "name": "紫堇市",
+        "x": 31,
+        "y": 42.6,
+        "guideIndices": [5, 6, 9],
+        "summary": "先拿碎岩，再拿自行车，然后去道馆门口对战小光并挑战馆主。一路往左到绿茵，进入卡绿隧道碎岩，获取怪力。然后回紫堇，往上111路，进入火焰小径，再112路，113路，来到秋叶。"
+      },
+      {
+        "name": "秋叶镇",
+        "x": 13.8,
+        "y": 12.5,
+        "guideIndices": [6],
+        "summary": "往114路，进入流星瀑布剧情，再回紫堇，往上，坐缆车来到烟囱山，一路挑战NPC，完事后下山到釜炎。"
+      },
+      {
+        "name": "釜炎镇",
+        "x": 20,
+        "y": 27.5,
+        "guideIndices": [7, 8],
+        "summary": "直接挑战道馆，釜炎道馆后回紫堇，再往下凯那，对话坐船老头，回橙华市，挑战道馆，剧情后获取冲浪，去紫堇，往右118路。向上119路，来到天气研究所，对战NPC，完事后出门往右对战对手，然后来到茵郁市"
+      },
+      {
+        "name": "茵郁市",
+        "x": 42,
+        "y": 12.5,
+        "guideIndices": [9, 10],
+        "summary": "先沿 120 号路找到大吾，完成变隐龙事件取得得文侦测镜，再回茵郁道馆完成挑战，之后去码头转神奥。"
+      }
+    ],
+    "steps": [
+      ["未白镇", "调整时钟，先去隔壁家二楼对话精灵球，再去 101 号路救博士并领取初始伙伴，再一路向北到 103 号路完成对手战，返回研究所。", "对应执行步骤"],
+      ["古辰镇", "古辰往左102 号路打 NPC 后到橙华。", "对应执行步骤"],
+      ["橙华市", "进入道馆触发剧情，104 号路进入森林，顺路清 NPC，到卡那兹房子拿居合斩。", "对应执行步骤"],
+      ["卡那兹市", "挑战卡那兹道馆，向右沿 116 号路进入卡绿隧道处理剧情，再回卡那兹交接任务并返回橙华附件，在老头小屋处前往武斗镇。", "对应执行步骤"],
+      ["武斗镇", "挑战道馆，然后去左上角石之洞窟，对话门口NPC获得闪光，一路向下找到大吾，再返回武斗找坐船老头，选择去凯那。", "对应执行步骤"],
+      ["凯那市", "前往送货地点触发水舰队剧情，再进入博物馆推进任务。继续往上110号路，到达紫堇。", "对应执行步骤"],
+      [
+        "紫堇市",
+        "先拿碎岩，再拿自行车，然后去道馆门口对战小光并挑战馆主。一路往左到绿茵，进入卡绿隧道碎岩，获取怪力。然后回紫堇，往上111路，进入火焰小径，再112路，113路，来到秋叶。",
+        "对应执行步骤"
+      ],
+      ["秋叶镇", "往114路，进入流星瀑布剧情，再回紫堇，往上，坐缆车来到烟囱山，一路挑战NPC，完事后下山到釜炎。", "对应执行步骤"],
+      [
+        "釜炎镇",
+        "直接挑战道馆，釜炎道馆后回紫堇，再往下凯那，对话坐船老头，回橙华市，挑战道馆，剧情后获取冲浪，去紫堇，往右118路。向上119路，来到天气研究所，对战NPC，完事后出门往右对战对手，然后来到茵郁市",
+        "对应执行步骤"
+      ],
+      ["茵郁市", "先沿 120 号路找到大吾，完成变隐龙事件取得得文侦测镜，再回茵郁道馆完成挑战，之后去码头转神奥。", "对应执行步骤"]
+    ],
+    "focus": "缆车入口、山顶剧情、下山出口分别确认；道馆结束再按跨区顺序前进。"
+  },
+  "routePlans": {
+    "start": "未白镇开局，经古辰领取初始伙伴。",
+    "finish": "橙华第五馆后继续天气研究所，完成茵郁第六馆。",
+    "arrival": "首次到达神奥，从双叶镇开局。",
+    "requirements": ["碎岩（紫堇取得）", "冲浪（橙华第五馆后取得）", "得文侦测镜（120 号路剧情）"],
+    "reminders": ["橙华是第五馆，茵郁才是第六馆；完成新增的第 10、11 步后再转区。"],
+    "sources": ["parallel"]
+  },
+  "detailGuides": [
+    {
+      "id": "h1-original-0",
+      "baseIndex": 0,
+      "place": "古辰镇 / 101、103号路",
+      "action": "调整时钟，去 101 号路救博士并领取初始伙伴，再向北到 103 号路完成对手战，返回研究所，往上获得跑步鞋。",
+      "npc": "丰缘 NPC 1",
+      "gain": "跑步鞋",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image125.webp",
+            "kind": "101 号路救博士",
+            "caption": "",
+            "visualId": "h1-original-0-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image126.webp",
+            "kind": "103 号路对手战",
+            "caption": "",
+            "visualId": "h1-original-0-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image127.webp",
+            "kind": "出门领取跑步鞋",
+            "caption": "",
+            "visualId": "h1-original-0-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "oldale-town-e",
+            "title": "古辰镇",
+            "visualId": "h1-original-0-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 320,
+              "height": 320,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.46809450383483947,
+                  "y": 0.0433914771688571,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 35,
+                "y": 82,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 50,
+                "y": 7,
+                "label": "北上 103 号路",
+                "kind": "exit",
+                "detail": "北上 103 号路",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "h1-original-0-media-map-0",
+          "h1-original-0-media-shot-0",
+          "h1-original-0-media-shot-1",
+          "h1-original-0-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "h1-original-1",
+      "baseIndex": 1,
+      "place": "古辰 → 橙华 → 卡那兹",
+      "action": "102 号路打 NPC 后到橙华触发道馆剧情；104 号路进入森林，顺路清 NPC，到卡那兹房子拿居合斩。",
+      "npc": "丰缘 NPC 2—4",
+      "gain": "居合斩；森林路线开启",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image128.webp",
+            "kind": "橙华道馆剧情",
+            "caption": "",
+            "visualId": "h1-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image129.webp",
+            "kind": "橙华森林入口",
+            "caption": "",
+            "visualId": "h1-original-1-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image130.webp",
+            "kind": "森林内必经剧情",
+            "caption": "",
+            "visualId": "h1-original-1-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "petalburg-city-e",
+            "title": "橙华市",
+            "visualId": "h1-original-1-media-map-0",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 52,
+                "y": 29,
+                "label": "橙华道馆",
+                "kind": "goal",
+                "detail": "橙华道馆",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 70,
+                "y": 55,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 22,
+                "y": 20,
+                "label": "满充家；第五馆后领取冲浪",
+                "kind": "item",
+                "detail": "满充家；第五馆后领取冲浪",
+                "hidden": true
+              }
+            ],
+            "annotation": {
+              "version": 1,
+              "width": 480,
+              "height": 480,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.5152670637938329,
+                  "y": 0.32189388715281214,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "进入道馆触发剧情",
+                  "x": 0.3655140655419636,
+                  "y": 0.3847531586849305,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 36
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.01609035769993978,
+                  "y": 0.4291244128289599,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "h1-original-1-media-map-0",
+          "h1-original-1-media-shot-0",
+          "h1-original-1-media-shot-1",
+          "h1-original-1-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "h1-original-2",
+      "baseIndex": 2,
+      "place": "卡那兹道馆 → 116号路",
+      "action": "挑战卡那兹道馆，向右沿 116 号路进入卡绿隧道处理剧情，再回卡那兹交接任务并返回橙华附近。",
+      "npc": "丰缘 NPC 5—7",
+      "gain": "卡绿隧道剧情完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image132.webp",
+            "kind": "卡那兹馆主",
+            "caption": "",
+            "visualId": "h1-original-2-media-shot-0",
+            "annotation": {
+              "version": 1,
+              "width": 457,
+              "height": 271,
+              "elements": []
+            },
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image135.webp",
+            "kind": "116 号路洞口事件",
+            "caption": "",
+            "visualId": "h1-original-2-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "rustboro-gym-e",
+            "title": "卡那兹道馆",
+            "visualId": "h1-original-2-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 176,
+              "height": 320,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.5579785140956283, 0.984233753826269], [0.400608246655196, 0.984233753826269], [0.40889093621146666, 0.8202363477332484], [0.13142233055700545, 0.8202363477332484], [0.13970495060255025, 0.6129618236747306], [0.49171734519909227, 0.6197950298130321], [0.5000000347553629, 0.4216314592194836], [0.2225314291009017, 0.4170759884606159], [0.2183901190781293, 0.20524591001259257], [0.5082826548009077, 0.2098014572337577], [0.5000000347553629, 0.12780267772494996]]
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 10,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["h1-original-2-media-map-0", "h1-original-2-media-shot-0", "h1-original-2-media-shot-1"]
+      }
+    },
+    {
+      "id": "h1-original-3",
+      "baseIndex": 3,
+      "place": "橙华 → 武斗镇",
+      "action": "完成对手战后乘船去武斗镇，挑战道馆。左上角进入石之洞窟领取闪光，寻找大吾完成送信，准备离洞绳。",
+      "npc": "丰缘 NPC 8—9",
+      "gain": "闪光；离洞绳",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image138.webp",
+            "kind": "哈奇老人小屋",
+            "caption": "",
+            "visualId": "h1-original-3-media-shot-0",
+            "captionEdited": true,
+            "annotation": {
+              "version": 1,
+              "width": 476,
+              "height": 361,
+              "elements": []
+            }
+          },
+          {
+            "src": "assets/docx/image140.webp",
+            "kind": "武斗馆主",
+            "caption": "",
+            "visualId": "h1-original-3-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image142.webp",
+            "kind": "石之洞窟大吾",
+            "caption": "",
+            "visualId": "h1-original-3-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "dewford-town-e",
+            "title": "武斗镇",
+            "visualId": "h1-original-3-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 320,
+              "height": 320,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.4275522123791534,
+                  "y": 0.8556140111314636,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 43,
+                "y": 87,
+                "label": "武斗道馆",
+                "kind": "goal",
+                "detail": "武斗道馆",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 15,
+                "y": 52,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 58,
+                "y": 49,
+                "label": "船只停靠处",
+                "kind": "exit",
+                "detail": "船只停靠处",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "id": "dewford-gym-e",
+            "title": "武斗道馆",
+            "visualId": "h1-original-3-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 288,
+              "height": 448,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.34300094229839845, 0.9528412511840303], [0.3591065878505209, 0.8001213552266295], [0.6288770294169705, 0.7923559588796426], [0.644982674969093, 0.5309201664910987], [0.6932997467898293, 0.5231546832507803], [0.6932997467898293, 0.19700708085068225], [0.23831390829868002, 0.19700708085068225], [0.24234031968671063, 0.1530030813244247]]
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 20,
+                "y": 11,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "h1-original-3-media-shot-0",
+          "h1-original-3-media-map-0",
+          "h1-original-3-media-map-1",
+          "h1-original-3-media-shot-1",
+          "h1-original-3-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "h1-original-4",
+      "baseIndex": 4,
+      "place": "凯那市 / 水舰队剧情",
+      "action": "跟老头对话，乘船到凯那市，前往送货地点触发水舰队剧情，再进入博物馆推进任务。",
+      "npc": "丰缘 NPC 10—11",
+      "gain": "凯那市送货剧情",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image145.webp",
+            "kind": "凯那船厂入口",
+            "caption": "",
+            "visualId": "h1-original-4-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image146.webp",
+            "kind": "船厂内先找负责人",
+            "caption": "",
+            "visualId": "h1-original-4-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image147.webp",
+            "kind": "海洋博物馆",
+            "caption": "",
+            "visualId": "h1-original-4-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "slateport-city-e",
+            "title": "凯那市",
+            "visualId": "h1-original-4-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 640,
+              "height": 960,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.7384955538012393,
+                  "y": 0.6380391097789754,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.771773992343899,
+                  "y": 0.3921483625370121,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "进去对话NPC，触发剧情",
+                  "x": 0.5194123681780267,
+                  "y": 0.6657711281032238,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 36
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 78,
+                "y": 44,
+                "label": "海洋博物馆",
+                "kind": "story",
+                "detail": "海洋博物馆",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 67.5,
+                "y": 73,
+                "label": "船厂；先找负责人",
+                "kind": "story",
+                "detail": "船厂；先找负责人",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 68.8,
+                "y": 60,
+                "label": "码头建筑入口",
+                "kind": "exit",
+                "detail": "码头建筑入口",
+                "hidden": true
+              },
+              {
+                "id": "4",
+                "x": 50,
+                "y": 32,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "h1-original-4-media-map-0",
+          "h1-original-4-media-shot-0",
+          "h1-original-4-media-shot-1",
+          "h1-original-4-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "h1-original-5",
+      "baseIndex": 5,
+      "place": "110号路 → 紫堇市",
+      "action": "往上，沿 110 号路推进并完成对手战。到紫堇市商店右侧房间领取碎岩，再到自行车店领取自行车。",
+      "npc": "丰缘 NPC 12—17",
+      "gain": "碎岩；自行车",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image151.webp",
+            "kind": "110 号路对手战",
+            "caption": "",
+            "visualId": "h1-original-5-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image152.webp",
+            "kind": "碎岩领取房间",
+            "caption": "",
+            "visualId": "h1-original-5-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image153.webp",
+            "kind": "紫堇自行车店",
+            "caption": "",
+            "visualId": "h1-original-5-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "mauville-city-e",
+            "title": "紫堇市",
+            "visualId": "h1-original-5-media-map-0",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 21.2,
+                "y": 25,
+                "label": "紫堇道馆",
+                "kind": "goal",
+                "detail": "紫堇道馆",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 57,
+                "y": 28,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 92,
+                "y": 23,
+                "label": "自行车店",
+                "kind": "item",
+                "detail": "自行车店",
+                "hidden": true
+              },
+              {
+                "id": "4",
+                "x": 82.5,
+                "y": 72,
+                "label": "碎岩领取房间",
+                "kind": "item",
+                "detail": "碎岩领取房间",
+                "hidden": true
+              }
+            ],
+            "annotation": {
+              "version": 1,
+              "width": 640,
+              "height": 320,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.8166067855242151,
+                  "y": 0.6128192175738567,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "碎岩",
+                  "x": 0.7876171405762944,
+                  "y": 0.7758902631474105,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 36
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.8872689310423477,
+                  "y": 0.14897232705129348,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "自行车\n（飞跃）",
+                  "x": 0.834725298411009,
+                  "y": 0.3192910800792055,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 36
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "h1-original-5-media-shot-0",
+          "h1-original-5-media-map-0",
+          "h1-original-5-media-shot-1",
+          "h1-original-5-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "h1-original-6",
+      "baseIndex": 6,
+      "place": "紫堇道馆 → 流星瀑布→缆车站",
+      "action": "道馆门口对战小光，之后挑战馆主。之后往左走，到达绿茵，进入卡绿隧道碎岩后获得怪力。再返回紫堇，往上走111、112 号路、火焰小径、113 号路到秋叶镇，再从 114 号路进入流星瀑布触发事件。事件完成后返回 112 号路缆车站。",
+      "npc": "原文丰缘 NPC 18—25 范围包含后续烟囱山事件；",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image154.webp",
+            "kind": "紫堇道馆门口对战",
+            "caption": "",
+            "visualId": "h1-original-6-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image156.webp",
+            "kind": "112 号路",
+            "caption": "",
+            "visualId": "h1-original-6-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image158.webp",
+            "kind": "111路",
+            "caption": "",
+            "visualId": "h1-original-6-media-shot-2",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image162.webp",
+            "kind": "流星瀑布入口",
+            "caption": "",
+            "visualId": "h1-original-6-media-shot-3",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "mauville-gym-e",
+            "title": "紫堇道馆",
+            "visualId": "h1-original-6-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 160,
+              "height": 336,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.5115962689046647, 0.9887829438589437], [0.517394403356997, 0.7568488338477107], [0.24488130553690796, 0.759609945377467], [0.25647757444157265, 0.6132705940278091], [0.4884036337752767, 0.6105094824980528], [0.4884036337752767, 0.7292376490334256], [0.2796702095709606, 0.7292376490334256], [0.2680739406662959, 0.4917813159626801], [0.4420184608365593, 0.497303631711156]]
+                },
+                {
+                  "type": "text",
+                  "text": "打完这个NPC后，\n注销退出就可以直接往上走了",
+                  "x": 0.2158977898975748,
+                  "y": 0.389227460441685,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "h1-original-6-media-shot-0",
+          "h1-original-6-media-map-0",
+          "h1-original-6-media-shot-1",
+          "h1-original-6-media-shot-2",
+          "h1-original-6-media-shot-3"
+        ]
+      }
+    },
+    {
+      "id": "h1-original-7",
+      "baseIndex": 7,
+      "place": "烟囱山 → 釜炎道馆",
+      "action": "从 112 号路进入缆车站，上烟囱山处理山顶剧情与 NPC 22—25，沿山道下山到釜炎镇，直接挑战道馆。",
+      "npc": "丰缘 NPC 22—26",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image163.webp",
+            "kind": "路线入口",
+            "caption": "112 号路缆车站入口：进入建筑后乘缆车上烟囱山。",
+            "visualId": "h1-original-7-media-shot-0"
+          },
+          {
+            "src": "assets/docx/image164.webp",
+            "kind": "山顶剧情",
+            "caption": "烟囱山顶处理剧情与对战。原文编号：丰缘 NPC 22—25。",
+            "visualId": "h1-original-7-media-shot-1"
+          },
+          {
+            "src": "assets/docx/image165.webp",
+            "kind": "下山方向",
+            "caption": "完成山顶事件后，沿凹凸山道向下走，不要返回缆车站绕路。",
+            "visualId": "h1-original-7-media-shot-2"
+          },
+          {
+            "src": "assets/docx/image166.webp",
+            "kind": "道馆入口",
+            "caption": "下山抵达釜炎镇后前往道馆；原文馆主对战编号：丰缘 NPC 26。",
+            "visualId": "h1-original-7-media-shot-3"
+          }
+        ],
+        "maps": [
+          {
+            "id": "mt-chimney-e",
+            "title": "烟囱山",
+            "visualId": "h1-original-7-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 640,
+              "height": 752,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.325811071950274,
+                  "y": 0.14395283113698645,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.5242248915306255,
+                  "y": 0.8822482330626968,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "lavaridge-gym-1f-e",
+            "title": "釜炎道馆1F",
+            "visualId": "h1-original-7-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 272,
+              "height": 304,
+              "elements": []
+            }
+          },
+          {
+            "id": "lavaridge-gym-b1f-e",
+            "title": "釜炎道馆B1F",
+            "visualId": "h1-original-7-media-map-2",
+            "description": ""
+          }
+        ],
+        "visualOrder": [
+          "h1-original-7-media-shot-0",
+          "h1-original-7-media-map-0",
+          "h1-original-7-media-shot-1",
+          "h1-original-7-media-shot-2",
+          "h1-original-7-media-shot-3",
+          "h1-original-7-media-map-1",
+          "h1-original-7-media-map-2"
+        ]
+      },
+      "keyShots": [
+        {
+          "src": "assets/docx/image163.webp",
+          "kind": "路线入口",
+          "caption": "112 号路缆车站入口：进入建筑后乘缆车上烟囱山。"
+        },
+        {
+          "src": "assets/docx/image164.webp",
+          "kind": "山顶剧情",
+          "caption": "烟囱山顶处理剧情与对战。原文编号：丰缘 NPC 22—25。"
+        },
+        {
+          "src": "assets/docx/image165.webp",
+          "kind": "下山方向",
+          "caption": "完成山顶事件后，沿凹凸山道向下走，不要返回缆车站绕路。"
+        },
+        {
+          "src": "assets/docx/image166.webp",
+          "kind": "道馆入口",
+          "caption": "下山抵达釜炎镇后前往道馆；原文馆主对战编号：丰缘 NPC 26。"
+        }
+      ]
+    },
+    {
+      "id": "h1-original-8",
+      "baseIndex": 8,
+      "place": "釜炎 → 橙华道馆",
+      "action": "釜炎道馆后先回紫堇，往下凯那，老头处坐船回武斗，再回橙华市，挑战道馆。馆后获得冲浪。",
+      "npc": "丰缘 NPC 27—30",
+      "gain": "冲浪；",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image168.webp",
+            "kind": "返回橙华道馆",
+            "caption": "",
+            "visualId": "h1-original-8-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image169.webp",
+            "kind": "领取冲浪",
+            "caption": "",
+            "visualId": "h1-original-8-media-shot-1",
+            "captionEdited": true,
+            "annotation": {
+              "version": 1,
+              "width": 318,
+              "height": 287,
+              "elements": []
+            }
+          }
+        ],
+        "maps": [
+          {
+            "id": "petalburg-gym-e",
+            "title": "橙华道馆",
+            "visualId": "h1-original-8-media-map-0",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 6,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["h1-original-8-media-shot-0", "h1-original-8-media-map-0", "h1-original-8-media-shot-1"]
+      }
+    },
+    {
+      "id": "h1-original-9",
+      "baseIndex": 9,
+      "place": "橙华 → 118/119号路 → 天气研究所",
+      "action": "回紫堇市，向东经 118 号水路冲浪，再沿 119 号路向北。进入天气研究所解决水舰队事件，出门过桥完成对手战并领取飞翔，再向北到茵郁市。",
+      "npc": "补全路线；",
+      "gain": "天气研究所事件；飞翔",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image174.webp",
+            "kind": "天气研究所入口",
+            "caption": "对照「橙华 → 118/119号路 → 天气研究所」中的天气研究所入口。",
+            "visualId": "h1-original-9-media-shot-0"
+          },
+          {
+            "src": "assets/docx/image173.webp",
+            "kind": "大吾",
+            "caption": "",
+            "visualId": "h1-original-9-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["h1-original-9-media-shot-1", "h1-original-9-media-shot-0"]
+      }
+    },
+    {
+      "id": "h1-original-10",
+      "baseIndex": 10,
+      "place": "茵郁市 → 120号路 → 第六馆",
+      "action": "先沿 120 号路找到大吾，完成变隐龙事件取得得文侦测镜。回茵郁清除道馆前的隐形路障，挑战第六馆。完成后回凯那市码头坐船去神奥。",
+      "npc": "补全路线；",
+      "gain": "下一段神奥",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image175.webp",
+            "kind": "对战对手，获得飞翔。",
+            "caption": "",
+            "visualId": "h1-original-10-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image176.webp",
+            "kind": "寻找大吾，获得眼镜。",
+            "caption": "",
+            "visualId": "h1-original-10-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "fortree-gym-e",
+            "title": "茵郁道馆",
+            "visualId": "h1-original-10-media-map-1",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 77,
+                "y": 10,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ],
+            "annotation": {
+              "version": 1,
+              "width": 320,
+              "height": 400,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.7957508623081846, 0.9862862513833512], [0.7761160077223793, 0.9038195984705524], [0.2238840334733108, 0.8920386857190691], [0.2238840334733108, 0.7428132635621155], [0.36869153919621606, 0.7408498440166391], [0.37114589601944176, 0.5052309298559338], [0.46686605929938324, 0.5052309298559338], [0.4717747729458346, 0.3854579214038964], [0.28524311883671283, 0.37956739911505066], [0.26806257987844306, 0.17340083274615742], [0.7687528548613222, 0.17929128912189904], [0.7761160077223793, 0.12431356445543582]]
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "h1-original-10-media-shot-0",
+          "h1-original-10-media-shot-1",
+          "h1-original-10-media-map-1"
+        ]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image123.webp",
+    "assets/docx/image124.webp",
+    "assets/docx/image125.webp",
+    "assets/docx/image126.webp",
+    "assets/docx/image127.webp",
+    "assets/docx/image128.webp",
+    "assets/docx/image129.webp",
+    "assets/docx/image130.webp",
+    "assets/docx/image131.webp",
+    "assets/docx/image132.webp",
+    "assets/docx/image133.webp",
+    "assets/docx/image134.webp",
+    "assets/docx/image135.webp",
+    "assets/docx/image136.webp",
+    "assets/docx/image137.webp",
+    "assets/docx/image138.webp",
+    "assets/docx/image139.webp",
+    "assets/docx/image140.webp",
+    "assets/docx/image141.webp",
+    "assets/docx/image142.webp",
+    "assets/docx/image143.webp",
+    "assets/docx/image144.webp",
+    "assets/docx/image145.webp",
+    "assets/docx/image146.webp",
+    "assets/docx/image147.webp",
+    "assets/docx/image148.webp",
+    "assets/docx/image149.webp",
+    "assets/docx/image150.webp",
+    "assets/docx/image151.webp",
+    "assets/docx/image152.webp",
+    "assets/docx/image153.webp",
+    "assets/docx/image154.webp",
+    "assets/docx/image155.webp",
+    "assets/docx/image156.webp",
+    "assets/docx/image157.webp",
+    "assets/docx/image158.webp",
+    "assets/docx/image159.webp",
+    "assets/docx/image160.webp",
+    "assets/docx/image161.webp",
+    "assets/docx/image162.webp",
+    "assets/docx/image163.webp",
+    "assets/docx/image164.webp",
+    "assets/docx/image165.webp",
+    "assets/docx/image166.webp",
+    "assets/docx/image167.webp",
+    "assets/docx/image168.webp",
+    "assets/docx/image169.webp",
+    "assets/docx/image170.webp",
+    "assets/docx/image171.webp",
+    "assets/docx/image172.webp",
+    "assets/docx/image173.webp",
+    "assets/docx/image174.webp",
+    "assets/docx/image175.webp",
+    "assets/docx/image176.webp",
+    "assets/docx/image177.webp"
+  ]
+}

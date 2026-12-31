@@ -1,0 +1,216 @@
+{
+  "phase": {
+    "id": "h2",
+    "order": 12,
+    "region": "hoenn",
+    "title": "丰缘 7",
+    "npc": "NPC ×65",
+    "cap": "44 → 48",
+    "kicker": "水静与绿岭",
+    "summary": "本段从茵郁 → 水静市开始，推进至水静→124号水路 → 绿岭道馆。",
+    "route": [
+      {
+        "name": "茵郁市",
+        "x": 42,
+        "y": 12.5,
+        "guideIndices": [0],
+        "summary": "沿 120、121 号路向水静。"
+      },
+      {
+        "name": "水静市",
+        "x": 62.1,
+        "y": 27.5,
+        "guideIndices": [0, 1, 3],
+        "summary": "商场对战对手，回 121 号路向下走水路，到送火山山顶，完成剧情后直接飞釜炎镇。"
+      },
+      {
+        "name": "釜炎镇",
+        "x": 20,
+        "y": 27.5,
+        "guideIndices": [1, 2],
+        "summary": "从烟囱山下山路线进入凹凸山道的岩浆队本部，完成剧情后飞凯那。"
+      },
+      {
+        "name": "凯那市",
+        "x": 29.5,
+        "y": 65,
+        "guideIndices": [3],
+        "summary": "在凯那码头触发潜水艇剧情，再飞回水静市，进入右上水舰队本部，处理 NPC 53—57，回水静往右124水路，到绿岭。"
+      },
+      {
+        "name": "绿岭市",
+        "x": 80.7,
+        "y": 37.6,
+        "guideIndices": [4],
+        "summary": "挑战道馆，飞合众。"
+      }
+    ],
+    "steps": [
+      ["茵郁市", "沿 120、121 号路向水静。", "对应执行步骤"],
+      ["水静市", "商场对战对手，回 121 号路向下走水路，到送火山山顶，完成剧情后直接飞釜炎镇。", "对应执行步骤"],
+      ["釜炎镇", "从烟囱山下山路线进入凹凸山道的岩浆队本部，完成剧情后飞凯那。", "对应执行步骤"],
+      ["凯那市", "在凯那码头触发潜水艇剧情，再飞回水静市，进入右上水舰队本部，处理 NPC 53—57，回水静往右124水路，到绿岭。", "对应执行步骤"],
+      ["绿岭市", "挑战道馆，飞合众。", "对应执行步骤"]
+    ],
+    "focus": "这一轮的重点不是新增技能，而是把跨海飞点和潜水剧情一次做完。"
+  },
+  "routePlans": {
+    "start": "从茵郁市沿 120、121 号路去水静。",
+    "finish": "送火山、岩浆队本部和水舰队本部剧情完成，打完绿岭第七馆。",
+    "arrival": "回合众雪花市，进入龙螺旋之塔。",
+    "requirements": ["冲浪", "怪力（用于岩浆队本部）"],
+    "reminders": ["送火山之后先处理凹凸山道的岩浆队本部，再到凯那码头触发潜水艇事件。"],
+    "sources": ["parallel"]
+  },
+  "detailGuides": [
+    {
+      "id": "h2-original-0",
+      "baseIndex": 0,
+      "place": "茵郁 → 水静市",
+      "action": "沿 120、121 号路向水静推进，商场对战对手。",
+      "npc": "丰缘 NPC 39",
+      "gain": "水静市飞点",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image266.webp",
+            "kind": "水静市前必经剧情",
+            "caption": "",
+            "visualId": "h2-original-0-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image267.webp",
+            "kind": "水静百货前对手",
+            "caption": "",
+            "visualId": "h2-original-0-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["h2-original-0-media-shot-0", "h2-original-0-media-shot-1"]
+      }
+    },
+    {
+      "id": "h2-original-1",
+      "baseIndex": 1,
+      "place": "送火山山顶",
+      "action": "回 121 号路向下走水路，到送火山山顶完成剧情，直接飞釜炎镇。",
+      "npc": "丰缘 NPC 40—43",
+      "gain": "送火山剧情完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image268.webp",
+            "kind": "122 号水路入口",
+            "caption": "",
+            "visualId": "h2-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image269.webp",
+            "kind": "送火山入口",
+            "caption": "",
+            "visualId": "h2-original-1-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["h2-original-1-media-shot-0", "h2-original-1-media-shot-1"]
+      }
+    },
+    {
+      "id": "h2-original-2",
+      "baseIndex": 2,
+      "place": "釜炎 → 凹凸山道 → 岩浆队本部",
+      "action": "从烟囱山下山路线进入凹凸山道的岩浆队本部。",
+      "npc": "丰缘 NPC 44—52",
+      "gain": "岩浆队本部剧情完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image271.webp",
+            "kind": "凹凸山道岩浆队本部入口",
+            "caption": "",
+            "visualId": "h2-original-2-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["h2-original-2-media-shot-0"]
+      }
+    },
+    {
+      "id": "h2-original-3",
+      "baseIndex": 3,
+      "place": "凯那市→水静市水舰队本部",
+      "action": "飞凯那，在凯那码头触发潜水艇剧情，再飞回水静市，进入右上水舰队本部，处理 NPC 53—57。",
+      "npc": "丰缘 NPC 53—57",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image273.webp",
+            "kind": "凯那码头剧情",
+            "caption": "",
+            "visualId": "h2-original-3-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image274.webp",
+            "kind": "水静水舰队本部入口",
+            "caption": "",
+            "visualId": "h2-original-3-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image276.webp",
+            "kind": "大师球",
+            "caption": "",
+            "visualId": "h2-original-3-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["h2-original-3-media-shot-0", "h2-original-3-media-shot-1", "h2-original-3-media-shot-2"]
+      }
+    },
+    {
+      "id": "h2-original-4",
+      "baseIndex": 4,
+      "place": "水静→124号水路 → 绿岭道馆",
+      "action": "从水静向右走 124 号水路到绿岭，挑战道馆，转合众。",
+      "npc": "丰缘 NPC 58—65",
+      "gain": "绿岭第 7 馆完成；转合众",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image277.webp",
+            "kind": "绿岭道馆入口",
+            "caption": "",
+            "visualId": "h2-original-4-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["h2-original-4-media-shot-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image265.webp",
+    "assets/docx/image266.webp",
+    "assets/docx/image267.webp",
+    "assets/docx/image268.webp",
+    "assets/docx/image269.webp",
+    "assets/docx/image270.webp",
+    "assets/docx/image271.webp",
+    "assets/docx/image272.webp",
+    "assets/docx/image273.webp",
+    "assets/docx/image274.webp",
+    "assets/docx/image275.webp",
+    "assets/docx/image276.webp",
+    "assets/docx/image277.webp",
+    "assets/docx/image278.webp"
+  ]
+}

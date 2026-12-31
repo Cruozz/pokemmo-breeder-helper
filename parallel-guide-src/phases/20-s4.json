@@ -1,0 +1,369 @@
+{
+  "phase": {
+    "id": "s4",
+    "order": 20,
+    "region": "sinnoh",
+    "title": "神奥 8",
+    "npc": "NPC ×73",
+    "cap": "52 → 60",
+    "kicker": "天冠山与反转世界",
+    "summary": "本段从雪峰市 → 睿智湖开始，推进至滨海道馆。",
+    "route": [
+      {
+        "name": "雪峰市",
+        "x": 38,
+        "y": 6.5,
+        "guideIndices": [0],
+        "summary": "飞雪峰市，左边攀岩到睿智湖，再飞帷幕。"
+      },
+      {
+        "name": "帷幕市",
+        "x": 72,
+        "y": 56,
+        "guideIndices": [0, 1, 2],
+        "summary": "帷幕大厦前NPC对话，并进入仓库，进入帷幕仓库，到最里面领取钥匙，使用钥匙进入帷幕大厦深处，进行剧情，飞黑金。"
+      },
+      {
+        "name": "黑金市",
+        "x": 29,
+        "y": 77,
+        "guideIndices": [3],
+        "summary": "从 207 号路进入天冠山，完成山顶剧情，进行反转世界。"
+      },
+      {
+        "name": "真砂镇",
+        "x": 18.5,
+        "y": 87.5,
+        "guideIndices": [4],
+        "summary": "鬼龙对战之后，飞回真砂镇研究所找博士，飞帷幕，往下，往右222路，到滨海市。"
+      },
+      {
+        "name": "滨海市",
+        "x": 88,
+        "y": 77,
+        "guideIndices": [5, 6],
+        "summary": "先去右下灯塔对话馆主通再挑战道馆，飞关都。"
+      }
+    ],
+    "steps": [
+      ["雪峰市", "飞雪峰市，左边攀岩到睿智湖，再飞帷幕。", "对应执行步骤"],
+      ["帷幕市", "帷幕大厦前NPC对话，并进入仓库，进入帷幕仓库，到最里面领取钥匙，使用钥匙进入帷幕大厦深处，进行剧情，飞黑金。", "对应执行步骤"],
+      ["黑金市", "从 207 号路进入天冠山，完成山顶剧情，进行反转世界。", "对应执行步骤"],
+      ["真砂镇", "鬼龙对战之后，飞回真砂镇研究所找博士，飞帷幕，往下，往右222路，到滨海市。", "对应执行步骤"],
+      ["滨海市", "先去右下灯塔对话馆主通再挑战道馆，飞关都。", "对应执行步骤"]
+    ],
+    "focus": "先在仓库拿钥匙，再进银河队大厦；天冠山和反转世界按剧情顺序推进。"
+  },
+  "routePlans": {
+    "start": "回雪峰，经睿智湖剧情后前往帷幕仓库。",
+    "finish": "银河队大厦、天冠山、反转世界事件完成，打完滨海第八馆。",
+    "arrival": "回关东常磐市，挑战最后一馆。",
+    "requirements": ["银河队钥匙", "冲浪、怪力、攀岩"],
+    "reminders": ["滨海灯塔是与馆主对话的剧情点，正式道馆战在道馆内。"],
+    "sources": ["parallel"]
+  },
+  "detailGuides": [
+    {
+      "id": "s4-original-0",
+      "baseIndex": 0,
+      "place": "雪峰市 → 睿智湖",
+      "action": "飞雪峰市，左边攀岩到睿智湖，再飞帷幕市对话并进入仓库。",
+      "npc": "剧情转场",
+      "gain": "银河队后半线",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image354.webp",
+            "kind": "睿智湖入口",
+            "caption": "",
+            "visualId": "s4-original-0-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s4-original-0-media-shot-0"]
+      }
+    },
+    {
+      "id": "s4-original-1",
+      "baseIndex": 1,
+      "place": "帷幕仓库",
+      "action": "进入帷幕仓库，沿途处理 NPC 54—55，到最里面领取钥匙。",
+      "npc": "神奥 NPC 54—55",
+      "gain": "钥匙",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image355.webp",
+            "kind": "帷幕银河队员（需要对话）",
+            "caption": "",
+            "visualId": "s4-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image356.webp",
+            "kind": "仓库入口",
+            "caption": "",
+            "visualId": "s4-original-1-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image358.webp",
+            "kind": "仓库内钥匙",
+            "caption": "",
+            "visualId": "s4-original-1-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s4-original-1-media-shot-0", "s4-original-1-media-shot-1", "s4-original-1-media-shot-2"]
+      }
+    },
+    {
+      "id": "s4-original-2",
+      "baseIndex": 2,
+      "place": "帷幕大厦",
+      "action": "使用钥匙进入帷幕大厦深处，处理 NPC 56—59，按下剧情按钮。",
+      "npc": "神奥 NPC 56—59",
+      "gain": "银河队剧情推进",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image359.webp",
+            "kind": "大厦内部楼梯",
+            "caption": "",
+            "visualId": "s4-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image360.webp",
+            "kind": "银河队首领",
+            "caption": "",
+            "visualId": "s4-original-2-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image361.webp",
+            "kind": "湖神房间剧情",
+            "caption": "",
+            "visualId": "s4-original-2-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s4-original-2-media-shot-0", "s4-original-2-media-shot-1", "s4-original-2-media-shot-2"]
+      }
+    },
+    {
+      "id": "s4-original-3",
+      "baseIndex": 3,
+      "place": "黑金市 → 天冠山",
+      "action": "飞黑金市，从 207 号路进入天冠山，沿主路处理 NPC 60—64，完成山顶双打剧情。",
+      "npc": "神奥 NPC 60—64",
+      "gain": "反转世界入口",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image363.webp",
+            "kind": "天冠山入口",
+            "caption": "",
+            "visualId": "s4-original-3-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image364.webp",
+            "kind": "山中通路",
+            "caption": "",
+            "visualId": "s4-original-3-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s4-original-3-media-shot-0", "s4-original-3-media-shot-1"]
+      }
+    },
+    {
+      "id": "s4-original-4",
+      "baseIndex": 4,
+      "place": "反转世界 → 鬼龙",
+      "action": "穿过反转世界，完成骑拉帝纳剧情对战，随后返回研究所找博士。",
+      "npc": "神奥 NPC 65",
+      "gain": "反转世界剧情完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image365.webp",
+            "kind": "反转世界交互点",
+            "caption": "",
+            "visualId": "s4-original-4-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image366.webp",
+            "kind": "骑拉帝纳区域",
+            "caption": "",
+            "visualId": "s4-original-4-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s4-original-4-media-shot-0", "s4-original-4-media-shot-1"]
+      }
+    },
+    {
+      "id": "s4-original-5",
+      "baseIndex": 5,
+      "place": "222号路 → 滨海市",
+      "action": "从帷幕沿 214 号路向南，经立志湖畔向东进入 222 号路，到达滨海市。先去灯塔与馆主对话，让馆主返回道馆，再前往道馆挑战。",
+      "npc": "神奥 NPC 66",
+      "gain": "滨海道馆开放",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image367.webp",
+            "kind": "滨海高架步道",
+            "caption": "",
+            "visualId": "s4-original-5-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "sunyshore-city-pt",
+            "title": "滨海市",
+            "visualId": "s4-original-5-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1024,
+              "height": 828,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.852372239404379,
+                  "y": 0.8086424028293187,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.21106172238213086,
+                  "y": 0.15000398251953456,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 21,
+                "y": 15,
+                "label": "滨海道馆",
+                "kind": "goal",
+                "detail": "滨海道馆",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 85,
+                "y": 79,
+                "label": "灯塔；先找馆主对话",
+                "kind": "story",
+                "detail": "灯塔；先找馆主对话",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 39.5,
+                "y": 11,
+                "label": "北侧沙滩；领取攀瀑后走水路",
+                "kind": "exit",
+                "detail": "北侧沙滩；领取攀瀑后走水路",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["s4-original-5-media-shot-0", "s4-original-5-media-map-0"]
+      }
+    },
+    {
+      "id": "s4-original-6",
+      "baseIndex": 6,
+      "place": "滨海道馆",
+      "action": "通过滨海道馆机关，完成 NPC 和馆主挑战，转关都。",
+      "npc": "神奥 NPC 67—73",
+      "gain": "神奥八馆完成；转关东常磐",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image368.webp",
+            "kind": "滨海道馆入口",
+            "caption": "",
+            "visualId": "s4-original-6-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "sunyshore-gym-first-room-dppt",
+            "title": "滨海道馆第一室",
+            "visualId": "s4-original-6-media-map-0",
+            "description": ""
+          },
+          {
+            "id": "sunyshore-gym-second-room-dppt",
+            "title": "滨海道馆第二室",
+            "visualId": "s4-original-6-media-map-1",
+            "description": ""
+          },
+          {
+            "id": "sunyshore-gym-third-room-dppt",
+            "title": "滨海道馆第三室",
+            "visualId": "s4-original-6-media-map-2",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 13,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "s4-original-6-media-shot-0",
+          "s4-original-6-media-map-0",
+          "s4-original-6-media-map-1",
+          "s4-original-6-media-map-2"
+        ]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image354.webp",
+    "assets/docx/image355.webp",
+    "assets/docx/image356.webp",
+    "assets/docx/image357.webp",
+    "assets/docx/image358.webp",
+    "assets/docx/image359.webp",
+    "assets/docx/image360.webp",
+    "assets/docx/image361.webp",
+    "assets/docx/image362.webp",
+    "assets/docx/image363.webp",
+    "assets/docx/image364.webp",
+    "assets/docx/image365.webp",
+    "assets/docx/image366.webp",
+    "assets/docx/image367.webp",
+    "assets/docx/image368.webp"
+  ]
+}

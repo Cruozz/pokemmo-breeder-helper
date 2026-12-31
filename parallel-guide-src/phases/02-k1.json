@@ -1,0 +1,596 @@
+{
+  "phase": {
+    "id": "k1",
+    "order": 2,
+    "region": "kanto",
+    "title": "关东 1—3",
+    "npc": "NPC ×25",
+    "cap": "20 → 37",
+    "kicker": "船票与居合斩",
+    "summary": "本段从真新镇 → 常磐市开始，推进至枯叶 → 华蓝 → 城都。",
+    "route": [
+      {
+        "name": "真新镇",
+        "x": 22.7,
+        "y": 74.7,
+        "guideIndices": [0],
+        "summary": "往上走，触发剧情，回研究所选择精灵。"
+      },
+      {
+        "name": "常磐市",
+        "x": 22.7,
+        "y": 58.3,
+        "guideIndices": [0, 1],
+        "summary": "在商店触发剧情，回研究所。"
+      },
+      {
+        "name": "尼比市",
+        "x": 22.7,
+        "y": 36,
+        "guideIndices": [1, 2],
+        "summary": "沿常磐森林向上到尼比市，挑战道馆；在左边领取跑步鞋后沿 3 号路前进，处理沿途 NPC，再穿过月见山。"
+      },
+      {
+        "name": "华蓝市",
+        "x": 64.6,
+        "y": 30.5,
+        "guideIndices": [3, 7],
+        "summary": "挑战华蓝道馆后向北，完成小茂及 24、25 号路的对战，在右上角房间内完成正辉剧情（记得再次对话正辉），获取船票，回到华蓝往PC右上房间进，对战火箭队，之后往下走进入地下道，来到枯叶。"
+      },
+      {
+        "name": "枯叶市",
+        "x": 64.6,
+        "y": 63.9,
+        "guideIndices": [4, 5, 6, 7],
+        "summary": "左下角上船，二楼跟小茂对战后与船长对话获得居合斩，下船打道馆，道馆上面小屋拿自行车兑换券，打完道馆飞华蓝拿自行车，回枯叶码头，去城都。"
+      }
+    ],
+    "steps": [
+      ["真新镇", "往上走，触发剧情，回研究所选择精灵。", "对应执行步骤"],
+      ["常磐市", "在商店触发剧情，回研究所。", "对应执行步骤"],
+      ["尼比市", "沿常磐森林向上到尼比市，挑战道馆；在左边领取跑步鞋后沿 3 号路前进，处理沿途 NPC，再穿过月见山。", "对应执行步骤"],
+      [
+        "华蓝市",
+        "挑战华蓝道馆后向北，完成小茂及 24、25 号路的对战，在右上角房间内完成正辉剧情（记得再次对话正辉），获取船票，回到华蓝往PC右上房间进，对战火箭队，之后往下走进入地下道，来到枯叶。",
+        "对应执行步骤"
+      ],
+      ["枯叶市", "左下角上船，二楼跟小茂对战后与船长对话获得居合斩，下船打道馆，道馆上面小屋拿自行车兑换券，打完道馆飞华蓝拿自行车，回枯叶码头，去城都。", "对应执行步骤"]
+    ],
+    "focus": "关东前半不追求全清，核心是拿到船票、居合斩和飞翔，为下一轮跨区移动做准备。"
+  },
+  "routePlans": {
+    "start": "真新镇开局，先推进船票和圣特安努号。",
+    "finish": "枯叶第三馆完成；自行车兑换券已在华蓝兑换。",
+    "arrival": "首次到达城都，从若叶镇开局。",
+    "requirements": ["居合斩（圣特安努号船长处取得）", "可用飞翔便于回华蓝；不能使用时走地下道返回"],
+    "reminders": ["枯叶徽章是关东飞翔的使用条件；还需同行宝可梦会飞翔，或具备对应通路工具。关东本地 HM02 在 16 号路树后房屋，可在到达彩虹后补领。"],
+    "sources": ["fly", "travel"]
+  },
+  "detailGuides": [
+    {
+      "id": "k1-original-0",
+      "baseIndex": 0,
+      "place": "真新镇 → 常磐市",
+      "action": "在真新镇完成初始伙伴领取剧情，再前往常磐市；",
+      "npc": "准备阶段",
+      "gain": "关东开局",
+      "visuals": {
+        "shots": [],
+        "maps": [
+          {
+            "id": "pallet-town-frlg",
+            "title": "真新镇",
+            "visualId": "k1-original-0-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 320,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.5375544875377222,
+                  "y": 0.04811722496060088,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.6877724376886107,
+                  "y": 0.7305435402206351,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "走出去，触发剧情",
+                  "x": 0.33905219626690514,
+                  "y": 0.10391308721456594,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 68,
+                "y": 65,
+                "label": "博士实验室",
+                "kind": "story",
+                "detail": "博士实验室",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 31,
+                "y": 30,
+                "label": "玩家家",
+                "kind": "story",
+                "detail": "玩家家",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 43,
+                "y": 7,
+                "label": "北上 1 号路",
+                "kind": "exit",
+                "detail": "北上 1 号路",
+                "hidden": true
+              },
+              {
+                "id": "4",
+                "x": 36,
+                "y": 95,
+                "label": "南下 21 号水路",
+                "kind": "exit",
+                "detail": "南下 21 号水路",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "id": "viridian-city-frlg",
+            "title": "常磐市",
+            "visualId": "k1-original-0-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 768,
+              "height": 640,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.7608964941088354,
+                  "y": 0.5252877934110001,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "进去，触发剧情，回研究所",
+                  "x": 0.6078702503384898,
+                  "y": 0.41687696615618625,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 24
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 76,
+                "y": 26,
+                "label": "常磐道馆；八馆阶段进入",
+                "kind": "goal",
+                "detail": "常磐道馆；八馆阶段进入",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 55,
+                "y": 65,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 7,
+                "y": 47,
+                "label": "西侧 22 号路方向",
+                "kind": "exit",
+                "detail": "西侧 22 号路方向",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["k1-original-0-media-map-0", "k1-original-0-media-map-1"]
+      }
+    },
+    {
+      "id": "k1-original-1",
+      "baseIndex": 1,
+      "place": "常磐市 → 尼比市",
+      "action": "先与小茂对战，再沿常磐森林向上到尼比市，挑战道馆。",
+      "npc": "关东 NPC 1—3",
+      "gain": "尼比道馆完成",
+      "visuals": {
+        "shots": [],
+        "maps": [
+          {
+            "id": "pewter-gym-frlg",
+            "title": "尼比道馆",
+            "visualId": "k1-original-1-media-map-1",
+            "description": ""
+          }
+        ],
+        "visualOrder": ["k1-original-1-media-map-1"]
+      }
+    },
+    {
+      "id": "k1-original-2",
+      "baseIndex": 2,
+      "place": "3号路 → 月见山",
+      "action": "领取跑步鞋后沿 3 号路前进，处理沿途 NPC，再穿过月见山。",
+      "npc": "关东 NPC 4—8",
+      "gain": "跑步鞋；月见山路线",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image70.webp",
+            "kind": "出尼比领取跑步鞋",
+            "caption": "",
+            "visualId": "k1-original-2-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "mt-moon-1f-frlg",
+            "title": "月见山1F",
+            "visualId": "k1-original-2-media-map-0",
+            "description": ""
+          },
+          {
+            "id": "mt-moon-b2f-frlg",
+            "title": "月见山B2F",
+            "visualId": "k1-original-2-media-map-1",
+            "description": ""
+          }
+        ],
+        "visualOrder": ["k1-original-2-media-shot-0", "k1-original-2-media-map-0", "k1-original-2-media-map-1"]
+      }
+    },
+    {
+      "id": "k1-original-3",
+      "baseIndex": 3,
+      "place": "华蓝市道馆 → 24/25号路",
+      "action": "挑战华蓝道馆后向北，完成小茂及 24、25 号路的对战。在正辉家依次对话、操作电脑、再次对话，取得船票。",
+      "npc": "关东 NPC 9—20",
+      "gain": "船票；不要漏掉正辉三次交互",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image74.webp",
+            "kind": "华蓝道馆入口",
+            "caption": "",
+            "visualId": "k1-original-3-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image75.webp",
+            "kind": "向北与小茂对战",
+            "caption": "",
+            "visualId": "k1-original-3-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image76.webp",
+            "kind": "正辉家电脑交互",
+            "caption": "",
+            "visualId": "k1-original-3-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "cerulean-gym-frlg",
+            "title": "华蓝道馆",
+            "visualId": "k1-original-3-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 256,
+              "height": 308,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.5609233698238933, 0.8951636831173969], [0.5685387910518801, 0.6989417466126001], [0.2486910994764398, 0.7052714864998516], [0.2486910994764398, 0.5533577292058155], [0.5609233698238933, 0.5533577292058155], [0.7589243217515469, 0.5470279893185639], [0.7513089005235603, 0.3887844921372762], [0.5685387910518801, 0.3951142320245277], [0.5609233698238933, 0.3571357927010187], [0.5152308424559734, 0.3571357927010187]]
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 33,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "k1-original-3-media-shot-0",
+          "k1-original-3-media-map-0",
+          "k1-original-3-media-shot-1",
+          "k1-original-3-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "k1-original-4",
+      "baseIndex": 4,
+      "place": "地下道 → 枯叶市",
+      "action": "回到城市入口，打火箭队后进入地下道，沿 6 号路到枯叶。左下角上船，二楼打小茂，对话船长获取居合斩，出去完成道馆，领取自行车兑换券。",
+      "npc": "关东 NPC 21—22",
+      "gain": "自行车兑换券；聚宝功可选",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image77.webp",
+            "kind": "华蓝民居后火箭队",
+            "caption": "",
+            "visualId": "k1-original-4-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image79.webp",
+            "kind": "地下道",
+            "caption": "",
+            "visualId": "k1-original-4-media-shot-1",
+            "annotation": {
+              "version": 1,
+              "width": 413,
+              "height": 317,
+              "elements": []
+            },
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image80.webp",
+            "kind": "自行车券房间",
+            "caption": "",
+            "visualId": "k1-original-4-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "vermilion-city-frlg",
+            "title": "枯叶市",
+            "visualId": "k1-original-4-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 768,
+              "height": 640,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.4894511290588429,
+                  "y": 0.933142122440906,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.2995714521180155,
+                  "y": 0.635644347740085,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.25737596835338716,
+                  "y": 0.4394224112352883,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "上船对战小茂，对话船长获取居合斩",
+                  "x": 0.09386846876545252,
+                  "y": 0.8318662842448817,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                },
+                {
+                  "type": "text",
+                  "text": "挑战道馆",
+                  "x": 0.33121806494148676,
+                  "y": 0.6039956483038276,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                },
+                {
+                  "type": "text",
+                  "text": "领取自行车兑换券",
+                  "x": 0.2942970166474369,
+                  "y": 0.41410345168628226,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "k1-original-4-media-shot-0",
+          "k1-original-4-media-shot-1",
+          "k1-original-4-media-map-1",
+          "k1-original-4-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "k1-original-5",
+      "baseIndex": 5,
+      "place": "圣特安努号",
+      "action": "登上圣特安努号，在二楼与小茂对战后取得居合斩；下船继续枯叶市剧情。",
+      "npc": "关东 NPC 23",
+      "gain": "居合斩",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image81.webp",
+            "kind": "码头登船",
+            "caption": "",
+            "visualId": "k1-original-5-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image82.webp",
+            "kind": "船内小茂战",
+            "caption": "",
+            "visualId": "k1-original-5-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image83.webp",
+            "kind": "船长获取居合斩",
+            "caption": "",
+            "visualId": "k1-original-5-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["k1-original-5-media-shot-0", "k1-original-5-media-shot-1", "k1-original-5-media-shot-2"]
+      }
+    },
+    {
+      "id": "k1-original-6",
+      "baseIndex": 6,
+      "place": "枯叶市道馆",
+      "action": "使用居合斩通过入口，完成道馆机关并挑战馆主。",
+      "npc": "关东 NPC 25；NPC 24 可跳过",
+      "gain": "挑战后可飞行",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image85.webp",
+            "kind": "枯叶馆主",
+            "caption": "对照「枯叶市道馆」中的枯叶馆主。",
+            "visualId": "k1-original-6-media-shot-0"
+          }
+        ],
+        "maps": [
+          {
+            "id": "vermilion-gym-frlg",
+            "title": "枯叶道馆",
+            "visualId": "k1-original-6-media-map-0",
+            "description": "垃圾桶开关位置会随机变化，不固定绘制“第几个桶”。找到第一个后，第二个在相邻桶中。"
+          }
+        ],
+        "visualOrder": ["k1-original-6-media-map-0", "k1-original-6-media-shot-0"]
+      }
+    },
+    {
+      "id": "k1-original-7",
+      "baseIndex": 7,
+      "place": "枯叶 → 华蓝 → 城都",
+      "action": "枯叶第三馆后，回华蓝兑换自行车。兑换后回枯叶码头，前往城都。",
+      "npc": "轮换转场",
+      "gain": "下一段：城都 1—4",
+      "visuals": {
+        "shots": [],
+        "maps": [
+          {
+            "id": "cerulean-city-frlg",
+            "title": "华蓝市",
+            "visualId": "k1-original-7-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 768,
+              "height": 640,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.2837481457062799,
+                  "y": 0.7242607061616062,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "兑换自行车",
+                  "x": 0.16243612988297348,
+                  "y": 0.7685688853723668,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": ["k1-original-7-media-map-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image62.webp",
+    "assets/docx/image63.webp",
+    "assets/docx/image64.webp",
+    "assets/docx/image65.webp",
+    "assets/docx/image66.webp",
+    "assets/docx/image67.webp",
+    "assets/docx/image68.webp",
+    "assets/docx/image69.webp",
+    "assets/docx/image70.webp",
+    "assets/docx/image71.webp",
+    "assets/docx/image72.webp",
+    "assets/docx/image73.webp",
+    "assets/docx/image74.webp",
+    "assets/docx/image75.webp",
+    "assets/docx/image76.webp",
+    "assets/docx/image77.webp",
+    "assets/docx/image78.webp",
+    "assets/docx/image79.webp",
+    "assets/docx/image80.webp",
+    "assets/docx/image81.webp",
+    "assets/docx/image82.webp",
+    "assets/docx/image83.webp",
+    "assets/docx/image84.webp",
+    "assets/docx/image85.webp",
+    "assets/docx/image86.webp"
+  ]
+}

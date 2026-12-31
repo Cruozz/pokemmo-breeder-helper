@@ -1,0 +1,120 @@
+{
+  "phase": {
+    "id": "u3",
+    "order": 11,
+    "region": "unova",
+    "title": "合众 7",
+    "npc": "NPC ×70",
+    "cap": "43 → 46",
+    "kicker": "螺丝山与雪花市",
+    "summary": "本段从吹寄 → 7号路开始，推进至雪花市道馆。",
+    "route": [
+      {
+        "name": "吹寄市",
+        "x": 15.6,
+        "y": 39.8,
+        "guideIndices": [0, 1],
+        "summary": "飞吹寄市，沿 7 号路出发并先与黑连对战，沿山路进入螺丝山，到雪花。"
+      },
+      {
+        "name": "雪花市",
+        "x": 28.9,
+        "y": 25.5,
+        "guideIndices": [1, 2],
+        "summary": "挑战道馆，飞丰源。"
+      }
+    ],
+    "steps": [
+      ["吹寄市", "飞吹寄市，沿 7 号路出发并先与黑连对战，沿山路进入螺丝山，到雪花。", "对应执行步骤"],
+      ["雪花市", "挑战道馆，飞丰源。", "对应执行步骤"]
+    ],
+    "focus": "螺丝山不要迷路：软件路线点只标主入口、出口和雪花市。"
+  },
+  "routePlans": {
+    "start": "回吹寄，经 7 号路进入螺丝山。",
+    "finish": "抵达雪花市，完成第七馆。",
+    "arrival": "回丰缘茵郁市，沿 120、121 号路去水静。",
+    "requirements": [],
+    "reminders": ["螺丝山以当前开放的主路为准，遇岔路先确认出口方向。"],
+    "sources": []
+  },
+  "detailGuides": [
+    {
+      "id": "u3-original-0",
+      "baseIndex": 0,
+      "place": "吹寄 → 7号路",
+      "action": "飞吹寄市，沿 7 号路出发。",
+      "npc": "合众 NPC 61",
+      "gain": "7号路入口",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image262.webp",
+            "kind": "7 号路",
+            "caption": "",
+            "visualId": "u3-original-0-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u3-original-0-media-shot-0"]
+      }
+    },
+    {
+      "id": "u3-original-1",
+      "baseIndex": 1,
+      "place": "螺丝山",
+      "action": "沿山路进入螺丝山。",
+      "npc": "合众 NPC 62—63",
+      "gain": "螺丝山出口",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image263.webp",
+            "kind": "螺丝山内剧情",
+            "caption": "",
+            "visualId": "u3-original-1-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u3-original-1-media-shot-0"]
+      }
+    },
+    {
+      "id": "u3-original-2",
+      "baseIndex": 2,
+      "place": "雪花市道馆",
+      "action": "挑战道馆，转丰缘。",
+      "npc": "合众 NPC 64—70；图中 1—6 与 G 为独立位置编号",
+      "gain": "合众第 7 馆完成；转丰缘",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image264.webp",
+            "kind": "雪花道馆入口",
+            "caption": "",
+            "visualId": "u3-original-2-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "icirrus-gym-bw",
+            "title": "雪花道馆全图",
+            "visualId": "u3-original-2-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1422,
+              "height": 1026,
+              "elements": []
+            }
+          }
+        ],
+        "visualOrder": ["u3-original-2-media-shot-0", "u3-original-2-media-map-1"]
+      }
+    }
+  ],
+  "docxScreenshots": ["assets/docx/image262.webp", "assets/docx/image263.webp", "assets/docx/image264.webp"]
+}

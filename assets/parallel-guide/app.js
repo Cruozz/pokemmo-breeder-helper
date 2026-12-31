@@ -76,7 +76,7 @@
 
   function phaseMatches(phase, query) {
     if (!query) return true;
-    const details = (data.detailGuides?.[phase.id] || []).flatMap((item) => Object.values(item));
+    const details = detailItems(phase).flatMap(({trail = [], ...item}) => [...Object.values(item), ...trail.map(stopText)]);
     const plan = data.routePlans[phase.id];
     const visualText = (data.stepVisuals[phase.id] || []).flatMap(step => step.maps.flatMap(ref => {
       const note = data.mapNotes[ref.id];
@@ -119,13 +119,58 @@
     $('#overviewBtn').classList.toggle('is-active', state.view === 'overview' && !state.query);
   }
 
+  function renderShortcuts() {
+    const links = parallelPhases.flatMap(phase => detailItems(phase).map((item, index) => {
+      if (!item.featured) return '';
+      const map = data.atlas[item.trail[0].map];
+      return `<button class="trail-shortcut" type="button" data-phase-id="${phase.id}" data-jump-guide-index="${index}">
+        ${map ? `<img src="${escapeHtml(map.src)}" alt="">` : ''}
+        <span><small>${escapeHtml(phase.title)}</small>${escapeHtml(item.featured)}</span>
+      </button>`;
+    })).join('');
+    return links ? `<nav class="trail-shortcuts" aria-label="迷宫路线直达">${links}</nav>` : '';
+  }
+
+  function phaseStart(phase, details) {
+    if (!details.some(item => item.trail)) return renderRoutePlan(phase);
+    const links = details.map((item, i) =>
+      `<button type="button" data-guide-index="${i}"><b>${String(i + 1).padStart(2, '0')}</b>${escapeHtml(item.short || item.place)}</button>`).join('');
+    const sources = (data.routePlans[phase.id].references || []).map(ref =>
+      `<a href="${escapeHtml(ref.url)}" target="_blank" rel="noreferrer">${escapeHtml(ref.title)} ↗</a>`).join('');
+    return `<nav class="trail-jumps" aria-label="本阶段步骤">${links}</nav>
+      <details class="trail-overview panel">
+        <summary>出发准备、换区和路线来源</summary>
+        ${renderRoutePlan(phase)}
+        <div class="trail-sources">${sources}</div>
+      </details>`;
+  }
+
+  const stopText = stop => [stop.title, ...stop.lines, ...(stop.path || []), stop.tip, stop.detour].join(' ').toLowerCase();
+
+  function searchTarget(phase) {
+    if (!detailItems(phase).some(item => item.trail)) return '';
+    const query = state.query.toLowerCase();
+    // Prefer the actual landmark to a passing mention in a neighbouring step.
+    const featured = detailItems(phase).findIndex(item => item.featured === query);
+    if (featured >= 0) return `data-jump-guide-index="${featured}"`;
+    for (const [index, item] of detailItems(phase).entries()) {
+      const match = item.trail?.findIndex(stop => stopText(stop).includes(query)) ?? -1;
+      if (match >= 0 || [item.place, item.featured, item.action, item.gain].join(' ').toLowerCase().includes(query)) {
+        const stop = match >= 0 ? ` data-jump-stop="${match}"` : '';
+        return `data-jump-guide-index="${index}"${stop}`;
+      }
+    }
+    return '';
+  }
+
+
   function renderOverview() {
     const intro = `
       <section class="page-intro">
         <div>
           <div class="eyebrow">PokeMMO</div>
           <h2>五地区平行通关攻略</h2>
-          <p>按左侧阶段顺序推进，查看每步动作和配图。</p>
+          <p>按阶段推进，或直接打开下方的迷宫路线。</p>
         </div>
         <div class="intro-meta"><strong>26</strong><span>阶段</span><i class="dot-sep"></i><strong>5</strong><span>地区</span></div>
       </section>`;
@@ -135,6 +180,7 @@
     const currentCopy = current.item ? current.item.action : '点击阶段导航开始记录。';
     const currentPercent = overall.total ? Math.round((overall.done / overall.total) * 100) : 0;
     return `${intro}
+      ${renderShortcuts()}
       <section class="panel progress-panel"><div class="progress-summary"><div><h3>${overall.done ? "继续通关" : "开始通关"}</h3><p><strong>${escapeHtml(currentPlace)}</strong><br>${escapeHtml(currentCopy)}</p></div><button class="progress-continue" type="button" data-phase-id="${current.phase.id}" data-jump-guide-index="${current.index}">${overall.done ? "继续上次位置" : "从这里开始"}</button></div><div class="progress-meter"><span style="width:${currentPercent}%"></span></div><div class="progress-foot"><span>本机已记录 ${overall.done} / ${overall.total} 个步骤</span><span>${currentPercent}%</span></div></section>
       ${renderTravelReference()}
       ${renderParallelRoute()}
@@ -145,7 +191,7 @@
     const results = data.phases.filter((phase) => phaseMatches(phase, state.query));
     const cards = results.map((phase) => {
       const region = regionById[phase.region];
-      return `<button type="button" class="search-result" data-phase-id="${phase.id}" style="--result-color:${region.tone}"><span class="result-region">${region.name}</span><strong>${escapeHtml(phase.title)}</strong><span>${escapeHtml(phase.summary)}</span><small>${escapeHtml(npcLabel(phase))} · 等级 ${escapeHtml(phase.cap)}</small></button>`;
+      return `<button type="button" class="search-result" data-phase-id="${phase.id}" ${searchTarget(phase)} style="--result-color:${region.tone}"><span class="result-region">${region.name}</span><strong>${escapeHtml(phase.title)}</strong><span>${escapeHtml(phase.summary)}</span><small>${escapeHtml(npcLabel(phase))} · 等级 ${escapeHtml(phase.cap)}</small></button>`;
     }).join('');
     return `<section class="page-intro"><div><h2>搜索结果</h2><p>“${escapeHtml(state.query)}”的相关阶段</p></div></section><div class="search-results">${cards || '<div class="panel search-empty">没有找到匹配内容。试试城市名、道馆、山洞或飞翔。</div>'}</div>`;
   }
@@ -195,7 +241,7 @@
     return `<section class="panel map-panel" style="--route-color:${region.tone}">
       <div class="map-panel-head"><div><h3>${region.name}地图</h3><p>${escapeHtml(region.tagline)}</p></div><div class="map-tools"><button class="map-tool" type="button" data-zoom="out" aria-label="缩小地图">−</button><span class="map-tool zoom-value">${Math.round(state.zoom * 100)}%</span><button class="map-tool" type="button" data-zoom="in" aria-label="放大地图">＋</button><button class="map-tool" type="button" data-zoom="reset" aria-label="还原地图">↺</button></div></div>
       <div class="map-viewport"><div class="map-canvas" style="aspect-ratio:${region.ratio};transform:scale(${state.zoom})"><img src="${region.map}" alt="${region.name}地区总览图"><svg viewBox="0 0 100 100" role="img" aria-label="${escapeHtml(phase.title)}地点顺序示意，连线不表示实际道路"><polyline class="route-glow" points="${polyline}"></polyline><polyline class="route-line" points="${polyline}"></polyline>${points.map((point) => `<circle class="route-point" cx="${point.x}" cy="${point.y}" r="1.3"></circle>`).join('')}</svg>${markers}</div></div>
-      <div class="map-caption"><span><strong>地点顺序</strong> · 洞内走法见步骤配图。</span><span><a href="https://pokemmo.info/maps" target="_blank" rel="noreferrer">地图来源 ↗</a></span></div>
+      <div class="map-caption"><span><strong>地点顺序</strong> · 洞内走法见步骤配图。</span></div>
     </section>`;
   }
 
@@ -240,8 +286,6 @@
   function renderPhaseView() {
     const phase = phaseById[state.phaseId] || data.phases[0];
     const region = regionById[phase.region];
-    const progress = phaseProgress(phase);
-    const progressPercent = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
     const details = detailItems(phase);
     const steps = phase.route.map((point, index) => `<li class="step-item ${state.activeStep === index ? 'is-active' : ''}"><button type="button" class="step-index" data-step-index="${index}" aria-label="选择地图节点 ${escapeHtml(point.name)}" aria-pressed="${state.activeStep === index}">${String(index + 1).padStart(2, '0')}</button><div class="node-summary-content"><div class="node-summary-heading"><span class="step-place">${escapeHtml(point.name)}</span></div>${point.summary ? `<p class="step-copy node-summary">${escapeHtml(point.summary)}</p>` : ''}<div class="node-summary-links" aria-label="${escapeHtml(point.name)}的详细步骤">${point.guideIndices.map(guideIndex => `<button type="button" class="step-guide-link" data-guide-index="${guideIndex}">步骤 ${String(guideIndex + 1).padStart(2,'0')} · ${escapeHtml(details[guideIndex].place)} ↓</button>`).join('')}</div></div></li>`).join('');
 
@@ -251,7 +295,7 @@
     const note = parallelNotes()[phase.id] || { badge: '接力点', text: `完成后转去 ${next ? `${regionById[next.region].name} · ${next.title}` : '五地区流程完成'}。` };
     const handoff = `<section class="panel handoff-panel"><div class="handoff-top"><span class="handoff-label">${escapeHtml(note.badge)}</span><span>${escapeHtml(note.text)}</span></div><div class="handoff-nav">${previous ? `<button type="button" class="phase-transfer" data-phase-id="${previous.id}">← 上一站：${escapeHtml(previous.title)}</button>` : '<span>起点：新号从合众开始</span>'}${next ? `<button type="button" class="phase-transfer" data-phase-id="${next.id}">下一站：${escapeHtml(next.title)} →</button>` : '<strong>五地区流程完成</strong>'}</div></section>`;
     return `<section class="page-intro"><div><div class="eyebrow">第 ${String(phase.order).padStart(2, '0')} 阶段</div><h2>${escapeHtml(phase.title)}</h2><p>${escapeHtml(phase.summary)}</p></div><div class="intro-meta"><strong>${escapeHtml(phase.cap)}</strong><span>本地区等级上限</span><i class="dot-sep"></i><strong>${escapeHtml(phase.npc.replace('NPC ×', ''))}</strong><span>NPC 编号至</span></div></section>
-      ${renderRoutePlan(phase)}
+      ${phaseStart(phase, details)}
       <details class="reader-map-section"><summary>地区地图与地点摘要</summary><div class="detail-layout">
 
         ${renderMap(phase, region)}
@@ -288,12 +332,13 @@
     if (item) { item.scrollIntoView({ block: 'start' }); item.focus({ preventScroll: true }); }
   }
 
-  function selectPhase(phaseId, guideIndex) {
+  function selectPhase(phaseId, guideIndex, stopIndex) {
     if (!phaseById[phaseId]) return;
     state.view = 'phase'; state.phaseId = phaseId; state.activeStep = 0; state.zoom = 1; state.query = '';
     $('#searchInput').value = '';
     $('#sidebar').classList.remove('is-open');
     render();
+    if (stopIndex !== undefined) $(`#guide-${phaseId}-${guideIndex} [data-trail-index="${stopIndex}"]`)?.click();
     if (guideIndex !== undefined) scrollToGuide(guideIndex);
     else window.scrollTo({ top: 0 });
   }
@@ -334,15 +379,20 @@
       return;
     }
     if (event.target.closest('#resetProgressBtn')) {
+      window.guideVisuals.resetStops();
       state.progress = reader.hydrateProgress(null);
       saveProgress();
       render();
       return;
     }
     const phaseButton = event.target.closest('[data-phase-id]');
-    if (phaseButton) { selectPhase(phaseButton.dataset.phaseId, phaseButton.dataset.jumpGuideIndex); return; }
+    if (phaseButton) { selectPhase(phaseButton.dataset.phaseId, phaseButton.dataset.jumpGuideIndex, phaseButton.dataset.jumpStop); return; }
     const overviewButton = event.target.closest('#overviewBtn');
-    if (overviewButton) { state.view = 'overview'; state.query = ''; $('#searchInput').value = ''; render(); return; }
+    if (overviewButton) {
+      state.view = 'overview'; state.query = ''; $('#searchInput').value = '';
+      $('#sidebar').classList.remove('is-open');
+      render(); window.scrollTo({top: 0}); return;
+    }
     const regionButton = event.target.closest('[data-region-id]');
     if (regionButton) { const first = getFirstPhase(regionButton.dataset.regionId); if (first) selectPhase(first.id); return; }
     const guideTarget = event.target.closest('[data-guide-index]');
@@ -379,12 +429,25 @@
     state.query = event.target.value.trim();
     if (state.query) state.view = 'search';
     else if (state.view === 'search') state.view = 'overview';
-    render();
+    render(); window.scrollTo({top: 0});
   });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') { $('#sidebar').classList.remove('is-open'); }
   });
+
+  // Android back key: close the menu or an enlarged picture, leave the search, then go back to the overview.
+  window.guideBack = () => {
+    const dialog = document.querySelector('dialog[open]');
+    if (dialog) { dialog.close(); return true; }
+    if ($('#sidebar').classList.contains('is-open')) { $('#sidebar').classList.remove('is-open'); return true; }
+    if (state.query || state.view !== 'overview') {
+      state.query = ''; state.view = 'overview'; $('#searchInput').value = '';
+      render(); window.scrollTo({ top: 0 });
+      return true;
+    }
+    return false;
+  };
 
   saveProgress();
   render();

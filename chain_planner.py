@@ -867,6 +867,43 @@ def _is_goal(
     return not target_gender or state.gender == target_gender
 
 
+def _conversion_v(state: ChainState) -> int:
+    # A target mask may include 0 Atk, 0 Spe or 30. These still need to be
+    # inherited, but cannot stand in for a perfect IV in a material limit.
+    return state.leaf.v_count if state.leaf is not None else state.effective_material_v
+
+
+def _matching_lower_ditto(source: ChainState, ditto: ChainState) -> bool:
+    if source.gender != "M" or not is_ditto(ditto.species):
+        return False
+    source_v, ditto_v = _conversion_v(source), _conversion_v(ditto)
+    if source_v < 2 or ditto_v != source_v - 1 or (ditto.is_alpha and ditto_v < 2):
+        return False
+    # Every Ditto V must already be present on the male. His only missing
+    # match consumes the one item slot available for an IV brace.
+    missing = source.mask & ~ditto.mask
+    if missing.bit_count() != 1:
+        return False
+    if source.leaf is not None and ditto.leaf is not None:
+        for i, (left, right) in enumerate(zip(source.leaf.ivs, ditto.leaf.ivs)):
+            if right == 31 and (left != 31 or not ditto.mask & (1 << i)):
+                return False
+            if missing & (1 << i) and left != 31:
+                return False
+    return True
+
+
+def _stone_choices(a: ChainState, b: ChainState, *, required: bool):
+    # Both may have the requested nature. Choosing the first holder blindly
+    # can occupy the only slot that can brace the unshared stat.
+    if not required:
+        yield False, False
+    if a.has_nature:
+        yield True, False
+    if b.has_nature:
+        yield False, True
+
+
 def _forced_child(
     parent_a: ChainState,
     parent_b: ChainState,
@@ -876,6 +913,7 @@ def _forced_child(
     brace_b: int | None = None,
     everstone_a: bool = False,
     everstone_b: bool = False,
+    *, allow_lower_ditto: bool = False,
 ) -> ChainState | None:
     if parent_a.used_ids & parent_b.used_ids:
         return None
@@ -884,10 +922,11 @@ def _forced_child(
     costume = inherit_costume(parent_a, parent_b, profile.species_for_gender(output_gender))
     if costume is None:
         return None
-    if (parent_a.preserve_nature or parent_b.preserve_nature) and not (
-        (parent_a.preserve_nature and everstone_a)
-        or (parent_b.preserve_nature and everstone_b)
-    ):
+    if (everstone_a and not parent_a.has_nature) or (everstone_b and not parent_b.has_nature):
+        return None
+    if everstone_a and everstone_b or (brace_a is not None and brace_a == brace_b):
+        return None
+    if (parent_a.preserve_nature or parent_b.preserve_nature) and not (everstone_a or everstone_b):
         return None
     if (everstone_a and brace_a is not None) or (everstone_b and brace_b is not None):
         # One parent has one item slot; an Everstone cannot also lock an IV.
@@ -901,8 +940,8 @@ def _forced_child(
         mask |= 1 << brace_a
     if brace_b is not None:
         mask |= 1 << brace_b
-    # Plain gender conversion uses equal-tier materials. A higher-tier Ditto
-    # is reserved for an upgrade which also guarantees the requested nature
+    # Only the explicit maternal bootstrap can opt into one tier lower.
+    # A higher-tier Ditto is reserved for an upgrade with the requested nature
     # with an Everstone. This is a material-use policy, not mating legality.
     # A selected costume may combine conversion with a guaranteed IV upgrade;
     # it must still preserve the source mask and both material tiers.
@@ -915,9 +954,12 @@ def _forced_child(
                 or (everstone_b and parent_b.has_nature)
             )
             costume_upgrade = bool(source.costume_id and ACTIVE_COSMETICS.get().target_costume)
+            source_v, ditto_v = _conversion_v(source), _conversion_v(ditto)
             if (
-                ditto.effective_material_v < source.effective_material_v
-                or (ditto.effective_material_v > source.effective_material_v and not preserves_target_nature and not costume_upgrade)
+                (ditto_v < source_v and not (
+                    allow_lower_ditto and output_gender == "F" and _matching_lower_ditto(source, ditto)
+                ))
+                or (ditto_v > source_v and not preserves_target_nature and not costume_upgrade)
                 or mask & source.mask != source.mask
                 or mask.bit_count() < max(source.effective_material_v, ditto.effective_material_v)
             ):
@@ -1002,13 +1044,14 @@ def _forced_child(
 def _maternal_conversion_candidates(
     males: list[ChainState], dittos: list[ChainState], profile: SpeciesProfile,
     target_mask: int, strategy: str = "inventory", *, preserve_nature: bool = False,
+    allow_lower_ditto: bool = False, min_inventory_v: int = 0, min_purchase_v: int = 0,
 ) -> list[ChainState]:
     """Build male-to-female eggs, optionally upgrading IVs, with valid held items."""
     def diverse_sources(states: list[ChainState]) -> list[ChainState]:
         counts = Counter()
         result = []
         for state in sorted(states, key=lambda s: _search_rank(s, strategy, target_mask, preserve_nature)):
-            key = (state.mask, state.effective_material_v, state.has_nature,
+            key = (state.mask, _conversion_v(state), state.is_alpha, state.has_nature,
                    state.has_hidden_ability, state.inherited_moves, cosmetic_signature(state))
             if counts[key] < 3:
                 result.append(state)
@@ -1016,22 +1059,28 @@ def _maternal_conversion_candidates(
         return result
 
     candidates = []
-    stats = [index for index in range(6) if target_mask & (1 << index)]
+    sources = diverse_sources(dittos)
     for male in diverse_sources(males):
-        lock_nature = preserve_nature and male.has_nature
-        # A target-nature source must hold the Everstone in chain mode.
-        male_braces = [None] if lock_nature else [None, *(i for i in stats if male.mask & (1 << i))]
-        for ditto in diverse_sources(dittos):
-            if ditto.effective_material_v < male.effective_material_v:
+        if _conversion_v(male) < min_inventory_v:
+            continue
+        for ditto in sources:
+            lower = allow_lower_ditto and _matching_lower_ditto(male, ditto)
+            floor = min_purchase_v if ditto.is_virtual else min_inventory_v
+            if _conversion_v(ditto) < max(floor, _conversion_v(male)) - int(lower):
                 continue
-            lock_ditto_nature = preserve_nature and not lock_nature and ditto.has_nature
-            ditto_braces = [None] if lock_ditto_nature else [None, *(i for i in stats if ditto.mask & (1 << i))]
-            for brace_male in male_braces:
-                for brace_ditto in ditto_braces:
-                    if brace_male is not None and brace_male == brace_ditto:
-                        continue
-                    child = _forced_child(male, ditto, profile, "F", brace_male, brace_ditto,
-                                          everstone_a=lock_nature, everstone_b=lock_ditto_nature)
+            missing = male.mask & ~ditto.mask
+            if missing.bit_count() > 1:
+                continue
+            brace_male = missing.bit_length() - 1 if missing else None
+            extra = ditto.mask & ~male.mask & target_mask
+            choices = [None, *(i for i in range(6) if extra & (1 << i))]
+            required = preserve_nature and (male.has_nature or ditto.has_nature)
+            for lock_male, lock_ditto in _stone_choices(male, ditto, required=required):
+                for brace_ditto in choices:
+                    child = _forced_child(
+                        male, ditto, profile, "F", brace_male, brace_ditto,
+                        everstone_a=lock_male, everstone_b=lock_ditto, allow_lower_ditto=lower,
+                    )
                     if child is not None:
                         child.force_gender_lock = True
                         child.maternal_conversion = True
@@ -2717,6 +2766,29 @@ def _canonical_six_iv_pyramid(
     return unique
 
 
+def _purchase_v_allowed(count: int, alpha: bool, *, lower_ditto: bool = False) -> bool:
+    book = ACTIVE_BOOK.get()
+    minimum = getattr(book, "purchase_min_v", 0)
+    maximum = getattr(book, "purchase_max_v", None)
+    # An Alpha has an intrinsic 2V floor. Never manufacture unknown 31s to
+    # satisfy a selected minimum, and never relax an upper bound.
+    return (count >= minimum - int(lower_ditto)
+            and (maximum is None or max(2 if alpha else 0, count) <= maximum))
+
+
+def _special_purchase_allowed(monster: Monster, *, lower_ditto: bool = False) -> bool:
+    """Special purchases bypass the regular market generator, not its limits."""
+    if not _purchase_v_allowed(monster.v_count, monster.is_alpha, lower_ditto=lower_ditto):
+        return False
+    book = ACTIVE_BOOK.get()
+    if book is None or not book.require_market_availability:
+        return True
+    book.ensure_purchase_market()
+    row = material_record(monster, True)
+    book.materials[row["key"]] = row
+    return book.purchase_available(row)
+
+
 def _virtual_materials(
     target_profile: SpeciesProfile,
     target_ivs: list[int | None],
@@ -2743,6 +2815,9 @@ def _virtual_materials(
     if book is not None:
         book.ensure_purchase_market()
     purchase_limit = getattr(book, "purchase_max_v", None)
+    purchase_min = getattr(book, "purchase_min_v", 0)
+    if purchase_min > target_ivs.count(31):
+        return []
     if purchase_tier is not None and purchase_limit is not None and purchase_tier > purchase_limit + sum(target_ivs[i] != 31 for i in required_stats):
         return []
     target_mask = sum(1 << index for index in required_stats)
@@ -2753,8 +2828,17 @@ def _virtual_materials(
         if is_alpha and len(required_stats) >= 2
         else [(stat_index,) for stat_index in required_stats]
     )
+    if purchase_min:
+        # Start the pyramid with real V combinations, not a filtered-out 1V
+        # layer. Also offer specified 0/30 alongside (not instead of) them.
+        width = max(2 if is_alpha else 1, purchase_min)
+        perfect = [i for i in required_stats if target_ivs[i] == 31]
+        extras = [i for i in required_stats if target_ivs[i] != 31]
+        base_shapes = [tuple(sorted((*fixed, *special))) for fixed in combinations(perfect, width)
+                       for length in range(len(extras) + 1) for special in combinations(extras, length)]
+        copies = max(2, 2 ** max(0, len(required_stats) - width))
     if purchase_tier is not None:
-        if purchase_tier < (2 if is_alpha else 1) or purchase_tier > len(required_stats):
+        if purchase_tier < max(2 if is_alpha else 1, purchase_min) or purchase_tier > len(required_stats):
             return []
         base_shapes = list(combinations(required_stats, purchase_tier))
         copies = alpha_copies = 2
@@ -2776,7 +2860,7 @@ def _virtual_materials(
         role_suffix: str = "",
     ) -> None:
         nonlocal sequence
-        if purchase_limit is not None and max(2 if is_alpha else 0, sum(target_ivs[i] == 31 for i in stat_indices)) > purchase_limit:
+        if not _purchase_v_allowed(sum(target_ivs[i] == 31 for i in stat_indices), is_alpha):
             return
         for _copy in range(copies if material_copies is None else material_copies):
             sequence += 1
@@ -2883,7 +2967,7 @@ def _virtual_materials(
                 has_hidden_ability=need_hidden_ability,
             )
         if need_nature:
-            nature_shapes = base_shapes if is_alpha or purchase_tier is not None else [()]
+            nature_shapes = base_shapes if is_alpha or purchase_min or purchase_tier is not None else [()]
             for shape in nature_shapes:
                 add_material(
                     target_material_species,
@@ -2919,7 +3003,7 @@ def _virtual_materials(
                         role_suffix="egg-group-branch",
                     )
                 if need_nature:
-                    for shape in (base_shapes if is_alpha or purchase_tier is not None else [()]):
+                    for shape in (base_shapes if is_alpha or purchase_min or purchase_tier is not None else [()]):
                         add_material(
                             material_label,
                             gender,
@@ -2984,7 +3068,7 @@ def _virtual_materials(
                 material_copies=alpha_copies if is_alpha else None,
             )
         if need_nature:
-            for shape in (base_shapes if is_alpha or purchase_tier is not None else [()]):
+            for shape in (base_shapes if is_alpha or purchase_min or purchase_tier is not None else [()]):
                 add_material(
                     "百变怪", "N", (), shape, True,
                     material_copies=alpha_copies if is_alpha else None,
@@ -3110,7 +3194,7 @@ def _virtual_materials(
         # matching price. Keep their specifications available for price entry.
         bounded_steps = purchase_limit is not None and getattr(book, "planning_strategy", "") in {"steps", "inventory"}
         if purchase_tier is None and (getattr(book, "optimizing", False) or bounded_steps):
-            for tier in range(3 if is_alpha else 2, min(len(required_stats), (purchase_limit or 6) + sum(target_ivs[i] != 31 for i in required_stats)) + 1):
+            for tier in range(max(3 if is_alpha else 2, purchase_min + 1), min(len(required_stats), (purchase_limit or 6) + sum(target_ivs[i] != 31 for i in required_stats)) + 1):
                 prepared = _virtual_materials(
                     target_profile, target_ivs, need_nature, nature_label, is_alpha,
                     allow_ditto, existing_leaves, need_hidden_ability, target_moves,
@@ -3227,16 +3311,10 @@ def _direct_ditto_complements(
             if target_parent.used_ids & ditto.used_ids or target_parent.is_alpha != ditto.is_alpha:
                 continue
             for output_gender in desired_genders:
-                for brace_target in [None, *stats]:
-                    for brace_ditto in [None, *stats]:
-                        if brace_target is not None and brace_ditto == brace_target:
-                            continue
-                        everstone_target = bool(need_nature and target_parent.has_nature)
-                        everstone_ditto = bool(need_nature and not everstone_target and ditto.has_nature)
-                        if need_nature and not (everstone_target or everstone_ditto):
-                            continue
-                        selected_target_brace = None if everstone_target else brace_target
-                        selected_ditto_brace = None if everstone_ditto else brace_ditto
+                for everstone_target, everstone_ditto in _stone_choices(target_parent, ditto, required=need_nature):
+                    left = [None] if everstone_target else [None, *(i for i in stats if target_parent.mask & ~ditto.mask & (1 << i))]
+                    right = [None] if everstone_ditto else [None, *(i for i in stats if ditto.mask & ~target_parent.mask & (1 << i))]
+                    for selected_target_brace, selected_ditto_brace in product(left, right):
                         child = _forced_child(
                             target_parent,
                             ditto,
@@ -3334,15 +3412,18 @@ def _one_breed_market_goals(
     level = mask.bit_count()
     market = _virtual_materials(profile, ivs, need_nature, nature, alpha, allow_ditto,
                                 leaves, hidden, moves, egg_move_donors, purchase_tier=level - 1)
-    if need_nature:
-        market += _virtual_materials(profile, ivs, False, "", alpha, allow_ditto,
+    # When the configured floor equals the target V count, neither
+    # normal N-1 parent can be bought. Two matching parents still work.
+    full_tier = getattr(ACTIVE_BOOK.get(), "purchase_min_v", 0) == ivs.count(31) > 0
+    if need_nature or full_tier:
+        market += _virtual_materials(profile, ivs, full_tier and need_nature, nature, alpha, allow_ditto,
                                      leaves, hidden, moves, egg_move_donors, purchase_tier=level)
     pool = [state for state in leaves + market if state.is_alpha == alpha]
     indexed: dict[int, list[ChainState]] = {}
     seen: set[tuple[object, ...]] = set()
     for state in pool:
-        # Keep real identities. Only identical market copies can collapse:
-        # the two parent masks differ in every supported one-egg shortcut.
+        # Keep real identities; equivalent market copies have identical
+        # species, IVs, gender and nature role, so one of each is enough.
         key = (_material_usage_signature(state.used_ids), state.species, state.gender,
                state.mask, state.has_nature, state.has_hidden_ability, state.inherited_moves, cosmetic_signature(state))
         if key not in seen and _fits_exact_subproblem(state, state.mask):
@@ -3357,7 +3438,12 @@ def _one_breed_market_goals(
         [(mask & ~(1 << b), mask & ~(1 << a), a, b, False, False)
          for a, b in _ordered_stat_pairs(bits)]
     )
-    if moves and not need_nature:
+    if full_tier:
+        if need_nature:
+            specs += [(mask, mask, None, None, True, False), (mask, mask, None, None, False, True)]
+        else:
+            specs += [(mask, mask, None, None, False, False)]
+    if (moves or full_tier) and not need_nature:
         # A completed high-IV body may lack only its skills. Preserve its full
         # IV mask with one brace while importing from an N-1V skill parent;
         # do not force the user to rebuild the entire maternal pyramid.
@@ -3576,10 +3662,9 @@ def _nature_floor_parents(
     # Keep every group option: the first group may not overlap the saved body.
     groups = tuple(dict.fromkeys(lower_state.egg_groups)) or ("兼容",)
     for sequence, (mask, group) in enumerate(product(masks, groups), 1):
-        limit = getattr(ACTIVE_BOOK.get(), "purchase_max_v", None)
-        if limit is not None and max(2 if target_alpha else 0, mask.bit_count()) > limit:
-            continue
         ivs = [target_ivs[index] if mask & (1 << index) else None for index in range(6)]
+        if not _purchase_v_allowed(ivs.count(31), target_alpha):
+            continue
         monster = Monster(
             id=f"buy:nature-floor:{sequence}:{group}:{regular_gender}:{mask}",
             species=f"{group}组对性{gender_name(regular_gender)}",
@@ -3592,27 +3677,28 @@ def _nature_floor_parents(
             source="性格手最终保底",
             verified=True,
         )
-        candidates.append(
-            ChainState(
-                species=monster.species,
-                gender=regular_gender,
-                egg_groups=(group,),
-                mask=mask,
-                has_nature=True,
-                nature=target_nature,
-                is_alpha=target_alpha,
-                used_ids=frozenset({monster.id}),
-                generation=0,
-                breeds=0,
-                braces=0,
-                everstones=0,
-                purchases=1,
-                material_v=max(2 if target_alpha else 0, mask.bit_count()),
-                breeding_species=monster.species,
-                is_virtual=True,
-                leaf=monster,
+        if _special_purchase_allowed(monster):
+            candidates.append(
+                ChainState(
+                    species=monster.species,
+                    gender=regular_gender,
+                    egg_groups=(group,),
+                    mask=mask,
+                    has_nature=True,
+                    nature=target_nature,
+                    is_alpha=target_alpha,
+                    used_ids=frozenset({monster.id}),
+                    generation=0,
+                    breeds=0,
+                    braces=0,
+                    everstones=0,
+                    purchases=1,
+                    material_v=max(2 if target_alpha else 0, mask.bit_count()),
+                    breeding_species=monster.species,
+                    is_virtual=True,
+                    leaf=monster,
+                )
             )
-        )
         if allow_ditto:
             ditto = Monster(
                 id=f"buy:nature-floor:{sequence}:百变怪:N:{mask}",
@@ -3625,6 +3711,8 @@ def _nature_floor_parents(
                 source="性格手最终保底",
                 verified=True,
             )
+            if not _special_purchase_allowed(ditto):
+                continue
             candidates.append(
                 ChainState(
                     species="百变怪",
@@ -3660,6 +3748,7 @@ def _nature_floor_parents(
 def leaf_block_reason(
     monster: Monster, target_ivs: list[int | None], *, target_alpha: bool, allow_alpha_materials: bool,
     allow_ditto: bool, convert_maternal_with_ditto: bool,
+    min_inventory_v: int = 0, allow_lower_ditto: bool = False,
 ) -> str:
     """Why an inventory record cannot become a planning leaf ("" = usable)."""
     if not monster.planner_usable:
@@ -3675,6 +3764,11 @@ def leaf_block_reason(
         return "普通（头目目标不能用）" if target_alpha else "头目（未允许使用头目素材）"
     if is_ditto(monster.species) and not (allow_ditto or convert_maternal_with_ditto):
         return "百变怪（未启用百变怪）"
+    if monster.v_count < min_inventory_v and not (
+        allow_lower_ditto and convert_maternal_with_ditto and is_ditto(monster.species)
+        and monster.v_count == min_inventory_v - 1 and monster.v_count >= (2 if monster.is_alpha else 1)
+    ):
+        return f"低于库存最低 {min_inventory_v}V"
     return ""
 
 
@@ -3708,6 +3802,7 @@ def find_chain_candidates(
     convert_maternal_with_ditto: bool = False,
     preferred_material_ids: frozenset[str] = frozenset(),
     max_purchase_v: int | None = None,
+    min_inventory_v: int = 0, min_purchase_v: int = 0, allow_lower_ditto: bool = False,
 ) -> tuple[list[ChainCandidate], list[str]]:
     strategy = _normalize_strategy(strategy)
     book = ACTIVE_BOOK.get()
@@ -3715,6 +3810,14 @@ def find_chain_candidates(
         book.optimizing = strategy == "cost"
         if max_purchase_v is not None and (type(max_purchase_v) is not int or not 1 <= max_purchase_v <= 6):
             raise ValueError("补购最高 V 数须为 1 至 6。")
+        for name, value in (("库存", min_inventory_v), ("补购", min_purchase_v)):
+            if type(value) is not int or not 0 <= value <= 6:
+                raise ValueError(f"{name}最低 V 数须为 0 至 6，0 表示不限。")
+        if max_purchase_v is not None and min_purchase_v > max_purchase_v:
+            raise ValueError("补购最低 V 数不能高于补购最高 V 数。")
+        if type(allow_lower_ditto) is not bool:
+            raise ValueError("转母低一档开关须为布尔值。")
+        book.purchase_min_v = min_purchase_v
         book.purchase_max_v = max_purchase_v
         book.planning_strategy = strategy
     requested_species = species.strip()
@@ -3775,6 +3878,7 @@ def find_chain_candidates(
         if not leaf_block_reason(
             monster, target_ivs, target_alpha=target_alpha, allow_alpha_materials=allow_alpha_materials,
             allow_ditto=allow_ditto, convert_maternal_with_ditto=convert_maternal_with_ditto,
+            min_inventory_v=min_inventory_v, allow_lower_ditto=allow_lower_ditto,
         )
     ]
     # Particles exist only on owned specimens (market leaves carry none), so a
@@ -3825,6 +3929,7 @@ def find_chain_candidates(
         for monster in audit_inventory
     )
     all_leaf_states: list[ChainState] = []
+    conversion_only: list[ChainState] = []
     for index, monster in enumerate(confirmed_inventory):
         mask = 0
         for stat_index, required in enumerate(target_ivs):
@@ -3915,6 +4020,11 @@ def find_chain_candidates(
             costume_lineage=(monster.costume_lineage or leaf_id) if monster.is_costume else "",
             gender_species=gender_species if is_target_family else (),
         )
+        if monster.v_count < min_inventory_v:
+            # Reserved Dittos must never enter a regular donor / nature pool,
+            # even when general Ditto use or a preferred ID is enabled.
+            conversion_only.append(state)
+            continue
         all_leaf_states.append(state)
         if (
             preparable_moves and not is_target_family and not is_goal_form
@@ -4003,69 +4113,58 @@ def find_chain_candidates(
     )
     conversion_states: list[ChainState] = []
 
-    def virtual_conversion_dittos() -> list[ChainState]:
-        required_stats = [index for index in range(6) if target_mask & (1 << index)]
-        floor = 2 if target_alpha else 1
-        width = min(len(required_stats), floor)
-        shapes = list(combinations(required_stats, width)) if width else [()]
-        result: list[ChainState] = []
-        for sequence, shape in enumerate(shapes, 1):
-            if max_purchase_v is not None and max(floor, len(shape)) > max_purchase_v:
+    def virtual_conversion_dittos(males: list[ChainState]) -> list[ChainState]:
+        # Match each unmet male's actual shape. An unrelated owned Ditto is
+        # not a substitute for these specs. Do not buy a finished female.
+        shapes = set()
+        for male in males:
+            shapes.add(male.mask)
+            if allow_lower_ditto and _conversion_v(male) >= 2:
+                shapes.update(male.mask ^ (1 << i) for i in range(6)
+                              if target_ivs[i] == 31 and male.mask & (1 << i))
+        result = []
+        for mask in sorted(shapes, key=lambda m: (m.bit_count(), m)):
+            ivs = [target_ivs[i] if mask & (1 << i) else None for i in range(6)]
+            if ivs.count(31) < (2 if target_alpha else 1):
                 continue
-            mask = sum(1 << stat for stat in shape)
-            ivs = [target_ivs[index] if mask & (1 << index) else None for index in range(6)]
-            monster = Monster(
-                id=f"buy:mother-conversion:{sequence}:百变怪:N:{mask}",
-                species="百变怪",
-                gender="N",
-                ivs=ivs,
-                is_alpha=target_alpha,
-                account="待采购",
-                source="仅用于百变怪转换母体",
-                verified=True,
-            )
-            result.append(
-                ChainState(
-                    species="百变怪",
-                    gender="N",
-                    egg_groups=(),
-                    mask=mask,
-                    has_nature=False,
-                    nature="",
-                    is_alpha=target_alpha,
-                    used_ids=frozenset({monster.id}),
-                    generation=0,
-                    breeds=0,
-                    braces=0,
-                    everstones=0,
-                    purchases=1,
-                    material_v=max(floor, mask.bit_count()),
-                    breeding_species="百变怪",
-                    is_virtual=True,
-                    leaf=monster,
+            with_nature = requested_need_nature and nature_strategy_key == "chain"
+            for lock_nature in ((False, True) if with_nature else (False,)):
+                monster = Monster(
+                    id=f"buy:mother-conversion:{int(lock_nature)}:百变怪:N:{mask}",
+                    species="百变怪", gender="N", ivs=ivs, is_alpha=target_alpha,
+                    nature=(nature_label.strip() or nature_key) if lock_nature else "",
+                    account="待采购", source="仅用于百变怪转换母体", verified=True,
                 )
-            )
+                # A below-floor spec can be consumed only by the matching
+                # one-tier pair, never by a different, equal-tier male.
+                if not _special_purchase_allowed(monster, lower_ditto=allow_lower_ditto):
+                    continue
+                result.append(ChainState(
+                    species="百变怪", gender="N", egg_groups=(), mask=mask,
+                    has_nature=lock_nature, nature=monster.nature, is_alpha=target_alpha,
+                    used_ids=frozenset({monster.id}), generation=0, breeds=0, braces=0,
+                    everstones=0, purchases=1, material_v=mask.bit_count(),
+                    breeding_species="百变怪", is_virtual=True, leaf=monster,
+                ))
         return result
 
     if conversion_requested:
-        # Owned alpha Dittos may convert a normal target once the user allows
-        # alpha materials (the child stays normal); otherwise match the target.
-        ditto_sources = [
-            state
-            for state in all_leaf_states
-            if is_ditto(state.species)
-            and (state.is_alpha == target_alpha or (allow_alpha_materials and not target_alpha))
-        ]
-        if not ditto_sources:
-            ditto_sources = virtual_conversion_dittos()
-        conversion_states = _maternal_conversion_candidates(
-            actual_target_males, ditto_sources, target_profile, target_mask, strategy,
-            preserve_nature=requested_need_nature and nature_strategy_key == "chain",
-        )
-        if conversion_states:
-            if not allow_ditto:
-                all_leaf_states = [state for state in all_leaf_states if not is_ditto(state.species)]
-            all_leaf_states.extend(conversion_states)
+        ditto_sources = [s for s in all_leaf_states if is_ditto(s.species)] + conversion_only
+
+        def convert(males, sources):
+            return _maternal_conversion_candidates(
+                males, sources, target_profile, target_mask, strategy,
+                preserve_nature=requested_need_nature and nature_strategy_key == "chain",
+                allow_lower_ditto=allow_lower_ditto, min_inventory_v=min_inventory_v,
+                min_purchase_v=min_purchase_v,
+            )
+
+        conversion_states = convert(actual_target_males, ditto_sources)
+        covered = {s.action.parent_a.used_ids for s in conversion_states}
+        unmet = [s for s in actual_target_males if s.used_ids not in covered]
+        if unmet:
+            conversion_states.extend(convert(unmet, virtual_conversion_dittos(unmet)))
+        all_leaf_states.extend(conversion_states)
 
     if not allow_ditto:
         # Merely enabling the one-time conversion option must never leak raw
@@ -4074,7 +4173,7 @@ def find_chain_candidates(
 
     # Existing females and converted females compete on route cost. Presence
     # of a weak female must neither disable conversion nor force consumption.
-    conversion_required = bool(conversion_states) and not actual_target_females
+    conversion_required = any(not s.purchases for s in conversion_states) and not actual_target_females
 
     # If neither sex of the target line exists, buying a target female is the
     # only sensible way to establish species inheritance.  Steps-first may
@@ -4089,9 +4188,10 @@ def find_chain_candidates(
         and target_mask
     ):
         required_stats = [index for index in range(6) if target_mask & (1 << index)]
-        useful_tier = max(2 if target_alpha else 1, len(required_stats) - 1)
+        useful_tier = max(2 if target_alpha else 1, min_purchase_v, len(required_stats) - 1)
         useful_tier = min(len(required_stats), useful_tier)
-        useful_tier = min(useful_tier, max_purchase_v) if max_purchase_v is not None else useful_tier
+        if max_purchase_v is not None:
+            useful_tier = min(useful_tier, max_purchase_v + sum(target_ivs[i] != 31 for i in required_stats))
         female_material_species = target_profile.breeding_species_for_gender("F")
         for sequence, shape in enumerate(combinations(required_stats, useful_tier), 1):
             mask = sum(1 << stat for stat in shape)
@@ -4108,6 +4208,8 @@ def find_chain_candidates(
                 source="步骤优先直接采购目标母体",
                 verified=True,
             )
+            if (min_purchase_v and mask == target_mask) or not _special_purchase_allowed(monster):
+                continue
             all_leaf_states.append(
                 ChainState(
                     species=planning_species,
@@ -4287,9 +4389,14 @@ def find_chain_candidates(
             lower for lower in available_lower_plain_states
             if any(lower_can_merge_upper(lower, upper) for upper in available_upper_plain_states)
         ]
-    nature_floor_level = max(2 if target_alpha else 1, exact_target_count - 3)
-    upper_can_be_gambled = upper_level > nature_floor_level
-    lower_can_be_gambled = lower_level > nature_floor_level
+    # A random hand is saved and re-selected as inventory at the next
+    # checkpoint. Never manufacture one that the next search must exclude.
+    # Purchased nature holders used inside a single plan obey only the
+    # purchase range, not the inventory floor.
+    perfect_target_mask = sum(1 << i for i, value in enumerate(target_ivs) if value == 31)
+    nature_floor_level = max(2 if target_alpha else 1, exact_target_count - 3, min_purchase_v)
+    upper_can_be_gambled = upper_level > nature_floor_level and upper_level >= min_inventory_v
+    lower_can_be_gambled = lower_level > nature_floor_level and lower_level >= min_inventory_v
     nature_phase = ""
     nature_attempt_level = 0
     custom_goals: list[ChainState] | None = None
@@ -4301,14 +4408,16 @@ def find_chain_candidates(
     )
 
     if requested_need_nature and nature_strategy_key == "late":
-        if checkpoint_nature_states:
+        if checkpoint_nature_states or (female_full_bodies and (
+            min_purchase_v >= exact_target_count or min_inventory_v > upper_level
+        )):
             nature_phase = "finish"
             need_nature = True
         elif staged_supported and female_full_bodies:
             if available_upper_plain_states and available_lower_nature_states:
                 nature_phase = "promote"
                 need_nature = True
-            elif available_upper_plain_states:
+            elif available_upper_plain_states and upper_can_be_gambled:
                 if lower_can_be_gambled and not available_lower_plain_states:
                     nature_phase = "gamble_lower"
                     nature_attempt_level = lower_level
@@ -4361,6 +4470,8 @@ def find_chain_candidates(
         hand_leaves = [state for state in hand_leaves if not state.particles & common_body_particles]
 
     def remember_context(goal: ChainState, upper: ChainState | None = None) -> bool:
+        if (goal.mask & perfect_target_mask).bit_count() < min_inventory_v:
+            return False
         hand = upper or goal
         for body in female_full_bodies:
             if ACTIVE_COSMETICS.get().unique and body.particles & (goal.particles | (upper.particles if upper else frozenset())):
@@ -4518,6 +4629,8 @@ def find_chain_candidates(
                 convert_maternal_with_ditto=convert_maternal_with_ditto,
                 preferred_material_ids=available_preferred_material_ids - sire.used_ids,
                 max_purchase_v=max_purchase_v, cost_pricing=book,
+                min_inventory_v=min_inventory_v, min_purchase_v=min_purchase_v,
+                allow_lower_ditto=allow_lower_ditto,
             )
             for mother in mothers:
                 reserved_goals.extend(finish_from_nature_upper(sire, mother.root))
@@ -4570,7 +4683,7 @@ def find_chain_candidates(
                     for upper_plain in available_upper_plain_states:
                         for body in female_full_bodies:
                             custom_goals.extend(finish_from_lower_nature(nature_lower, upper_plain, body))
-        elif available_upper_plain_states:
+        elif available_upper_plain_states and upper_can_be_gambled:
             # The next lower tier is already the minimum useful tier (notably
             # 4V alpha -> 3V male -> 2V floor). Buy a desired-nature female or
             # Ditto at that floor and promote directly to the saved upper hand.
@@ -4581,7 +4694,7 @@ def find_chain_candidates(
                     upper_plain,
                     target_ivs,
                     nature_label.strip() or nature_key,
-                    nature_floor_level,
+                    upper_level - 1,
                     allow_ditto,
                     target_alpha,
                     strategy,
@@ -4637,7 +4750,7 @@ def find_chain_candidates(
                     body,
                     target_ivs,
                     nature_label.strip() or nature_key,
-                    nature_floor_level,
+                    upper_level,
                     allow_ditto,
                     target_alpha,
                     strategy,
@@ -4900,7 +5013,8 @@ def find_chain_candidates(
         not state.is_virtual and normalize_text(state.species) == target_profile.species_key
         and state.mask == target_mask for state in all_leaf_states
     )
-    if (strategy in {"steps", "cost"} or has_skill_body) and stage_requires_final_features and not existing_goals and custom_goals is None:
+    full_tier = min_purchase_v == target_ivs.count(31) > 0
+    if (strategy in {"steps", "cost"} or has_skill_body or full_tier) and stage_requires_final_features and not existing_goals and custom_goals is None:
         goals.extend(_one_breed_market_goals(
             all_leaf_states, target_profile, target_ivs, target_mask, search_target_gender,
             target_alpha, allow_ditto, need_nature, nature_label.strip() or nature_key,
@@ -4917,6 +5031,11 @@ def find_chain_candidates(
             required_moves,
             need_hidden_ability,
         ))
+    if full_tier:
+        # The floor is not permission to skip the egg and buy a finished
+        # target. Preserve the existing explicit-quote shortcut.
+        goals = [goal for goal in goals if not goal.is_virtual
+                 or (book and book.remember(goal)["key"] in book.prices)]
     goals = feature_goals([goal for goal in goals if goal.is_alpha == target_alpha])
 
     def preferred_material_penalty(state: ChainState) -> int:

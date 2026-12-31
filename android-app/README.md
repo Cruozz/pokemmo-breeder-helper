@@ -1,6 +1,6 @@
 # Android 开发与验证
 
-原生 Kotlin / Jetpack Compose + Chaquopy Python 3.12。应用 0.10.11（versionCode 29），共享规则 0.2.43；applicationId 保持 com.example.pokemmobreederhelper。
+原生 Kotlin / Jetpack Compose + Chaquopy Python 3.12。应用 0.10.15（versionCode 33），共享规则 0.2.43；applicationId 保持 com.example.pokemmobreederhelper。
 
 ## 环境
 
@@ -41,7 +41,7 @@ planner-modules.txt 是共享模块清单；Gradle 同步清单与根目录 data
 
 Python 的执行字段如果需要保存或回传，必须同时进入 data/Models.kt。特别保留 preparations、maternal_nature_min_ivs、candidate_snapshot 和 planning_options。更新规则版本后，旧规则路线可查看但不能直接核销。
 
-公开行情只作采购可用性和价格参考，缺数据时不推荐未经核验的采购。规划请求中的库存与账号留在本机。成本缺价标为待报价；不同性别比例的费用不能用普通费用覆盖。
+规划默认不依赖宝可梦实时挂牌行情，库存不足时按补购最高 V 数和孵蛋约束生成待采购步骤；成本缺价标为待报价，规划请求中的库存与账号留在本机，不同性别比例的费用不能用普通费用覆盖。
 
 ## 媒体采集
 

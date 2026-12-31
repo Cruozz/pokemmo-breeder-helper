@@ -1,0 +1,807 @@
+{
+  "phase": {
+    "id": "s1",
+    "order": 5,
+    "region": "sinnoh",
+    "title": "神奥 1—5",
+    "npc": "NPC ×33",
+    "cap": "20 → 43",
+    "kicker": "五馆与银河队",
+    "summary": "本段从双叶镇 → 201号路开始，推进至帷幕道馆 → 野原市。",
+    "route": [
+      {
+        "name": "双叶镇",
+        "x": 31.5,
+        "y": 95.5,
+        "guideIndices": [0],
+        "summary": "先去对手家二楼，再向上走 201 号路领取初始伙伴并完成对手战，回家，去201路左边心齐湖完成剧情，接着201路往右到真砂镇。"
+      },
+      {
+        "name": "真砂镇",
+        "x": 18.5,
+        "y": 87.5,
+        "guideIndices": [1],
+        "summary": "推进剧情，再回家与妈妈对话后出发，一路走到祝庆市。"
+      },
+      {
+        "name": "祝庆市",
+        "x": 17,
+        "y": 77,
+        "guideIndices": [2, 3],
+        "summary": "先去小屋找对手后，出门找三个小丑换手表，往右203 号路对战，通过黑金关口进入黑金市。"
+      },
+      {
+        "name": "黑金市",
+        "x": 29,
+        "y": 77,
+        "guideIndices": [2, 3],
+        "summary": "先去城市右下角找到馆主，然后挑战黑金道馆后回祝庆市，沿 204 号路、荒芜小道到苑之镇。"
+      },
+      {
+        "name": "苑之镇",
+        "x": 18.5,
+        "y": 60.5,
+        "guideIndices": [3, 4],
+        "summary": "往右走与小女孩对话，然后去花田，剧情后回发电厂，再沿 205 号路向上进森林，出森林到百代。"
+      },
+      {
+        "name": "百代市",
+        "x": 33,
+        "y": 46,
+        "guideIndices": [4, 5],
+        "summary": "先去雕塑处推进剧情，再挑战百代道馆，居合斩到上面完成剧情，走带红色框框的楼梯到三楼后对战，获得自行车券，出去获得蛋以及自行车，往下206路得到学习装置，一路往下，走207路，进出山洞，208路往右到家缘市。"
+      },
+      {
+        "name": "家缘市",
+        "x": 49.5,
+        "y": 68,
+        "guideIndices": [6, 7],
+        "summary": "在家缘触发剧情后寻找馆主，挑战道馆，城市右下，209路，到达随意镇，往上210路，右转215路，来到帷幕市。"
+      },
+      {
+        "name": "帷幕市",
+        "x": 72,
+        "y": 56,
+        "guideIndices": [7, 8],
+        "summary": "直接挑战道馆，打完到左上仓库完成对战并领取飞翔，经 214、213 号路到野原。"
+      },
+      {
+        "name": "野原市",
+        "x": 62,
+        "y": 85.5,
+        "guideIndices": [8],
+        "summary": "直接打道馆，飞回关都。"
+      }
+    ],
+    "steps": [
+      ["双叶镇", "先去对手家二楼，再向上走 201 号路领取初始伙伴并完成对手战，回家，去201路左边心齐湖完成剧情，接着201路往右到真砂镇。", "对应执行步骤"],
+      ["真砂镇", "推进剧情，再回家与妈妈对话后出发，一路走到祝庆市。", "对应执行步骤"],
+      ["祝庆市", "先去小屋找对手后，出门找三个小丑换手表，往右203 号路对战，通过黑金关口进入黑金市。", "对应执行步骤"],
+      ["黑金市", "先去城市右下角找到馆主，然后挑战黑金道馆后回祝庆市，沿 204 号路、荒芜小道到苑之镇。", "对应执行步骤"],
+      ["苑之镇", "往右走与小女孩对话，然后去花田，剧情后回发电厂，再沿 205 号路向上进森林，出森林到百代。", "对应执行步骤"],
+      [
+        "百代市",
+        "先去雕塑处推进剧情，再挑战百代道馆，居合斩到上面完成剧情，走带红色框框的楼梯到三楼后对战，获得自行车券，出去获得蛋以及自行车，往下206路得到学习装置，一路往下，走207路，进出山洞，208路往右到家缘市。",
+        "对应执行步骤"
+      ],
+      ["家缘市", "在家缘触发剧情后寻找馆主，挑战道馆，城市右下，209路，到达随意镇，往上210路，右转215路，来到帷幕市。", "对应执行步骤"],
+      ["帷幕市", "直接挑战道馆，打完到左上仓库完成对战并领取飞翔，经 214、213 号路到野原。", "对应执行步骤"],
+      ["野原市", "直接打道馆，飞回关都。", "对应执行步骤"]
+    ],
+    "focus": "到新城镇先进入 PC 留下飞点；优先完成银河队剧情和道馆。"
+  },
+  "routePlans": {
+    "start": "双叶镇开局，进入神奥各城市时记录返回点。",
+    "finish": "野原第五馆完成；帷幕仓库的飞翔已领取。",
+    "arrival": "回关东后前往华蓝市，开始岩山隧道线。",
+    "requirements": ["居合斩（百代剧情）", "飞翔（帷幕仓库）"],
+    "reminders": ["家缘、帷幕、野原分别是本攻略神奥的第三、四、五馆。"],
+    "sources": []
+  },
+  "detailGuides": [
+    {
+      "id": "s1-original-0",
+      "baseIndex": 0,
+      "place": "双叶镇 → 201号路",
+      "action": "先去对手家二楼，再向上走 201 号路领取初始伙伴并完成对手战。回家后去心齐湖触发剧情。",
+      "npc": "神奥 NPC 1",
+      "gain": "神奥开局",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image179.webp",
+            "kind": "对手家门前",
+            "caption": "",
+            "visualId": "s1-original-0-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image180.webp",
+            "kind": "201 号路领取初始伙伴",
+            "caption": "",
+            "visualId": "s1-original-0-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image181.webp",
+            "kind": "心齐湖剧情",
+            "caption": "",
+            "visualId": "s1-original-0-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s1-original-0-media-shot-0", "s1-original-0-media-shot-1", "s1-original-0-media-shot-2"]
+      }
+    },
+    {
+      "id": "s1-original-1",
+      "baseIndex": 1,
+      "place": "真砂镇 → 202号路→祝庆市",
+      "action": "前往真砂镇推进剧情，再回家与妈妈对话后出发，直到祝庆市。",
+      "npc": "神奥 NPC 4",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image182.webp",
+            "kind": "真砂镇",
+            "caption": "",
+            "visualId": "s1-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image183.webp",
+            "kind": "回家找妈妈",
+            "caption": "",
+            "visualId": "s1-original-1-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image184.webp",
+            "kind": "202 号路",
+            "caption": "",
+            "visualId": "s1-original-1-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s1-original-1-media-shot-0", "s1-original-1-media-shot-1", "s1-original-1-media-shot-2"]
+      }
+    },
+    {
+      "id": "s1-original-2",
+      "baseIndex": 2,
+      "place": "祝庆市 → 黑金市",
+      "action": "先去学校完成剧情，出门找三个小丑换手表，往右走203 号路对战，通过黑金关口进入黑金市。先去城市右下和馆主对话，再挑战道馆。",
+      "npc": "神奥 NPC 5—6",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image185.webp",
+            "kind": "祝庆学校",
+            "caption": "",
+            "visualId": "s1-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image186.webp",
+            "kind": "小丑对话",
+            "caption": "",
+            "visualId": "s1-original-2-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image188.webp",
+            "kind": "203 号路出口",
+            "caption": "",
+            "visualId": "s1-original-2-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "jubilife-city-pt",
+            "title": "祝庆市",
+            "visualId": "s1-original-2-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1056,
+              "height": 798,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.6218890253523562,
+                  "y": 0.5970774111745996,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.8073873931943928,
+                  "y": 0.5098424143134554,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.5666993908806036,
+                  "y": 0.2745110324418365,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 4,
+                  "x": 0.2570244484036862,
+                  "y": 0.28465459713339164,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 5,
+                  "x": 0.9668239834844038,
+                  "y": 0.3698608129534707,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "oreburgh-city-dppt",
+            "title": "黑金市",
+            "visualId": "s1-original-2-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1024,
+              "height": 832,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.7353241627857657,
+                  "y": 0.9293449753452034,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.4130667851466102,
+                  "y": 0.261757942034698,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.050926040720540855,
+                  "y": 0.22837855741262064,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "s1-original-2-media-map-0",
+          "s1-original-2-media-shot-0",
+          "s1-original-2-media-shot-1",
+          "s1-original-2-media-map-1",
+          "s1-original-2-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "s1-original-3",
+      "baseIndex": 3,
+      "place": "黑金道馆 → 发电厂",
+      "action": "挑战黑金道馆后回祝庆，沿 204 号路、荒芜小道到苑之镇。沿 205 号路前往发电厂，再回苑之花田。",
+      "npc": "神奥 NPC 7—11",
+      "gain": "黑金道馆；发电厂剧情",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image190.webp",
+            "kind": "祝庆双打剧情",
+            "caption": "",
+            "visualId": "s1-original-3-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image191.webp",
+            "kind": "苑之镇入口",
+            "caption": "",
+            "visualId": "s1-original-3-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image192.webp",
+            "kind": "发电厂门前事件",
+            "caption": "",
+            "visualId": "s1-original-3-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "oreburgh-gym-dppt",
+            "title": "黑金道馆",
+            "visualId": "s1-original-3-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 260,
+              "height": 418,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.4573838104195091, 0.8979565981863453], [0.2711354430212073, 0.8920660271801015], [0.28376241505834976, 0.7055285981006557], [0.7193943279509358, 0.7094556893815678], [0.7193943279509358, 0.48364734749300065], [0.7193943279509358, 0.39921455537776784], [0.4479135813916522, 0.39725100973731176], [0.4573838104195091, 0.25391178249327256]]
+                },
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.7225510709602215, 0.48364734749300065], [0.4668541454174559, 0.4915015300548249], [0.4416000953730809, 0.39136037281594355]]
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 23,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "s1-original-3-media-map-0",
+          "s1-original-3-media-shot-0",
+          "s1-original-3-media-shot-1",
+          "s1-original-3-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "s1-original-4",
+      "baseIndex": 4,
+      "place": "苑之花田 → 百代市",
+      "action": "花田剧情后回发电厂，再沿 205 号路向上进出森林后到百代。",
+      "npc": "神奥 NPC 12—13",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image193.webp",
+            "kind": "苑之花田入口",
+            "caption": "",
+            "visualId": "s1-original-4-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image194.webp",
+            "kind": "发电厂内剧情",
+            "caption": "",
+            "visualId": "s1-original-4-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image196.webp",
+            "kind": "百代森林结伴",
+            "caption": "",
+            "visualId": "s1-original-4-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s1-original-4-media-shot-0", "s1-original-4-media-shot-1", "s1-original-4-media-shot-2"]
+      }
+    },
+    {
+      "id": "s1-original-5",
+      "baseIndex": 5,
+      "place": "百代道馆 → 仓库",
+      "action": "先去雕塑处推进剧情，再挑战百代道馆。准备居合斩进入银河队大楼，沿楼梯到顶层完成事件，后出大楼，领取蛋与自行车。",
+      "npc": "神奥 NPC 17—18",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image198.webp",
+            "kind": "雕塑前剧情",
+            "caption": "",
+            "visualId": "s1-original-5-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image200.webp",
+            "kind": "银河大楼(注意红色框框楼梯)",
+            "caption": "",
+            "visualId": "s1-original-5-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image201.webp",
+            "kind": "红色框框",
+            "caption": "",
+            "visualId": "s1-original-5-media-shot-2",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image203.webp",
+            "kind": "研究员，获得学习装置。",
+            "caption": "",
+            "visualId": "s1-original-5-media-shot-3",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "eterna-gym-pt",
+            "title": "百代道馆",
+            "visualId": "s1-original-5-media-map-0",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 14,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "id": "galactic-eterna-building-pt",
+            "title": "百代银河队大楼",
+            "visualId": "s1-original-5-media-map-1",
+            "description": ""
+          }
+        ],
+        "visualOrder": [
+          "s1-original-5-media-shot-0",
+          "s1-original-5-media-map-0",
+          "s1-original-5-media-map-1",
+          "s1-original-5-media-shot-1",
+          "s1-original-5-media-shot-2",
+          "s1-original-5-media-shot-3"
+        ]
+      }
+    },
+    {
+      "id": "s1-original-6",
+      "baseIndex": 6,
+      "place": "206/207/208号路 → 家缘市",
+      "action": "206 号路拿学习装置；207 号，进山洞后从 208 号路向右到家缘。",
+      "npc": "神奥 NPC 19",
+      "gain": "学习装置；",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image204.webp",
+            "kind": "自行车道出口",
+            "caption": "",
+            "visualId": "s1-original-6-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image205.webp",
+            "kind": "207 号路交互",
+            "caption": "",
+            "visualId": "s1-original-6-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image208.webp",
+            "kind": "家缘大厅",
+            "caption": "",
+            "visualId": "s1-original-6-media-shot-2",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image209.webp",
+            "kind": "家缘馆主",
+            "caption": "",
+            "visualId": "s1-original-6-media-shot-3",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "hearthome-city-pt",
+            "title": "家缘市",
+            "visualId": "s1-original-6-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1031,
+              "height": 788,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.49158024051879107,
+                  "y": 0.311530376753269,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.8012551829957085,
+                  "y": 0.4098159899989617,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.8763743848208023,
+                  "y": 0.8631334800055321,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 80,
+                "y": 39,
+                "label": "家缘道馆",
+                "kind": "goal",
+                "detail": "家缘道馆",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 27,
+                "y": 39,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 50,
+                "y": 85,
+                "label": "城市南侧出口",
+                "kind": "exit",
+                "detail": "城市南侧出口",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "s1-original-6-media-shot-0",
+          "s1-original-6-media-shot-1",
+          "s1-original-6-media-map-0",
+          "s1-original-6-media-shot-2",
+          "s1-original-6-media-shot-3"
+        ]
+      }
+    },
+    {
+      "id": "s1-original-7",
+      "baseIndex": 7,
+      "place": "家缘 → 帷幕市",
+      "action": "在家缘触发剧情后寻找馆主，按地板标记选择对应门并完成道馆。城市右下完成对手战，再经 209、210、215 号路到帷幕。",
+      "npc": "神奥 NPC 20—24",
+      "gain": "家缘道馆完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image211.webp",
+            "kind": "出家缘对手战",
+            "caption": "",
+            "visualId": "s1-original-7-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "veilstone-city-pt",
+            "title": "帷幕市",
+            "visualId": "s1-original-7-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1024,
+              "height": 840,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.19640115354361617,
+                  "y": 0.5955515246030548,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.3494148650466541,
+                  "y": 0.3442245949474969,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.7359758488801955,
+                  "y": 0.9195274821391967,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 19.5,
+                "y": 55,
+                "label": "帷幕道馆",
+                "kind": "goal",
+                "detail": "帷幕道馆",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 71,
+                "y": 55,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["s1-original-7-media-shot-0", "s1-original-7-media-map-1"]
+      }
+    },
+    {
+      "id": "s1-original-8",
+      "baseIndex": 8,
+      "place": "帷幕道馆 → 野原市",
+      "action": "挑战帷幕道馆，到左上仓库完成对战并领取飞翔；经 214、213 号路到野原，直接挑战道馆，飞回关都。",
+      "npc": "神奥 NPC 25—28、馆主 NPC 33",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image214.webp",
+            "kind": "帷幕道馆前剧情",
+            "caption": "",
+            "visualId": "s1-original-8-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image215.webp",
+            "kind": "道馆后银河队事件",
+            "caption": "",
+            "visualId": "s1-original-8-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image216.webp",
+            "kind": "通往野原的道路",
+            "caption": "",
+            "visualId": "s1-original-8-media-shot-2",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image218.webp",
+            "kind": "野原道馆前对手战",
+            "caption": "",
+            "visualId": "s1-original-8-media-shot-3",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "veilstone-gym-pt",
+            "title": "道馆",
+            "visualId": "s1-original-8-media-map-0",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 47,
+                "y": 15,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "s1-original-8-media-shot-0",
+          "s1-original-8-media-shot-1",
+          "s1-original-8-media-shot-2",
+          "s1-original-8-media-shot-3",
+          "s1-original-8-media-map-0"
+        ]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image178.webp",
+    "assets/docx/image179.webp",
+    "assets/docx/image180.webp",
+    "assets/docx/image181.webp",
+    "assets/docx/image182.webp",
+    "assets/docx/image183.webp",
+    "assets/docx/image184.webp",
+    "assets/docx/image185.webp",
+    "assets/docx/image186.webp",
+    "assets/docx/image187.webp",
+    "assets/docx/image188.webp",
+    "assets/docx/image189.webp",
+    "assets/docx/image190.webp",
+    "assets/docx/image191.webp",
+    "assets/docx/image192.webp",
+    "assets/docx/image193.webp",
+    "assets/docx/image194.webp",
+    "assets/docx/image195.webp",
+    "assets/docx/image196.webp",
+    "assets/docx/image197.webp",
+    "assets/docx/image198.webp",
+    "assets/docx/image199.webp",
+    "assets/docx/image200.webp",
+    "assets/docx/image201.webp",
+    "assets/docx/image202.webp",
+    "assets/docx/image203.webp",
+    "assets/docx/image204.webp",
+    "assets/docx/image205.webp",
+    "assets/docx/image206.webp",
+    "assets/docx/image207.webp",
+    "assets/docx/image208.webp",
+    "assets/docx/image209.webp",
+    "assets/docx/image210.webp",
+    "assets/docx/image211.webp",
+    "assets/docx/image212.webp",
+    "assets/docx/image213.webp",
+    "assets/docx/image214.webp",
+    "assets/docx/image215.webp",
+    "assets/docx/image216.webp",
+    "assets/docx/image217.webp",
+    "assets/docx/image218.webp"
+  ]
+}

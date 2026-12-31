@@ -311,6 +311,9 @@ def generate_plan(inventory_json: str, request_json: str) -> str:
             frozenset(request.get("preferred_material_ids") or ()),
             cost_pricing=pricing,
             max_purchase_v=purchase_limit,
+            min_inventory_v=request.get("min_inventory_v", 0),
+            min_purchase_v=request.get("min_purchase_v", 0),
+            allow_lower_ditto=request.get("allow_lower_ditto", False),
             cosmetic_options={key: request.get(key) for key in ("particle_mode", "target_particles", "target_costume", "costume_lineage") if key in request},
         )
         if not candidates:

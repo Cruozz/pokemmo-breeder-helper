@@ -11,10 +11,34 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.pokemmobreederhelper.data.SkillPreparation
 
+@Composable
+private fun VFloor(label: String, value: Int, enabled: Boolean, select: (Int) -> Unit, modifier: Modifier) {
+  var open by remember { mutableStateOf(false) }
+  fun title(v: Int) = if (v == 0) "不限" else "${v}V"
+  Box(modifier) {
+    OutlinedButton(
+      onClick = { open = true }, enabled = enabled,
+      modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+      contentPadding = PaddingValues(horizontal = 6.dp, vertical = 8.dp),
+    ) { Text("$label ${title(value)} ▾") }
+    DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+      (0..6).forEach { v ->
+        DropdownMenuItem(text = { Text(title(v)) }, onClick = { open = false; select(v) })
+      }
+    }
+  }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun PlanningCosts(state: MainScreenUiState, viewModel: MainScreenViewModel) {
   var expanded by rememberSaveable { mutableStateOf(false) }
+  Text("素材最低 V 数", fontWeight = FontWeight.SemiBold)
+  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    VFloor("库存", state.minInventoryV, !state.isPlanning, viewModel::setMinInventoryV, Modifier.weight(1f))
+    VFloor("补购", state.minPurchaseV, !state.isPlanning, viewModel::setMinPurchaseV, Modifier.weight(1f))
+  }
+  Text("只数个体值为 31 的项。库存和补购分别设置。", style = MaterialTheme.typography.bodySmall)
   Text("补购最高 V 数", fontWeight = FontWeight.SemiBold)
   FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
     FilterChip(selected = state.maxPurchaseV == null, onClick = { viewModel.setMaxPurchaseV(null) },
@@ -24,7 +48,9 @@ internal fun PlanningCosts(state: MainScreenUiState, viewModel: MainScreenViewMo
         enabled = !state.isPlanning, label = { Text("${limit}V") }, modifier = Modifier.heightIn(min = 48.dp))
     }
   }
-  Text("只限制补购；已有高 V 库存可正常使用。", style = MaterialTheme.typography.bodySmall)
+  if (state.maxPurchaseV != null && state.minPurchaseV > state.maxPurchaseV) {
+    Text("补购最低 V 数不能高于最高 V 数。请调高上限，或选自动。", color = MaterialTheme.colorScheme.error)
+  }
   TextButton(onClick = { expanded = !expanded }, modifier = Modifier.heightIn(min = 48.dp)) {
     Text(if (expanded) "收起费用设置" else "费用设置")
   }
@@ -32,7 +58,7 @@ internal fun PlanningCosts(state: MainScreenUiState, viewModel: MainScreenViewMo
     PriceInput("护腕单价", state.bracePrice, false, !state.isPlanning, viewModel::setBracePrice)
     PriceInput("指定性别费用", state.genderPrice, false, !state.isPlanning, viewModel::setGenderPrice)
     PriceInput("不变之石单价", state.everstonePrice, true, !state.isPlanning, viewModel::setEverstonePrice)
-    Text("默认只比较新增支出。采购先核验公开挂牌；缺价显示待报价。特殊性别比例需单独报价。",
+    Text("默认只比较新增支出。缺价显示待报价。特殊性别比例需单独报价。",
       style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
   }
 }

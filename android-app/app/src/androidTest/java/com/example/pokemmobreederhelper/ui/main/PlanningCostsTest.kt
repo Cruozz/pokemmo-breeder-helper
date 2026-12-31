@@ -33,17 +33,28 @@ class PlanningCostsTest {
     rule.onNodeWithText("省钱规划").performScrollTo().performClick()
     rule.onNodeWithText("自动 3V").performScrollTo().assertIsDisplayed()
     rule.onNodeWithText("2V", substring = false).performScrollTo().performClick()
+    rule.onNodeWithText("库存 不限", substring = true).performScrollTo().performClick()
+    rule.onNode(hasText("3V") and hasAnyAncestor(isPopup())).performClick()
+    rule.onNodeWithText("补购 不限", substring = true).performScrollTo().performClick()
+    rule.onNode(hasText("1V") and hasAnyAncestor(isPopup())).performClick()
+    rule.runOnUiThread { vm.setDittoMode(false, true); vm.setAllowLowerDitto(true) }
     rule.onNodeWithText("费用设置").performScrollTo().performClick()
     rule.onNodeWithText("不变之石单价").performScrollTo().performTextReplacement("8500")
     rule.runOnUiThread { vm.clearPlanning() }
     val target = InventoryRepository(app).loadTarget()!!
     assertEquals("cost", target.strategy)
     assertEquals(2, target.maxPurchaseV)
+    assertEquals(3, target.minInventoryV)
+    assertEquals(1, target.minPurchaseV)
+    assertTrue(target.allowLowerDitto)
     assertEquals(8500L, target.costPricing.everstone)
-    assertTrue(target.costPricing.requireMarketAvailability)
+    assertFalse(target.costPricing.requireMarketAvailability)
     rule.runOnUiThread {
       val restored = MainScreenViewModel(app).uiState.value
       assertEquals("8500", restored.everstonePrice)
+      assertEquals(3, restored.minInventoryV)
+      assertEquals(1, restored.minPurchaseV)
+      assertTrue(restored.allowLowerDitto)
       assertEquals(2, restored.maxPurchaseV)
     }
   }

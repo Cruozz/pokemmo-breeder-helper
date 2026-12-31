@@ -1,0 +1,338 @@
+{
+  "phase": {
+    "id": "k2",
+    "order": 6,
+    "region": "kanto",
+    "title": "关东 4",
+    "npc": "NPC ×40",
+    "cap": "37 → 46",
+    "kicker": "开始轮换打馆",
+    "summary": "本段从华蓝市 → 9号路开始，推进至彩虹道馆。",
+    "route": [
+      {
+        "name": "华蓝市",
+        "x": 64.6,
+        "y": 30.5,
+        "guideIndices": [0],
+        "summary": "回华蓝，带居合斩与闪光，沿 9 号路向右到 10 号路，准备进入岩山隧道，出山洞到紫苑。"
+      },
+      {
+        "name": "岩山隧道",
+        "x": 81.5,
+        "y": 30.5,
+        "guideIndices": [1],
+        "summary": "处理 NPC 28—36。"
+      },
+      {
+        "name": "紫苑镇",
+        "x": 81.5,
+        "y": 47.3,
+        "guideIndices": [2],
+        "summary": "向左走 8 号路，进入地下道，到彩虹市。"
+      },
+      {
+        "name": "彩虹市",
+        "x": 52.1,
+        "y": 47.3,
+        "guideIndices": [2, 3],
+        "summary": "拿茶，后挑战道馆，直接飞城都。"
+      }
+    ],
+    "steps": [
+      ["华蓝市", "回华蓝，带居合斩与闪光，沿 9 号路向右到 10 号路，准备进入岩山隧道，出山洞到紫苑。", "对应执行步骤"],
+      ["岩山隧道", "处理 NPC 28—36。", "对应执行步骤"],
+      ["紫苑镇", "向左走 8 号路，进入地下道，到彩虹市。", "对应执行步骤"],
+      ["彩虹市", "拿茶，后挑战道馆，直接飞城都。", "对应执行步骤"]
+    ],
+    "focus": "岩山隧道按楼梯编号切换分层图；到彩虹先拿茶，再挑战道馆。"
+  },
+  "routePlans": {
+    "start": "从枯叶返回华蓝，沿 9、10 号路出发。",
+    "finish": "穿过岩山隧道，取得茶，完成彩虹第四馆。",
+    "arrival": "回城都浅葱市，进入灯塔取药线。",
+    "requirements": ["居合斩", "闪光（黑暗洞穴照明）"],
+    "reminders": ["岩山隧道使用下方 1F／B1F 分层图；总览图不表示洞内通路。"],
+    "sources": []
+  },
+  "detailGuides": [
+    {
+      "id": "k2-original-0",
+      "baseIndex": 0,
+      "place": "华蓝市 → 9号路",
+      "action": "回华蓝，带上居合斩、闪光，沿 9 号路向右到 10 号路，准备进入岩山隧道。",
+      "npc": "关东 NPC 26—27",
+      "gain": "居合斩；闪光",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image220.webp",
+            "kind": "华蓝市出发",
+            "caption": "",
+            "visualId": "k2-original-0-media-shot-0",
+            "annotation": {
+              "version": 1,
+              "width": 684,
+              "height": 463,
+              "elements": []
+            },
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image221.webp",
+            "kind": "9 号路居合斩通路",
+            "caption": "",
+            "visualId": "k2-original-0-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "cerulean-city-frlg",
+            "title": "华蓝市",
+            "visualId": "k2-original-0-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 768,
+              "height": 640,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.5548141201029035,
+                  "y": 0.8527688447212501,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.9671473846668982,
+                  "y": 0.4718514793207523,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "kanto-route-9-frlg",
+            "title": "9号路",
+            "visualId": "k2-original-0-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1152,
+              "height": 320,
+              "elements": []
+            }
+          }
+        ],
+        "visualOrder": [
+          "k2-original-0-media-map-0",
+          "k2-original-0-media-shot-0",
+          "k2-original-0-media-shot-1",
+          "k2-original-0-media-map-1"
+        ]
+      }
+    },
+    {
+      "id": "k2-original-1",
+      "baseIndex": 1,
+      "place": "10号路 → 岩山隧道",
+      "action": "进入岩山隧道使用闪光，按分层路线图通过主路，处理 NPC 28—36。",
+      "npc": "关东 NPC 28—36",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image222.webp",
+            "kind": "10 号路 PC",
+            "caption": "",
+            "visualId": "k2-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image223.webp",
+            "kind": "岩山隧道内部",
+            "caption": "",
+            "visualId": "k2-original-1-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "community-k2-0",
+            "title": "岩山隧道 · 1F",
+            "visualId": "k2-original-1-media-map-0",
+            "description": "START 为入口，END 为出口。"
+          },
+          {
+            "id": "community-k2-1",
+            "title": "岩山隧道 · B1F",
+            "visualId": "k2-original-1-media-map-1",
+            "description": ""
+          },
+          {
+            "id": "rock-tunnel-1f-frlg",
+            "title": "岩山隧道1F",
+            "visualId": "k2-original-1-media-map-2",
+            "description": ""
+          },
+          {
+            "id": "rock-tunnel-b1f-frlg",
+            "title": "岩山隧道B1F",
+            "visualId": "k2-original-1-media-map-3",
+            "description": ""
+          }
+        ],
+        "visualOrder": [
+          "k2-original-1-media-shot-0",
+          "k2-original-1-media-shot-1",
+          "k2-original-1-media-map-0",
+          "k2-original-1-media-map-1",
+          "k2-original-1-media-map-2",
+          "k2-original-1-media-map-3"
+        ]
+      }
+    },
+    {
+      "id": "k2-original-2",
+      "baseIndex": 2,
+      "place": "紫苑镇 → 彩虹市",
+      "action": "出山洞到紫苑，向左走 8 号路打 NPC 后进入地下道。到彩虹市房屋拿茶。",
+      "npc": "关东 NPC 37",
+      "gain": "茶；彩虹市飞点",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image224.webp",
+            "kind": "地下道",
+            "caption": "",
+            "visualId": "k2-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image225.webp",
+            "kind": "拿茶",
+            "caption": "",
+            "visualId": "k2-original-2-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image226.webp",
+            "kind": "取得茶",
+            "caption": "",
+            "visualId": "k2-original-2-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "celadon-city-frlg",
+            "title": "彩虹市",
+            "visualId": "k2-original-2-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 960,
+              "height": 640,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.50691068882058,
+                  "y": 0.3249613924277823,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.1926366015604696,
+                  "y": 0.8262728340486172,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "k2-original-2-media-shot-0",
+          "k2-original-2-media-map-1",
+          "k2-original-2-media-shot-1",
+          "k2-original-2-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "k2-original-3",
+      "baseIndex": 3,
+      "place": "彩虹道馆",
+      "action": "挑战道馆，飞城都。",
+      "npc": "关东 NPC 38—40",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image227.webp",
+            "kind": "彩虹道馆入口",
+            "caption": "",
+            "visualId": "k2-original-3-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "celadon-gym-frlg",
+            "title": "彩虹道馆",
+            "visualId": "k2-original-3-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 208,
+              "height": 308,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.5101762856879329, 0.9863164815824903], [0.17581319173087726, 0.9725715961841734], [0.17872068798414145, 0.3776154874176267], [0.18744322554544227, 0.285328578655694], [0.42876609778748603, 0.2774743960938697], [0.48110122555227447, 0.2833650330152379], [0.4927312105653313, 0.2224949204157267]]
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 23,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["k2-original-3-media-shot-0", "k2-original-3-media-map-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image219.webp",
+    "assets/docx/image220.webp",
+    "assets/docx/image221.webp",
+    "assets/docx/image222.webp",
+    "assets/docx/image223.webp",
+    "assets/docx/image224.webp",
+    "assets/docx/image225.webp",
+    "assets/docx/image226.webp",
+    "assets/docx/image227.webp",
+    "assets/docx/image228.webp"
+  ]
+}

@@ -779,8 +779,11 @@ class QtApp(QtDialogsMixin, legacy.App):
         rules.addWidget(Checkbutton("优先使用库存百变怪", self.target_allow_ditto_var), 0, 3)
         rules.addWidget(self.target_allow_alpha_materials_check, 1, 0, 1, 2)
         rules.addWidget(Label(textvariable=self.target_alpha_material_hint_var, style="Muted.TLabel", wrap=True), 1, 2, 1, 4)
-        rules.addWidget(Checkbutton("仅用百变怪转换母体", self.target_convert_mother_with_ditto_var), 2, 0, 1, 2)
-        rules.addWidget(Label("比较现有母体与公体＋百变怪转母路线；转换只用于建立母系，其余支线仍遵守上方百变怪开关。", style="Muted.TLabel", wrap=True), 2, 2, 1, 4)
+        rules.addWidget(Checkbutton("允许百变怪转母", self.target_convert_mother_with_ditto_var), 2, 0)
+        lower_check = Checkbutton("转母可用低一档百变怪", self.target_allow_lower_ditto_var)
+        self._bind_lower_ditto_check(lower_check)
+        rules.addWidget(lower_check, 2, 1, 1, 2)
+        rules.addWidget(Label("仅限能保住原有目标个体值的配对，可低于下限 1V。", style="Muted.TLabel", wrap=True), 2, 3, 1, 3)
         rules.addWidget(Label("中间性别", style="Field.TLabel"), 3, 0)
         rules.addWidget(self.target_intermediate_gender_combo, 3, 1)
         rules.addWidget(Label(textvariable=self.target_gender_strategy_hint_var, style="Muted.TLabel", wrap=True), 3, 2, 1, 4)
@@ -815,9 +818,25 @@ class QtApp(QtDialogsMixin, legacy.App):
         self.clear_current_plan_button = Button("清除当前规划与路线", self.clear_current_plan, "Danger.TButton")
         view_bar = self._bar(Button("查看正在执行", lambda: self._set_plan_view("active")), Button("预览新建议（只读）", lambda: self._set_plan_view("proposal")),
                              self.plan_view_label, None, self.clear_current_plan_button)
-        cost_bar = self._bar(Button("成本与报价", self.open_cost_dialog), Label("计算策略", style="Field.TLabel"),
-                             Combobox(self.target_strategy_var, ("库存优先", "步骤优先", "省钱规划")), Label("补购最高 V 数", style="Field.TLabel"),
-                             Combobox(self.target_purchase_max_v_var, ("自动（成品减2V）", "1V", "2V", "3V", "4V", "5V", "6V")), None)
+        def rule_field(text, variable, choices, hint):
+            group = Frame()
+            row = QHBoxLayout(group)
+            row.setContentsMargins(0, 0, 0, 0)
+            row.setSpacing(6)
+            row.addWidget(Label(text, style="Field.TLabel"))
+            combo = Combobox(variable, choices)
+            combo.setToolTip(hint)
+            row.addWidget(combo)
+            return group
+
+        cost_bar = self._bar(
+            Button("成本与报价", self.open_cost_dialog),
+            rule_field("计算策略", self.target_strategy_var, ("库存优先", "步骤优先", "省钱规划"), "选择比较路线的方式"),
+            rule_field("库存最低 V 数", self.target_inventory_min_v_var, legacy.V_MIN_CHOICES, "只数六项中的 31。低于此值的库存不参与常规配对。"),
+            rule_field("补购最低 V 数", self.target_purchase_min_v_var, legacy.V_MIN_CHOICES, "独立于库存；不限时仍可补购 1V。"),
+            rule_field("补购最高 V 数", self.target_purchase_max_v_var, legacy.V_MAX_CHOICES, "自动上限为成品减 2V，不低于补购最低值及普通 1V、头目 2V。"),
+            None,
+        )
         self.next_step_gender_combo = Combobox(self.next_step_gender_var, ("自动", "不锁", "锁母", "锁公"))
         self.next_step_gender_combo.bind("<<ComboboxSelected>>", self._on_next_step_gender_override)
         self.mark_step_progress_button = Button("标记孵化中", self._toggle_selected_plan_step_in_progress)

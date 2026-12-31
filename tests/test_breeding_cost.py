@@ -289,7 +289,28 @@ class CostTests(unittest.TestCase):
     def test_local_settings_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "prices.json"
-            book = PriceBook(dict(gender=5000, prices={"stock:example": 0}))
+            book = PriceBook(dict(gender=5000, prices={"stock:example": 0}, require_market_availability=True))
             save_price_book(path, book)
-            self.assertEqual(load_price_book(path).prices, book.prices)
-            self.assertEqual(load_price_book(path).gender, 5000)
+            restored = load_price_book(path)
+            self.assertEqual(restored.prices, book.prices)
+            self.assertEqual(restored.gender, 5000)
+            self.assertFalse(restored.require_market_availability)
+
+    def test_lazy_everstone_quote_works_when_pokemon_market_is_decoupled(self):
+        items = [item for item in load_catalog()["items"] if item["name"] in {"不变石", "不变之石"}]
+        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        snap = parse_snapshot({
+            "itemSourceUpdatedAt": now,
+            "itemsStale": False,
+            "pokemonSourceUpdatedAt": "2026-10-30T13:11:51Z",
+            "pokemonStale": True,
+            "items": [{"id": items[0]["id"], "price": 4860, "updatedAt": now}],
+        })
+        book = PriceBook({"include_inventory_value": False, "require_market_availability": False})
+        book.market_loader = lambda _current: snap
+        report, candidates = make_report_with_candidates(
+            [], "伊布", "", "固执", "31/31/x/x/x/x", [],
+            cost_pricing=book, max_purchase_v=1,
+        )
+        self.assertTrue(candidates, report)
+        self.assertEqual(book.stone_quote()[0], 4860)

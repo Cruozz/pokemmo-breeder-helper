@@ -29,7 +29,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-enum class MainTab { Inventory, Planner }
+enum class MainTab { Inventory, Planner, Reference, Guide }
 
 data class MainScreenUiState(
   val tab: MainTab = MainTab.Inventory,
@@ -50,6 +50,9 @@ data class MainScreenUiState(
   val ivs: List<String> = List(6) { "X" },
   val strategy: String = "inventory",
   val maxPurchaseV: Int? = null,
+  val minInventoryV: Int = 0,
+  val minPurchaseV: Int = 0,
+  val allowLowerDitto: Boolean = false,
   val bracePrice: String = "10000",
   val genderPrice: String = "5000",
   val everstonePrice: String = "",
@@ -83,6 +86,7 @@ private fun MainScreenUiState.withRequest(request: PlanRequest): MainScreenUiSta
   speciesQuery = request.species, selectedSpecies = null, speciesSuggestions = emptyList(), nature = request.nature, ivs = request.ivs,
   strategy = request.strategy, targetAlpha = request.targetAlpha, allowDitto = request.allowDitto,
   maxPurchaseV = request.maxPurchaseV, costPricing = request.costPricing,
+  minInventoryV = request.minInventoryV, minPurchaseV = request.minPurchaseV, allowLowerDitto = request.allowLowerDitto,
   bracePrice = request.costPricing.brace.toString(), genderPrice = request.costPricing.gender.toString(),
   everstonePrice = request.costPricing.everstone?.toString().orEmpty(),
   allowAlphaMaterials = request.allowAlphaMaterials, needHiddenAbility = request.needHiddenAbility,
@@ -93,7 +97,7 @@ private fun MainScreenUiState.withRequest(request: PlanRequest): MainScreenUiSta
 )
 
 internal fun MainScreenUiState.defaultPurchaseLimit(): Int =
-  maxOf(if (targetAlpha) 2 else 1, ivs.count { it == "31" } - 2)
+  maxOf(minPurchaseV, if (targetAlpha) 2 else 1, ivs.count { it == "31" } - 2)
 
 internal fun MainScreenUiState.costSettings(): CostSettings {
   fun price(value: String, label: String): Long {
@@ -103,7 +107,7 @@ internal fun MainScreenUiState.costSettings(): CostSettings {
   }
   return costPricing.copy(brace = price(bracePrice, "护腕价格"), gender = price(genderPrice, "指定性别费用"),
     everstone = if (everstonePrice.isBlank()) null else price(everstonePrice, "不变之石价格"),
-    requireMarketAvailability = true)
+    requireMarketAvailability = false)
 }
 
 class MainScreenViewModel(application: Application) : AndroidViewModel(application) {
@@ -313,7 +317,9 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
     if (_uiState.value.isPlanning && planningJob == null) return
     val state = _uiState.value
     val pricing = runCatching { state.costSettings() }.getOrElse { fail(it); return }
-    val target = PlanRequest(particleMode = state.particleMode, targetParticles = state.targetParticles, targetCostume = state.targetCostume, maxPurchaseV = state.maxPurchaseV, costPricing = pricing, species = state.speciesQuery, nature = state.nature, ivs = state.ivs,
+    val target = PlanRequest(
+      minInventoryV = state.minInventoryV, minPurchaseV = state.minPurchaseV, allowLowerDitto = state.allowLowerDitto,
+      particleMode = state.particleMode, targetParticles = state.targetParticles, targetCostume = state.targetCostume, maxPurchaseV = state.maxPurchaseV, costPricing = pricing, species = state.speciesQuery, nature = state.nature, ivs = state.ivs,
       strategy = state.strategy, targetAlpha = state.targetAlpha, allowDitto = state.allowDitto,
       allowAlphaMaterials = state.allowAlphaMaterials, needHiddenAbility = state.needHiddenAbility,
       convertMaternalWithDitto = state.convertMaternalWithDitto, lockGender = state.lockGender,
@@ -354,6 +360,13 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
   }
 
   fun setStrategy(value: String) = _uiState.update { it.copy(strategy = value) }
+  fun setMinInventoryV(value: Int) {
+    if (value in 0..6) _uiState.update { it.copy(minInventoryV = value) }
+  }
+  fun setMinPurchaseV(value: Int) {
+    if (value in 0..6) _uiState.update { it.copy(minPurchaseV = value) }
+  }
+  fun setAllowLowerDitto(value: Boolean) = _uiState.update { it.copy(allowLowerDitto = value) }
   fun setMaxPurchaseV(value: Int?) {
     if (value != null && value !in 1..6) return
     _uiState.update { it.copy(maxPurchaseV = value) }
@@ -385,9 +398,14 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
       return
     }
     val pricing = runCatching { state.costSettings() }.getOrElse { fail(it); return }
+    if (state.maxPurchaseV != null && state.minPurchaseV > state.maxPurchaseV) {
+      _uiState.update { it.copy(error = "补购最低 V 数不能高于补购最高 V 数。请调高上限，或选自动。") }
+      return
+    }
     val request =
       PlanRequest(
         maxPurchaseV = state.maxPurchaseV ?: state.defaultPurchaseLimit(),
+        minInventoryV = state.minInventoryV, minPurchaseV = state.minPurchaseV, allowLowerDitto = state.allowLowerDitto,
         costPricing = pricing,
         species = species,
         particleMode = state.particleMode, targetParticles = state.targetParticles, targetCostume = state.targetCostume,
@@ -440,8 +458,8 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
   }
 
   private fun continuationRequest(saved: PlanRequest) = saved.copy(
-    maxPurchaseV = saved.maxPurchaseV ?: maxOf(if (saved.targetAlpha) 2 else 1, saved.ivs.count { it == "31" } - 2),
-    costPricing = saved.costPricing.copy(requireMarketAvailability = true),
+    maxPurchaseV = saved.maxPurchaseV ?: maxOf(saved.minPurchaseV, if (saved.targetAlpha) 2 else 1, saved.ivs.count { it == "31" } - 2),
+    costPricing = saved.costPricing.copy(requireMarketAvailability = false),
   )
 
   fun suggestNext() {

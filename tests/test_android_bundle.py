@@ -20,8 +20,11 @@ def test_packaged_python_dependency_closure(tmp_path):
     code = """
 import sys, json
 sys.path.insert(0, sys.argv[1])
-import mobile_bridge, mobile_capture
+import mobile_bridge, mobile_capture, mobile_reference
 assert json.loads(mobile_capture.parse_capture('[]'))['material'] is None
+assert json.loads(mobile_reference.dex_detail(133))['name'] == '伊布'
+assert json.loads(mobile_reference.effort_spots('speed', '{}'))['items']
+assert json.loads(mobile_reference.horde_locations('{}'))['items']
 assert json.loads(mobile_bridge.search_species('伊布'))['items']
 request = dict(species='伊布', ivs=['31','31','X','X','X','X'], max_purchase_v=1,
                strategy='cost', cost_pricing=dict(include_inventory_value=False))

@@ -1,0 +1,929 @@
+{
+  "phase": {
+    "id": "j1",
+    "order": 3,
+    "region": "johto",
+    "title": "城都 1—4",
+    "npc": "NPC ×33",
+    "cap": "20 → 37",
+    "kicker": "塔与井的连续推进",
+    "summary": "本段从城都开局 → 吉花市开始，推进至满金道馆 → 缘朱市→浅葱。",
+    "route": [
+      {
+        "name": "若叶镇",
+        "x": 85.5,
+        "y": 75,
+        "guideIndices": [0, 1],
+        "summary": "去博士家领取御三家，回家与妈妈对话。"
+      },
+      {
+        "name": "吉花市",
+        "x": 67,
+        "y": 75,
+        "guideIndices": [0, 1],
+        "summary": "沿 29 号路向左到吉花市；到 30 号路右上角屋内见大木博士，再返回博士家。"
+      },
+      {
+        "name": "桔梗市",
+        "x": 59,
+        "y": 48,
+        "guideIndices": [2, 3],
+        "summary": "进入喇叭芽之塔，顶楼领取闪光和离洞绳，使用离洞绳离开。挑战桔梗道馆，商店内领取剧情蛋后沿 32 号路向下，穿过山洞，出洞沿 33 号路向左到桧皮镇。"
+      },
+      {
+        "name": "桧皮镇",
+        "x": 52,
+        "y": 86,
+        "guideIndices": [4, 5],
+        "summary": "与屋内老人对话，进入呆呆兽之井进行剧情，返回老人家后挑战桧皮道馆。向左完成对手战，进入橡树林解决追赶大葱鸭的剧情，准备居合斩通过树木，沿 34 号路完成蛋屋剧情后进入满金市"
+      },
+      {
+        "name": "满金市",
+        "x": 40,
+        "y": 66,
+        "guideIndices": [5, 6, 7],
+        "summary": "先去广播塔回答五个问题：是、是、否、否、否，领取自行车。挑战满金道馆，道馆旁边花店领取喷壶，经 35 号路、自然公园右侧闸门、36 号路推进，使用喷壶清除路障。"
+      },
+      {
+        "name": "缘朱市",
+        "x": 46.5,
+        "y": 34,
+        "guideIndices": [7],
+        "summary": "完成烧焦塔剧情，挑战道馆，剧院拿冲浪，往左38号路，再往下39号路到浅葱。"
+      },
+      {
+        "name": "浅葱市",
+        "x": 33.5,
+        "y": 50,
+        "guideIndices": [7],
+        "summary": "直接去丰源。"
+      }
+    ],
+    "steps": [
+      ["若叶镇", "去博士家领取御三家，回家与妈妈对话。", "对应执行步骤"],
+      ["吉花市", "沿 29 号路向左到吉花市；到 30 号路右上角屋内见大木博士，再返回博士家。", "对应执行步骤"],
+      [
+        "桔梗市",
+        "进入喇叭芽之塔，顶楼领取闪光和离洞绳，使用离洞绳离开。挑战桔梗道馆，商店内领取剧情蛋后沿 32 号路向下，穿过山洞，出洞沿 33 号路向左到桧皮镇。",
+        "对应执行步骤"
+      ],
+      [
+        "桧皮镇",
+        "与屋内老人对话，进入呆呆兽之井进行剧情，返回老人家后挑战桧皮道馆。向左完成对手战，进入橡树林解决追赶大葱鸭的剧情，准备居合斩通过树木，沿 34 号路完成蛋屋剧情后进入满金市",
+        "对应执行步骤"
+      ],
+      [
+        "满金市",
+        "先去广播塔回答五个问题：是、是、否、否、否，领取自行车。挑战满金道馆，道馆旁边花店领取喷壶，经 35 号路、自然公园右侧闸门、36 号路推进，使用喷壶清除路障。",
+        "对应执行步骤"
+      ],
+      ["缘朱市", "完成烧焦塔剧情，挑战道馆，剧院拿冲浪，往左38号路，再往下39号路到浅葱。", "对应执行步骤"],
+      ["浅葱市", "直接去丰源。", "对应执行步骤"]
+    ],
+    "focus": "城都前半把闪光、居合斩、喷壶和冲浪当作路线钥匙，不必在山洞里补经验。"
+  },
+  "routePlans": {
+    "start": "若叶镇开局，经吉花前往桔梗。",
+    "finish": "缘朱第四馆完成，取得冲浪并走到浅葱市。",
+    "arrival": "首次到达丰缘，从未白镇开局。",
+    "requirements": ["居合斩（橡树林事件）", "冲浪（缘朱舞场事件）"],
+    "reminders": ["本段先到浅葱建立返回点；灯塔送药与湛蓝、浅葱道馆留给后续阶段。"],
+    "sources": ["walkthrough"]
+  },
+  "detailGuides": [
+    {
+      "id": "j1-original-0",
+      "baseIndex": 0,
+      "place": "城都开局 → 吉花市",
+      "action": "出门去博士家领取初始伙伴，回家与妈妈对话，再沿 29 号路向左到吉花市。",
+      "npc": "准备阶段",
+      "gain": "城都开局",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image88.webp",
+            "kind": "吉花市引导员",
+            "caption": "",
+            "visualId": "j1-original-0-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "new-bark-town-hgss",
+            "title": "若叶镇",
+            "visualId": "j1-original-0-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 493,
+              "height": 397,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.3879111252687744,
+                  "y": 0.3128276134902581,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.7548777574261368,
+                  "y": 0.45841163089704284,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.02094449311141196,
+                  "y": 0.5090495499950549,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "博士家领取御三家",
+                  "x": 0.17894401529027637,
+                  "y": 0.1799030758579765,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                },
+                {
+                  "type": "text",
+                  "text": "回家与妈妈对话",
+                  "x": 0.5713944413474557,
+                  "y": 0.5090495499950549,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": ["j1-original-0-media-map-0", "j1-original-0-media-shot-1"]
+      }
+    },
+    {
+      "id": "j1-original-1",
+      "baseIndex": 1,
+      "place": "30号路 → 博士家",
+      "action": "到 30 号路右上角屋内见大木博士，再返回博士家，完成途中对战。",
+      "npc": "城都 NPC 1、3（编号沿原文）",
+      "gain": "博士剧情完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image90.webp",
+            "kind": "30 号路屋内推进剧情",
+            "caption": "",
+            "visualId": "j1-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image91.webp",
+            "kind": "回程对手战",
+            "caption": "",
+            "visualId": "j1-original-1-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "johto-route-30-hgss",
+            "title": "30号路",
+            "visualId": "j1-original-1-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 563,
+              "height": 1196,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.7930728241563055,
+                  "y": 0.0889815008361204,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "到这个小屋完成剧情\n回博士家",
+                  "x": 0.24600355239786853,
+                  "y": 0.04215875836120399,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 48
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": ["j1-original-1-media-map-0", "j1-original-1-media-shot-0", "j1-original-1-media-shot-1"]
+      }
+    },
+    {
+      "id": "j1-original-2",
+      "baseIndex": 2,
+      "place": "桔梗市 / 喇叭芽之塔",
+      "action": "完成博士家剧情后，一路向北到桔梗市，进入喇叭芽之塔，处理沿路 NPC，顶楼领取闪光和离洞绳，可用离洞绳离开。",
+      "npc": "城都 NPC 4—8",
+      "gain": "闪光；离洞绳",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image94.webp",
+            "kind": "喇叭芽之塔入口",
+            "caption": "对照「桔梗市 / 喇叭芽之塔」中的喇叭芽之塔入口。",
+            "visualId": "j1-original-2-media-shot-0"
+          }
+        ],
+        "maps": [
+          {
+            "id": "sprout-tower-1f-hgss",
+            "title": "喇叭芽之塔1F",
+            "visualId": "j1-original-2-media-map-0",
+            "description": ""
+          },
+          {
+            "id": "sprout-tower-2f-hgss",
+            "title": "喇叭芽之塔2F",
+            "visualId": "j1-original-2-media-map-1",
+            "description": ""
+          },
+          {
+            "id": "sprout-tower-3f-hgss",
+            "title": "喇叭芽之塔3F",
+            "visualId": "j1-original-2-media-map-2",
+            "description": ""
+          }
+        ],
+        "visualOrder": [
+          "j1-original-2-media-shot-0",
+          "j1-original-2-media-map-0",
+          "j1-original-2-media-map-1",
+          "j1-original-2-media-map-2"
+        ]
+      }
+    },
+    {
+      "id": "j1-original-3",
+      "baseIndex": 3,
+      "place": "桔梗道馆 → 32/33号路",
+      "action": "挑战桔梗道馆，商店领取剧情蛋后沿 32 号路向下，穿过山洞，出洞沿 33 号路向左到桧皮镇。",
+      "npc": "城都 NPC 9—10",
+      "gain": "剧情蛋；前往桧皮镇",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image95.webp",
+            "kind": "桔梗馆主",
+            "caption": "对照「桔梗道馆 → 32/33号路」中的桔梗馆主。",
+            "visualId": "j1-original-3-media-shot-0"
+          },
+          {
+            "src": "assets/docx/image97.webp",
+            "kind": "领取剧情蛋",
+            "caption": "对照「桔梗道馆 → 32/33号路」中的领取剧情蛋。",
+            "visualId": "j1-original-3-media-shot-1"
+          },
+          {
+            "src": "assets/docx/image99.webp",
+            "kind": "互连洞入口",
+            "caption": "对照「桔梗道馆 → 32/33号路」中的互连洞入口。",
+            "visualId": "j1-original-3-media-shot-2"
+          }
+        ],
+        "maps": [
+          {
+            "id": "violet-gym-hgss",
+            "title": "桔梗道馆",
+            "visualId": "j1-original-3-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 320,
+              "height": 448,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.498585822874315, 0.8231004766564601], [0.504242531377055, 0.7624925029199154], [0.20443698073183666, 0.7645127687111336], [0.1987802722290967, 0.48571608952302786], [0.495757468622945, 0.4796552921493734], [0.495757468622945, 0.37460147100602925]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "union-cave-1f-hgss",
+            "title": "互连洞1F",
+            "visualId": "j1-original-3-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 544,
+              "height": 962,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.8428308823529411, 0.3268418659043659], [0.8373161764705882, 0.302933341995842], [0.6663602941176471, 0.3008543399168399], [0.6663602941176471, 0.3185258575883576], [0.5248161764705882, 0.3216443607068607], [0.5174632352941176, 0.2998148388773389], [0.44025735294117646, 0.2998148388773389], [0.4420955882352941, 0.31436785343035345], [0.10753676470588236, 0.3206048596673597], [0.11121323529411764, 0.3985674376299376], [0.421875, 0.3985674376299376], [0.42371323529411764, 0.381935420997921], [0.6001838235294118, 0.38089591995842], [0.6038602941176471, 0.44638448544698545], [0.8630514705882353, 0.4474239864864865], [0.8740808823529411, 0.5856776247401247], [0.5431985294117647, 0.592954132016632], [0.5303308823529411, 0.7426422817047817], [0.4365808823529412, 0.7457607848232848], [0.4476102941176471, 0.8206048596673596], [0.7178308823529411, 0.8393158783783784], [0.8262867647058824, 0.8767379158004158], [0.8446691176470589, 0.9671745062370062]]
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "j1-original-3-media-map-0",
+          "j1-original-3-media-shot-0",
+          "j1-original-3-media-shot-1",
+          "j1-original-3-media-shot-2",
+          "j1-original-3-media-map-1"
+        ]
+      }
+    },
+    {
+      "id": "j1-original-4",
+      "baseIndex": 4,
+      "place": "呆呆兽之井 → 桧皮道馆",
+      "action": "先与屋内老人对话，再进入呆呆兽之井处理剧情；返回老人家后挑战桧皮道馆。",
+      "npc": "城都 NPC 11—17",
+      "gain": "桧皮道馆完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image102.webp",
+            "kind": "先去钢铁家",
+            "caption": "对照「呆呆兽之井 → 桧皮道馆」中的先去钢铁家。",
+            "visualId": "j1-original-4-media-shot-0"
+          },
+          {
+            "src": "assets/docx/image103.webp",
+            "kind": "呆呆兽之井入口",
+            "caption": "对照「呆呆兽之井 → 桧皮道馆」中的呆呆兽之井入口。",
+            "visualId": "j1-original-4-media-shot-1"
+          }
+        ],
+        "maps": [
+          {
+            "id": "slowpoke-well-b1f-hgss",
+            "title": "呆呆兽之井B1F",
+            "visualId": "j1-original-4-media-map-0",
+            "description": ""
+          },
+          {
+            "id": "azalea-gym-hgss",
+            "title": "桧皮道馆",
+            "visualId": "j1-original-4-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 550,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.25371045556660404,
+                  "y": 0.8383173484867964,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.4988399071925754,
+                  "y": 0.5009642333701885,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.2937796928516186,
+                  "y": 0.28209611478234037,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 4,
+                  "x": 0.21364121828158952,
+                  "y": 0.5338767324059551,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 5,
+                  "x": 0.49648289323463335,
+                  "y": 0.2623486153608804,
+                  "size": 48,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 22,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "j1-original-4-media-shot-0",
+          "j1-original-4-media-shot-1",
+          "j1-original-4-media-map-0",
+          "j1-original-4-media-map-1"
+        ]
+      }
+    },
+    {
+      "id": "j1-original-5",
+      "baseIndex": 5,
+      "place": "34号路 / 橡树林",
+      "action": "向左完成对手战，进入橡树林解决追赶大葱鸭的剧情；准备居合斩通过树木，沿 34 号路完成蛋屋剧情后进入满金市。",
+      "npc": "城都 NPC 18—19",
+      "gain": "居合斩通路；蛋屋剧情",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image105.webp",
+            "kind": "出镇前对手战",
+            "caption": "",
+            "visualId": "j1-original-5-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image106.webp",
+            "kind": "森林内追赶大葱鸭",
+            "caption": "",
+            "visualId": "j1-original-5-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image107.webp",
+            "kind": "34 号路蛋屋剧情",
+            "caption": "",
+            "visualId": "j1-original-5-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["j1-original-5-media-shot-0", "j1-original-5-media-shot-1", "j1-original-5-media-shot-2"]
+      }
+    },
+    {
+      "id": "j1-original-6",
+      "baseIndex": 6,
+      "place": "满金市",
+      "action": "先去广播塔回答五个问题：是、是、否、否、否。再到角落拿自行车。",
+      "npc": "剧情",
+      "gain": "自行车",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image109.webp",
+            "kind": "广播塔入口",
+            "caption": "",
+            "visualId": "j1-original-6-media-shot-0",
+            "annotation": {
+              "version": 1,
+              "width": 727,
+              "height": 515,
+              "elements": []
+            },
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image110.webp",
+            "kind": "回答问题",
+            "caption": "",
+            "visualId": "j1-original-6-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image111.webp",
+            "kind": "自行车店",
+            "caption": "",
+            "visualId": "j1-original-6-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "goldenrod-city-hgss",
+            "title": "满金市",
+            "visualId": "j1-original-6-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1330,
+              "height": 885,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.5067819086372861,
+                  "y": 0.4118222376877448,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "电视台，答案：是是否否否",
+                  "x": 0.3932780726398508,
+                  "y": 0.49051121587691293,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 18
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.840976446369972,
+                  "y": 0.7674076750301682,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "挑战道馆",
+                  "x": 0.7507518796992482,
+                  "y": 0.18013771186440677,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 18
+                },
+                {
+                  "type": "text",
+                  "text": "领取自行车",
+                  "x": 0.7983332459842533,
+                  "y": 0.8287544558583623,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 18
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.7935965195038198,
+                  "y": 0.2792027252700279,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 4,
+                  "x": 0.8589635039430477,
+                  "y": 0.18096680214062813,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "领取水壶",
+                  "x": 0.8845419541447859,
+                  "y": 0.16815341047310361,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 18
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "j1-original-6-media-map-0",
+          "j1-original-6-media-shot-0",
+          "j1-original-6-media-shot-1",
+          "j1-original-6-media-shot-2"
+        ]
+      }
+    },
+    {
+      "id": "j1-original-7",
+      "baseIndex": 7,
+      "place": "满金道馆 → 缘朱市→浅葱",
+      "action": "挑战道馆，领取喷壶。经 35 号路、自然公园右侧闸门、36 号路推进，使用喷壶清除路障。到缘朱舞场处理火箭队事件并取得冲浪，再完成烧焦塔和缘朱道馆，往左38号路，再往下39号路，来到浅葱转去丰源。",
+      "npc": "城都 NPC 20—33",
+      "gain": "冲浪；浅葱市返回点；下一段丰缘",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image112.webp",
+            "kind": "满金馆主",
+            "caption": "",
+            "visualId": "j1-original-7-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image113.webp",
+            "kind": "领取喷壶的花店",
+            "caption": "",
+            "visualId": "j1-original-7-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image116.webp",
+            "kind": "路障树处使用喷壶",
+            "caption": "",
+            "visualId": "j1-original-7-media-shot-2",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image120.webp",
+            "kind": "缘朱舞场入口（领取冲浪）",
+            "caption": "",
+            "visualId": "j1-original-7-media-shot-3",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image119.webp",
+            "kind": "缘朱道馆",
+            "caption": "",
+            "visualId": "j1-original-7-media-shot-4",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "goldenrod-gym-hgss",
+            "title": "满金道馆",
+            "visualId": "j1-original-7-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 508,
+              "height": 356,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.22584984272077438, 0.9850391239960692], [0.2306313002512637, 0.8554016022272958], [0.11109451421553589, 0.8030917263617938], [0.0903747980372306, 0.7234897376600353], [0.24338190716951646, 0.6393390080386994], [0.2927904354102759, 0.7689765368159966], [0.3358236869437162, 0.8735963648951759], [0.46332959561540016, 0.9577470181683366], [0.7470302651489332, 0.9691186971181522], [0.8251276756756409, 0.9668443613281891], [0.8299091332061302, 0.9145344854626871], [0.8888806032596757, 0.9008884707229085], [0.8777238690218673, 0.35504619446338304], [0.6450255736577307, 0.3368514317955029], [0.6290873283858184, 0.5506396831856123], [0.6306811475626481, 0.6211443217189945], [0.5095505155982833, 0.6347903364587731], [0.5111443347751131, 0.7394100881897772], [0.3533557681123379, 0.7485075076978047], [0.3597310581955606, 0.6461620917567639], [0.3629187099251238, 0.6188699859290313], [0.4234840125314026, 0.6279673290888838], [0.456954322252057, 0.2890902275099272]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "ecruteak-gym-hgss",
+            "title": "缘朱道馆",
+            "visualId": "j1-original-7-media-map-1",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 31,
+                "y": 10,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "id": "ecruteak-city-hgss",
+            "title": "缘朱市",
+            "visualId": "j1-original-7-media-map-2",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1032,
+              "height": 785,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.3361750039297504,
+                  "y": 0.23177866558362142,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "烧焦塔，完成三狗剧情",
+                  "x": 0.241211831139667,
+                  "y": 0.2794467020586749,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 18
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.33790165976313463,
+                  "y": 0.7538571104180366,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "对战NPC，领取冲浪",
+                  "x": 0.5813526842919644,
+                  "y": 0.567724839200548,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 18
+                },
+                {
+                  "type": "text",
+                  "text": "道馆",
+                  "x": 0.31890899622465746,
+                  "y": 0.8196843860703212,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 18
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.6642296140138841,
+                  "y": 0.6335520505597215,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 4,
+                  "x": 0.07545794996048225,
+                  "y": 0.5450257324842706,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 58,
+                "y": 34,
+                "label": "舞场入口",
+                "kind": "story",
+                "detail": "舞场入口",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 33.5,
+                "y": 24.5,
+                "label": "烧焦塔入口",
+                "kind": "story",
+                "detail": "烧焦塔入口",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 34,
+                "y": 80,
+                "label": "缘朱道馆",
+                "kind": "goal",
+                "detail": "缘朱道馆",
+                "hidden": true
+              }
+            ]
+          },
+          {
+            "id": "olivine-city-hgss",
+            "title": "浅葱市",
+            "visualId": "j1-original-7-media-map-3",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1035,
+              "height": 858,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.38621266498657814,
+                  "y": 0.7926593241649875,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "text",
+                  "text": "转丰源",
+                  "x": 0.35107870608712166,
+                  "y": 0.7333245242282992,
+                  "color": "#ef3340",
+                  "width": 6,
+                  "size": 18
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 72.5,
+                "y": 59,
+                "label": "灯塔入口",
+                "kind": "story",
+                "detail": "灯塔入口",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 23,
+                "y": 27,
+                "label": "浅葱道馆",
+                "kind": "goal",
+                "detail": "浅葱道馆",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 38.3,
+                "y": 92,
+                "label": "港口入口",
+                "kind": "exit",
+                "detail": "港口入口",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": [
+          "j1-original-7-media-map-0",
+          "j1-original-7-media-shot-0",
+          "j1-original-7-media-shot-1",
+          "j1-original-7-media-shot-2",
+          "j1-original-7-media-map-2",
+          "j1-original-7-media-shot-3",
+          "j1-original-7-media-shot-4",
+          "j1-original-7-media-map-1",
+          "j1-original-7-media-map-3"
+        ]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image87.webp",
+    "assets/docx/image88.webp",
+    "assets/docx/image89.webp",
+    "assets/docx/image90.webp",
+    "assets/docx/image91.webp",
+    "assets/docx/image92.webp",
+    "assets/docx/image93.webp",
+    "assets/docx/image94.webp",
+    "assets/docx/image95.webp",
+    "assets/docx/image96.webp",
+    "assets/docx/image97.webp",
+    "assets/docx/image98.webp",
+    "assets/docx/image99.webp",
+    "assets/docx/image100.webp",
+    "assets/docx/image101.webp",
+    "assets/docx/image102.webp",
+    "assets/docx/image103.webp",
+    "assets/docx/image104.webp",
+    "assets/docx/image105.webp",
+    "assets/docx/image106.webp",
+    "assets/docx/image107.webp",
+    "assets/docx/image108.webp",
+    "assets/docx/image109.webp",
+    "assets/docx/image110.webp",
+    "assets/docx/image111.webp",
+    "assets/docx/image112.webp",
+    "assets/docx/image113.webp",
+    "assets/docx/image114.webp",
+    "assets/docx/image115.webp",
+    "assets/docx/image116.webp",
+    "assets/docx/image117.webp",
+    "assets/docx/image118.webp",
+    "assets/docx/image119.webp",
+    "assets/docx/image120.webp",
+    "assets/docx/image121.webp",
+    "assets/docx/image122.webp"
+  ]
+}

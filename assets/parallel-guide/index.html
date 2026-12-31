@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a2d">
+  <meta name="theme-color" content="#D84830">
   <title>平行五通攻略</title>
-  <script>if (new URLSearchParams(location.search).get('embedded') === '1') document.documentElement.classList.add('breeder-embedded');</script>
+  <script>(function () { const query = new URLSearchParams(location.search), root = document.documentElement;
+    if (query.get('embedded') === '1') root.classList.add('breeder-embedded');
+    if (query.get('platform') === 'android') root.classList.add('breeder-android'); })();</script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="pixel.css">
 </head>
 <body>
   <div class="app-shell">
@@ -16,7 +19,7 @@
       <button class="overview-btn" id="overviewBtn" type="button"><span class="nav-icon">◈</span> 攻略总览</button>
       <div class="sidebar-heading"><span>通关顺序</span><span id="phaseCountLabel">26</span></div>
       <nav class="phase-nav" id="phaseNav" aria-label="攻略阶段"></nav>
-      <div class="sidebar-footer"><span class="source-stamp">阅读版 · 2026.10.11</span><details class="reader-credits"><summary>资料来源</summary><p>等级和剧情以游戏当前提示为准。总览连线表示地点顺序，洞内走法见步骤配图。</p><a href="https://www.bilibili.com/video/BV1FwxmzmEeR/" target="_blank" rel="noreferrer">原流程视频 ↗</a><a href="https://pokemmo.info/maps" target="_blank" rel="noreferrer">地区地图 ↗</a><a href="assets/atlas/SOURCES.md" target="_blank" rel="noreferrer">分层地图来源</a><a href="assets/routes/SOURCES.md" target="_blank" rel="noreferrer">路线图来源</a></details></div>
+      <div class="sidebar-footer"><span class="source-stamp">平行五通 · 离线攻略</span><details class="reader-credits"><summary>资料来源</summary><p>等级和剧情以游戏当前提示为准。总览连线表示地点顺序，洞内走法见步骤配图。</p><a href="https://www.bilibili.com/video/BV1FwxmzmEeR/" target="_blank" rel="noreferrer">原流程视频 ↗</a><a href="https://pokemmo.info/maps" target="_blank" rel="noreferrer">地区地图 ↗</a><a href="assets/atlas/SOURCES.md" target="_blank" rel="noreferrer">分层地图来源</a><a href="assets/routes/SOURCES.md" target="_blank" rel="noreferrer">路线图来源</a></details></div>
     </aside>
     <main class="main-content">
       <header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="打开导航">☰</button><div class="breadcrumb"><span>平行五通</span><b>/</b><span id="breadcrumbLabel">攻略总览</span></div><div class="topbar-actions"><label class="search-wrap" aria-label="搜索攻略内容"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜索地点、道馆或道具"></label><button class="top-action" id="printBtn" type="button">打印</button></div></header>

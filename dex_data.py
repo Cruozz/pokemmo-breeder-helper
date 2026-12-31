@@ -26,6 +26,24 @@ GENERATIONS = (
     ("第5世代 · 合众", 494, 649),
 )
 MOVE_METHODS = (("level", "升级"), ("遗传", "遗传"), ("教学", "教学"), ("TM??", "学习器"))
+# Card colours shared by the Windows pages (qt_ui/dex_widgets.py) and the Android reference pages.
+TYPE_COLORS = {
+    "NORMAL": "#A8A878", "FIRE": "#F08030", "WATER": "#6890F0", "ELECTRIC": "#F8D030", "GRASS": "#78C850",
+    "ICE": "#98D8D8", "FIGHTING": "#C03028", "POISON": "#A040A0", "GROUND": "#E0C068", "FLYING": "#A890F0",
+    "PSYCHIC": "#F85888", "BUG": "#A8B820", "ROCK": "#B8A038", "GHOST": "#705898", "DRAGON": "#7038F8",
+    "DARK": "#705848", "STEEL": "#B8B8D0", "FAIRY": "#EE99AC",
+}
+STAT_COLORS = {"hp": "#FF5959", "attack": "#F5AC78", "defense": "#FAE078",
+               "sp_attack": "#9DB7F5", "sp_defense": "#A7DB8D", "speed": "#FA92B2"}
+REGION_COLORS = {"关都": "#EE786B", "城都": "#D99A50", "丰缘": "#7ACB67", "神奥": "#9B8BE9", "合众": "#55B7C7"}
+PERIOD_COLORS = {"清晨": "#F8A858", "白天": "#F8D030", "夜晚": "#6870C8"}
+SEASON_COLORS = {"春": "#F890B8", "夏": "#78C850", "秋": "#E08838", "冬": "#78A8E8"}
+METHOD_COLORS = {
+    "草地": "#78C850", "深草丛": "#4E9A3A", "山洞": "#B8A070", "内部": "#C8B090", "水面": "#6890F0",
+    "破旧钓竿": "#58A8C0", "好钓竿": "#58A8C0", "厉害钓竿": "#3888A8", "钓鱼": "#58A8C0", "岩石": "#A0A0A8",
+    "头锤": "#C08850", "影子": "#7868A0", "卷尘地面": "#D8B868", "甜甜香气": "#F890B8", "甜甜蜜树": "#F890B8",
+}
+GENDER_COLORS = ("#4078C8", "#E8458B")
 
 _CHART = {
     "NORMAL": {"ROCK": .5, "GHOST": 0, "STEEL": .5},

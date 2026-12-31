@@ -1,0 +1,820 @@
+{
+  "phase": {
+    "id": "j4",
+    "order": 14,
+    "region": "johto",
+    "title": "城都 8",
+    "npc": "NPC ×70",
+    "cap": "46 → 48",
+    "kicker": "满金地道与冰之通道",
+    "summary": "满金市解救台长 → 卡吉镇 → 冰之通道 → 烟墨道馆 → 龙之穴。",
+    "route": [
+      {
+        "name": "满金市",
+        "x": 40,
+        "y": 66,
+        "guideIndices": [0, 1, 2],
+        "summary": "地道换装 → 广播塔 5F 拿地下钥匙 → 地下仓库救台长 → 广播塔 3F 刷卡。"
+      },
+      {
+        "name": "卡吉镇",
+        "x": 65,
+        "y": 36,
+        "guideIndices": [3],
+        "summary": "从卡吉镇向东，走 44 号路进冰之通道。1F 拿攀瀑，B1F 只推②，再从④上方的洞跳下。"
+      },
+      {
+        "name": "烟墨市",
+        "x": 84,
+        "y": 34,
+        "guideIndices": [3, 4],
+        "summary": "帮舞姬离开冰面，向下出洞。打完烟墨道馆，去龙之穴找长老领徽章。"
+      }
+    ],
+    "steps": [
+      ["满金市", "地道换装 → 广播塔 5F 拿地下钥匙 → 地下仓库救台长 → 广播塔 3F 刷卡。", "对应执行步骤"],
+      ["卡吉镇", "从卡吉镇向东，走 44 号路进冰之通道。1F 拿攀瀑，B1F 只推②，再从④上方的洞跳下。", "对应执行步骤"],
+      ["烟墨市", "帮舞姬离开冰面，向下出洞。打完烟墨道馆，去龙之穴找长老领徽章。", "对应执行步骤"]
+    ],
+    "focus": "先用地下钥匙救出台长，再到广播塔 3F 刷卡。冰之通道 B1F 只推②，随后从④上方的洞跳下。"
+  },
+  "routePlans": {
+    "start": "从浅葱市回满金市，先去地道照相区。",
+    "finish": "在龙之穴完成考验，拿到城都第八枚徽章。",
+    "arrival": "在野原市上岸，回水脉市图书馆 3F 触发湖区剧情。",
+    "requirements": ["怪力（冰之通道）", "冲浪、潮旋（龙之穴）"],
+    "reminders": ["地下钥匙开地道的门，钥匙卡开广播塔 3F 的门。", "拿到第八枚徽章时上限仍为 48，完成凤王剧情后升至 55。"],
+    "sources": ["caps"],
+    "references": [
+      {
+        "title": "PokeMMO · 城都剧情",
+        "url": "https://forums.pokemmo.com/index.php?/topic/154804-城都-剧情图文攻略/"
+      },
+      {
+        "title": "PokeMMO · 分区路线",
+        "url": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/"
+      }
+    ]
+  },
+  "detailGuides": [
+    {
+      "id": "j4-original-0",
+      "baseIndex": 0,
+      "place": "满金地道 → 广播塔 5F",
+      "action": "先去地道换火箭队制服，再去广播塔（电视台）。第一次上塔绕过 3F 的锁门，先去 5F 找假台长。",
+      "npc": "城都 NPC 53—55",
+      "gain": "地下钥匙",
+      "short": "换装上塔",
+      "trail": [
+        {
+          "title": "地道换装",
+          "map": "goldenrod-tunnel-hgss",
+          "lines": ["从满金市西侧的地道入口下去。走到地道北端，向右拐进有照相架的房间①。", "找火箭队员换上制服。原路出地道，去满金市西北的广播塔。"],
+          "tip": "右下角②的门现在打不开，不用走到南端。"
+        },
+        {
+          "title": "广播塔 5F",
+          "map": "goldenrod-radio-tower-5f-hgss",
+          "lines": [
+            "穿制服通过 1F 守卫，触发对手剧情后继续上楼。",
+            "到 3F 看见右侧隔断，留在左半边，走这边的楼梯上 4F，再到 5F 左边办公室。",
+            "和办公桌后的假台长①交手，拿到地下钥匙，沿原路下楼回地道。"
+          ]
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image287.webp",
+            "kind": "满金地道入口",
+            "caption": "",
+            "visualId": "j4-original-0-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image288.webp",
+            "kind": "广播塔入口",
+            "caption": "",
+            "visualId": "j4-original-0-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "goldenrod-tunnel-hgss",
+            "title": "地道换装",
+            "visualId": "j4-original-0-media-map-0"
+          },
+          {
+            "id": "goldenrod-radio-tower-5f-hgss",
+            "title": "广播塔 5F",
+            "visualId": "j4-original-0-media-map-1"
+          }
+        ],
+        "visualOrder": [
+          "j4-original-0-media-map-0",
+          "j4-original-0-media-map-1",
+          "j4-original-0-media-shot-0",
+          "j4-original-0-media-shot-1"
+        ]
+      },
+      "mapNotes": {
+        "goldenrod-tunnel-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 67,
+              "y": 24,
+              "label": "照相区换装",
+              "kind": "story",
+              "labelX": 59,
+              "labelY": 16
+            },
+            {
+              "id": "2",
+              "x": 92,
+              "y": 81,
+              "label": "拿到地下钥匙后再来",
+              "kind": "switch",
+              "labelX": 85,
+              "labelY": 91
+            }
+          ]
+        },
+        "goldenrod-radio-tower-5f-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 23,
+              "y": 69,
+              "label": "假台长的办公室",
+              "kind": "goal",
+              "labelX": 33,
+              "labelY": 56
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "j4-original-1",
+      "baseIndex": 1,
+      "place": "满金地道 → 地下仓库",
+      "action": "从地道右下角开门。解开三色开关后进地下仓库，找到真台长，拿能开广播塔隔断的钥匙卡。",
+      "npc": "城都 NPC 56—59",
+      "gain": "钥匙卡",
+      "short": "满金地道",
+      "featured": "满金地道",
+      "trail": [
+        {
+          "title": "右下开门",
+          "map": "goldenrod-tunnel-hgss",
+          "lines": ["拿到地下钥匙再进满金地道。从照相区①沿主通道往下，到南端后向右走到底。", "在舞姬附近用地下钥匙开门②。下楼遇到对手，处理完再往左找三枚并排的开关。"],
+          "tip": "如果手上是钥匙卡，说明已救出台长，直接去广播塔 3F。"
+        },
+        {
+          "title": "三色开关",
+          "map": "goldenrod-tunnel-basement-hgss",
+          "lines": [
+            "从右上角下楼，沿上方走廊向左，找到墙上的三色开关①。",
+            "从左到右各按一次：左蓝、中绿、右红。绕过隔栏，进入下面的横向通道。",
+            "向右走到底，按紫色开关②，进旁边的小门③。"
+          ],
+          "tip": "顺序从开关初始状态算起。紫色开关在右下，不在三色开关旁。"
+        },
+        {
+          "title": "地下仓库",
+          "map": "underground-warehouse-hgss",
+          "lines": [
+            "从左下角①进来。沿木箱往上，绕过第一列箱子后往下，再贴底边一直向右。",
+            "从右侧箱子间往上走，在楼梯前向左折返。进入中间的凹室②，与真台长对话拿钥匙卡。",
+            "回到右上楼梯③，经百货大楼回街面，再去广播塔。"
+          ],
+          "tip": "先找真台长再上楼。只拿地下钥匙回塔，3F 的门仍然打不开。"
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image289.webp",
+            "kind": "舞姬旁的地下入口",
+            "caption": "",
+            "visualId": "j4-original-1-scene-289"
+          },
+          {
+            "src": "assets/docx/image290.webp",
+            "kind": "地道三色开关",
+            "caption": "",
+            "visualId": "j4-original-1-scene-290"
+          },
+          {
+            "src": "assets/docx/image291.webp",
+            "kind": "钥匙卡",
+            "caption": "",
+            "visualId": "j4-original-1-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "goldenrod-tunnel-hgss",
+            "title": "右下开门",
+            "visualId": "j4-original-1-media-map-0"
+          },
+          {
+            "id": "goldenrod-tunnel-basement-hgss",
+            "title": "三色开关",
+            "visualId": "j4-original-1-media-map-1"
+          },
+          {
+            "id": "underground-warehouse-hgss",
+            "title": "地下仓库",
+            "visualId": "j4-original-1-media-map-2"
+          }
+        ],
+        "visualOrder": [
+          "j4-original-1-media-map-0",
+          "j4-original-1-media-map-1",
+          "j4-original-1-media-map-2",
+          "j4-original-1-scene-289",
+          "j4-original-1-scene-290",
+          "j4-original-1-media-shot-0"
+        ]
+      },
+      "mapNotes": {
+        "goldenrod-tunnel-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 67,
+              "y": 24,
+              "label": "照相区换装",
+              "kind": "story",
+              "labelX": 59,
+              "labelY": 16
+            },
+            {
+              "id": "2",
+              "x": 92,
+              "y": 81,
+              "label": "拿到地下钥匙后再来",
+              "kind": "switch",
+              "labelX": 85,
+              "labelY": 91
+            }
+          ]
+        },
+        "goldenrod-tunnel-basement-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 30,
+              "y": 40,
+              "label": "蓝 → 绿 → 红",
+              "kind": "switch",
+              "labelX": 30,
+              "labelY": 22
+            },
+            {
+              "id": "2",
+              "x": 76,
+              "y": 75,
+              "label": "紫色开关",
+              "kind": "switch",
+              "labelX": 73,
+              "labelY": 57
+            },
+            {
+              "id": "3",
+              "x": 87,
+              "y": 80,
+              "label": "进地下仓库",
+              "kind": "exit",
+              "labelX": 91,
+              "labelY": 61
+            }
+          ]
+        },
+        "underground-warehouse-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 10,
+              "y": 75,
+              "label": "仓库入口",
+              "kind": "entry"
+            },
+            {
+              "id": "2",
+              "x": 54,
+              "y": 57,
+              "label": "台长所在的凹室",
+              "kind": "goal",
+              "labelX": 62,
+              "labelY": 54
+            },
+            {
+              "id": "3",
+              "x": 95,
+              "y": 16,
+              "label": "往百货大楼",
+              "kind": "exit",
+              "labelX": 87,
+              "labelY": 9
+            }
+          ],
+          "paths": [
+            {
+              "kind": "route",
+              "points": [[10, 73], [28, 73], [28, 21], [40, 21], [40, 76], [79, 76], [79, 24], [53, 24], [53, 51]]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "j4-original-2",
+      "baseIndex": 2,
+      "place": "广播塔 3F → 观景台",
+      "action": "再上广播塔，到 3F 转向右侧，用钥匙卡打开隔断。从右侧楼梯上 4F，沿新路线到观景台。",
+      "npc": "城都 NPC 60—64",
+      "gain": "广播塔获救；可回卡吉镇",
+      "short": "回塔刷卡",
+      "trail": [
+        {
+          "title": "3F 隔断",
+          "map": "goldenrod-radio-tower-3f-hgss",
+          "lines": ["从左边办公区绕到下方通道。站到隔断旁的读卡器①前，互动开门。", "从打开的缺口往上走，转左上右半边的楼梯②。"],
+          "tip": "如果又看到假台长的办公室，说明走回了左半边。下到 3F 重新找读卡器。"
+        },
+        {
+          "title": "高层电梯",
+          "map": "goldenrod-radio-tower-5f-hgss",
+          "lines": ["沿右侧区域经过 4F，到 5F 右边的走廊。往左走到红色电梯①。", "坐电梯上观景台，完成最后的干部事件。等台长对话结束，再回卡吉镇。"]
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image292.webp",
+            "kind": "广播塔 3F 刷卡门",
+            "caption": "",
+            "visualId": "j4-original-1-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image293.webp",
+            "kind": "火箭队头子",
+            "caption": "",
+            "visualId": "j4-original-2-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "goldenrod-radio-tower-3f-hgss",
+            "title": "3F 隔断",
+            "visualId": "j4-original-2-media-map-0"
+          },
+          {
+            "id": "goldenrod-radio-tower-5f-hgss",
+            "title": "高层电梯",
+            "visualId": "j4-original-2-media-map-1"
+          }
+        ],
+        "visualOrder": [
+          "j4-original-2-media-map-0",
+          "j4-original-2-media-map-1",
+          "j4-original-1-media-shot-1",
+          "j4-original-2-media-shot-0"
+        ]
+      },
+      "mapNotes": {
+        "goldenrod-radio-tower-3f-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 83,
+              "y": 64,
+              "label": "钥匙卡读卡器",
+              "kind": "switch",
+              "labelX": 89,
+              "labelY": 48
+            },
+            {
+              "id": "2",
+              "x": 66,
+              "y": 25,
+              "label": "右侧楼梯",
+              "kind": "exit",
+              "labelX": 75,
+              "labelY": 23
+            }
+          ]
+        },
+        "goldenrod-radio-tower-5f-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 59,
+              "y": 16,
+              "label": "电梯通往观景台",
+              "kind": "exit",
+              "labelX": 68,
+              "labelY": 35
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "j4-original-3",
+      "baseIndex": 3,
+      "place": "卡吉镇 → 冰之通道 → 烟墨市",
+      "action": "从卡吉镇东口沿 44 号路进洞。1F 捡攀瀑，B1F 只推一块石头。到 B3F 后从另一侧折返，帮舞姬离开冰面。",
+      "npc": "城都 NPC 65—66",
+      "gain": "攀瀑；抵达烟墨市",
+      "short": "冰之通道",
+      "featured": "冰之通道",
+      "trail": [
+        {
+          "title": "1F 攀瀑",
+          "map": "ice-path-1f-hgss",
+          "lines": [
+            "从左下角①进洞。先滑过小冰面，沿坡道绕上去，走到左上大冰面右下角②。",
+            "从②向上滑：↑ ← ↑ ← ↓ ← ↑ →。到右边陆地，经过楼梯先不上去。",
+            "从右边小冰面左侧两个入口的上格③向右滑：→ ↓ ← ↑ ← ↓ ← ↑ →。在尽头④捡攀瀑。",
+            "退回刚才的楼梯，沿高台向右经过旅人，走右上角⑤的梯子下 B1F。"
+          ],
+          "tip": "冰面上每个箭头代表一次滑行，停稳再转向。右下的舞姬要回程才见到。"
+        },
+        {
+          "title": "B1F 推石",
+          "map": "ice-path-b1f-hgss",
+          "lines": ["只推②号石头，把它推入上方标「推」的洞。", "走到④上方标「跳」的洞口，直接跳到 B2F。"],
+          "tip": "④是路标，不用推。",
+          "frame": [0, 0, 100, 50]
+        },
+        {
+          "title": "B2F 冰场",
+          "map": "ice-path-b2f-hgss",
+          "lines": ["从④上方的洞落下后，你在 B2F 左侧冰室。", "滑到冰面中央的空地，走中间的梯子下到 B3F。"],
+          "frame": [0, 12, 51, 88]
+        },
+        {
+          "title": "B3F 过桥",
+          "map": "ice-path-b3f-hgss",
+          "lines": ["从左侧梯子落地。走上中间凸起的岩台，从上方横穿到右侧。", "走下台阶，爬右边的梯子，回到 B2F 的另一间冰室。"],
+          "tip": "下方岩石挡的是取道具的支路，主线不需要碎岩。"
+        },
+        {
+          "title": "B2F 回程",
+          "map": "ice-path-b2f-hgss",
+          "lines": ["回到右边的冰室。从③往左下走到冰边，沿高台左侧滑到下方，转向左边的梯子④。", "从④上到 B1F 的下半区。沿走廊一直往左，从最左边的梯子上到 1F。"],
+          "tip": "不用返回刚才推石的房间，也不用再下到 B3F。",
+          "frame": [60, 0, 40, 100]
+        },
+        {
+          "title": "1F 舞姬",
+          "map": "ice-path-1f-hgss",
+          "lines": [
+            "回到 1F，向下走到最后一片冰面。上沿有两格缺口，从右边一格开始滑。",
+            "按 ↓ ← ↓ →，停在舞姬⑥身后。对话同意推她一把，等她滑走。",
+            "从她刚才站的位置向下滑，沿右下角出口⑦离开，进入烟墨市。"
+          ],
+          "frame": [76, 27, 24, 43]
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image294.webp",
+            "kind": "卡吉东侧出镇",
+            "caption": "",
+            "visualId": "j4-original-3-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image295.webp",
+            "kind": "冰之通道入口",
+            "caption": "",
+            "visualId": "j4-original-3-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image296.webp",
+            "kind": "洞内领取攀瀑",
+            "caption": "",
+            "visualId": "j4-original-3-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "ice-path-1f-hgss",
+            "title": "1F 攀瀑",
+            "visualId": "j4-original-3-media-map-0"
+          },
+          {
+            "id": "ice-path-b1f-hgss",
+            "title": "B1F 推石",
+            "visualId": "j4-original-3-media-map-1"
+          },
+          {
+            "id": "ice-path-b2f-hgss",
+            "title": "B2F 冰场",
+            "visualId": "j4-original-3-media-map-2"
+          },
+          {
+            "id": "ice-path-b3f-hgss",
+            "title": "B3F 过桥",
+            "visualId": "j4-original-3-media-map-3"
+          }
+        ],
+        "visualOrder": [
+          "j4-original-3-media-map-0",
+          "j4-original-3-media-map-1",
+          "j4-original-3-media-map-2",
+          "j4-original-3-media-map-3",
+          "j4-original-3-media-shot-0",
+          "j4-original-3-media-shot-1",
+          "j4-original-3-media-shot-2"
+        ]
+      },
+      "mapNotes": {
+        "ice-path-1f-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 12,
+              "y": 95,
+              "label": "从 44 号路进洞",
+              "kind": "entry"
+            },
+            {
+              "id": "2",
+              "x": 41,
+              "y": 35,
+              "label": "大冰面起点",
+              "kind": "story",
+              "labelX": 35,
+              "labelY": 40
+            },
+            {
+              "id": "3",
+              "x": 56,
+              "y": 20,
+              "label": "从靠上的格子向右滑",
+              "kind": "story",
+              "labelX": 53,
+              "labelY": 13
+            },
+            {
+              "id": "4",
+              "x": 77,
+              "y": 19,
+              "label": "攀瀑",
+              "kind": "item",
+              "labelX": 82,
+              "labelY": 22
+            },
+            {
+              "id": "5",
+              "x": 91,
+              "y": 14,
+              "label": "下 B1F",
+              "kind": "exit"
+            },
+            {
+              "id": "6",
+              "x": 91,
+              "y": 49,
+              "label": "回程推舞姬",
+              "kind": "story",
+              "labelX": 96,
+              "labelY": 43
+            },
+            {
+              "id": "7",
+              "x": 91,
+              "y": 66,
+              "label": "出口通往烟墨市",
+              "kind": "exit"
+            }
+          ]
+        },
+        "ice-path-b1f-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "2",
+              "x": 33.8,
+              "y": 27.3,
+              "label": "只推这块石头",
+              "kind": "switch",
+              "labelX": 26.5,
+              "labelY": 26
+            },
+            {
+              "id": "推",
+              "x": 36.8,
+              "y": 22.3,
+              "label": "把②推进这个洞",
+              "kind": "entry",
+              "labelX": 32.8,
+              "labelY": 15.6
+            },
+            {
+              "id": "4",
+              "x": 57.4,
+              "y": 25.8,
+              "label": "④只作路标，不用推",
+              "kind": "story",
+              "labelX": 64,
+              "labelY": 28.2
+            },
+            {
+              "id": "跳",
+              "x": 57.4,
+              "y": 16.3,
+              "label": "从④上方的洞跳到 B2F",
+              "kind": "goal",
+              "labelX": 63.8,
+              "labelY": 11.8
+            },
+            {
+              "id": "梯",
+              "x": 22,
+              "y": 81,
+              "label": "回程：从左侧梯子回 1F",
+              "kind": "exit",
+              "labelX": 15,
+              "labelY": 77
+            }
+          ]
+        },
+        "ice-path-b2f-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "梯",
+              "x": 25,
+              "y": 64,
+              "label": "从冰面中央下到 B3F",
+              "kind": "exit",
+              "labelX": 26,
+              "labelY": 82
+            },
+            {
+              "id": "3",
+              "x": 80,
+              "y": 26,
+              "label": "回程：右半区起点",
+              "kind": "entry",
+              "labelX": 84,
+              "labelY": 14
+            },
+            {
+              "id": "4",
+              "x": 69,
+              "y": 77,
+              "label": "回程：爬梯上 B1F",
+              "kind": "exit",
+              "labelX": 65,
+              "labelY": 61
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "j4-original-4",
+      "baseIndex": 4,
+      "place": "烟墨道馆 → 龙之穴",
+      "action": "打完道馆还拿不到徽章。到道馆背后的水边向上冲浪，进龙之穴，穿过漩涡到祠堂完成长老的考验。",
+      "npc": "城都 NPC 67—70",
+      "gain": "城都第八枚徽章；下一站神奥水脉市",
+      "short": "龙之穴",
+      "trail": [
+        {
+          "title": "烟墨道馆",
+          "map": "blackthorn-gym-hgss",
+          "lines": ["踩箭头移动，踩蓝色圆点旋转。第一台：→ 旋两次 →。", "第二台：↑ 旋三次 →。", "第三台：→ 旋两次 → 旋一次 ↑3 旋一次 → 旋一次 ↑2。走到尽头找馆主。"],
+          "tip": "旋转后再看地上的箭头。打完馆主先别回港，还要去龙之穴。"
+        },
+        {
+          "title": "龙之穴",
+          "map": "dragons-den-hgss",
+          "lines": [
+            "从北边①进洞，沿通道到木栈桥②。下水向左，贴着西边往下，找到漩涡③。",
+            "用潮旋通过，沿下方水道向右绕到祠堂④的南面，从正门进去。",
+            "和长老对话完成考验，离开祠堂领徽章。回浅葱市码头坐船到神奥，再去水脉市图书馆 3F。"
+          ]
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image297.webp",
+            "kind": "烟墨道馆入口",
+            "caption": "",
+            "visualId": "j4-original-4-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image298.webp",
+            "kind": "龙之穴入口",
+            "caption": "",
+            "visualId": "j4-original-4-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image300.webp",
+            "kind": "龙之穴长老",
+            "caption": "",
+            "visualId": "j4-original-4-media-shot-2",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "blackthorn-gym-hgss",
+            "title": "烟墨道馆",
+            "visualId": "j4-original-4-media-map-0"
+          },
+          {
+            "id": "dragons-den-hgss",
+            "title": "龙之穴",
+            "visualId": "j4-original-4-media-map-1"
+          }
+        ],
+        "visualOrder": [
+          "j4-original-4-media-map-0",
+          "j4-original-4-media-map-1",
+          "j4-original-4-media-shot-0",
+          "j4-original-4-media-shot-1",
+          "j4-original-4-media-shot-2"
+        ]
+      },
+      "mapNotes": {
+        "dragons-den-hgss": {
+          "mode": "路线地标",
+          "points": [
+            {
+              "id": "1",
+              "x": 50,
+              "y": 14,
+              "label": "洞口",
+              "kind": "entry"
+            },
+            {
+              "id": "2",
+              "x": 50,
+              "y": 34,
+              "label": "栈桥下水",
+              "kind": "story"
+            },
+            {
+              "id": "3",
+              "x": 26,
+              "y": 67,
+              "label": "使用潮旋",
+              "kind": "switch"
+            },
+            {
+              "id": "4",
+              "x": 49,
+              "y": 89,
+              "label": "从南面进祠堂",
+              "kind": "goal"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image287.webp",
+    "assets/docx/image288.webp",
+    "assets/docx/image289.webp",
+    "assets/docx/image290.webp",
+    "assets/docx/image291.webp",
+    "assets/docx/image292.webp",
+    "assets/docx/image293.webp",
+    "assets/docx/image294.webp",
+    "assets/docx/image295.webp",
+    "assets/docx/image296.webp",
+    "assets/docx/image297.webp",
+    "assets/docx/image298.webp",
+    "assets/docx/image299.webp",
+    "assets/docx/image300.webp"
+  ]
+}

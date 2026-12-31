@@ -211,6 +211,7 @@ def make_report_with_candidates(
     target_moves=None, convert_maternal_with_ditto: bool = False,
     preferred_material_ids=None, cost_pricing=None, max_purchase_v=None,
     cosmetic_options: dict | None = None,
+    min_inventory_v: int = 0, min_purchase_v: int = 0, allow_lower_ditto: bool = False,
 ) -> tuple[str, list]:
     from cosmetics import ACTIVE_COSMETICS, CosmeticPolicy, monster_costume, particle_names
     policy = CosmeticPolicy.from_options(cosmetic_options, species)
@@ -223,6 +224,7 @@ def make_report_with_candidates(
             excluded_ids, intermediate_gender_strategy, need_hidden_ability, target_moves,
             convert_maternal_with_ditto or bool(policy.target_costume),
             preferred_material_ids, cost_pricing, max_purchase_v,
+            min_inventory_v, min_purchase_v, allow_lower_ditto,
         )
         accepted = []
         for candidate in candidates:
@@ -245,6 +247,7 @@ def make_report_with_candidates(
             inventory, policy, parse_iv_requirements(iv_string), excluded_ids, target_alpha=target_alpha,
             allow_alpha_materials=allow_alpha_materials, allow_ditto=allow_ditto,
             convert_maternal_with_ditto=convert_maternal_with_ditto or bool(policy.target_costume),
+            min_inventory_v=min_inventory_v, allow_lower_ditto=allow_lower_ditto,
         ) if not accepted and policy.target_particles else []
         if gap:
             report = "目标粒子缺口（没有可参与本次规划的库存携带者，已跳过路线搜索）：\n" + "\n".join(gap) + "\n\n" + report
@@ -285,6 +288,7 @@ def _make_report_with_candidates(
     preferred_material_ids: set[str] | frozenset[str] | None = None,
     cost_pricing=None,
     max_purchase_v: int | None = None,
+    min_inventory_v: int = 0, min_purchase_v: int = 0, allow_lower_ditto: bool = False,
 ) -> tuple[str, list]:
     if not species.strip():
         return "请先填写目标种类。", []
@@ -343,45 +347,6 @@ def _make_report_with_candidates(
         normalize_text(record.display_name)
         for record in breeding_family
     } or {normalize_text(resolved_species)}
-    target_inventory_genders = {
-        normalize_gender(monster.gender)
-        for monster in planning_inventory
-        if monster.planner_usable and normalize_text(monster.species) in family_keys
-    }
-    resolved_group_keys = {normalize_text(group) for group in resolved_groups if normalize_text(group)}
-    protected_alpha_materials = [
-        monster
-        for monster in planning_inventory
-        if (
-            monster.planner_usable
-            and monster.is_alpha
-            and not target_alpha
-            and not allow_alpha_materials
-            and (
-                normalize_text(monster.species) in family_keys
-                or (
-                    allow_ditto
-                    and normalize_text(monster.species) in {"百变怪", "ditto"}
-                )
-                or bool(resolved_group_keys & {normalize_text(group) for group in monster.egg_groups})
-            )
-        )
-    ]
-    eligible_inventory_dittos = [
-        monster
-        for monster in planning_inventory
-        if (
-            allow_ditto
-            and monster.planner_usable
-            and normalize_text(monster.species) in {"百变怪", "ditto"}
-            and (
-                monster.is_alpha
-                if target_alpha
-                else allow_alpha_materials or not monster.is_alpha
-            )
-        )
-    ]
-
     nature_key = normalize_nature(nature)
     reference_db = get_reference_database()
     try:
@@ -432,10 +397,63 @@ def _make_report_with_candidates(
         preferred_material_ids=frozenset(preferred_material_ids or ()),
         cost_pricing=cost_pricing,
         max_purchase_v=max_purchase_v,
+        min_inventory_v=min_inventory_v, min_purchase_v=min_purchase_v,
+        allow_lower_ditto=allow_lower_ditto,
     )
     strategy_key = "cost" if str(strategy).strip().lower() in {"cost", "省钱规划", "最省钱", "总消耗价值"} else "steps" if str(strategy).strip().lower() in {"steps", "step", "步骤优先", "孵化次数优先"} else "inventory"
     strategy_title = {"cost": "总消耗价值优先", "steps": "步骤优先", "inventory": "库存优先"}[strategy_key]
     lines: list[str] = []
+    if min_inventory_v:
+        low_count = sum(m.planner_usable and m.v_count < min_inventory_v for m in planning_inventory)
+        lines.append(f"库存最低 {min_inventory_v}V：{low_count} 只低于门槛，不参与常规配对。")
+        planning_inventory = [m for m in planning_inventory if m.v_count >= min_inventory_v]
+    target_inventory_genders = {
+        normalize_gender(monster.gender)
+        for monster in planning_inventory
+        if monster.planner_usable and normalize_text(monster.species) in family_keys
+    }
+    resolved_group_keys = {normalize_text(group) for group in resolved_groups if normalize_text(group)}
+    protected_alpha_materials = [
+        monster
+        for monster in planning_inventory
+        if (
+            monster.planner_usable
+            and monster.is_alpha
+            and not target_alpha
+            and not allow_alpha_materials
+            and (
+                normalize_text(monster.species) in family_keys
+                or (
+                    allow_ditto
+                    and normalize_text(monster.species) in {"百变怪", "ditto"}
+                )
+                or bool(resolved_group_keys & {normalize_text(group) for group in monster.egg_groups})
+            )
+        )
+    ]
+    eligible_inventory_dittos = [
+        monster
+        for monster in planning_inventory
+        if (
+            allow_ditto
+            and monster.planner_usable
+            and normalize_text(monster.species) in {"百变怪", "ditto"}
+            and (
+                monster.is_alpha
+                if target_alpha
+                else allow_alpha_materials or not monster.is_alpha
+            )
+        )
+    ]
+
+    if allow_lower_ditto and convert_maternal_with_ditto and candidates:
+        reserved_used = candidates[0].root.used_ids
+        eligible_inventory_dittos.extend(m for m in available_inventory if allow_ditto and m.id in reserved_used
+                                         and m.v_count < min_inventory_v and normalize_text(m.species) in {"百变怪", "ditto"})
+    if min_purchase_v:
+        lines.append(f"补购最低 {min_purchase_v}V" + (f"，最高 {max_purchase_v}V。" if max_purchase_v else "。"))
+    if convert_maternal_with_ditto and allow_lower_ditto:
+        lines.append("转母例外：2V～6V 公体可配低一档的百变怪，仅此配对可低于库存或补购下限 1V。公体用护腕锁定唯一未重合的 V。")
     if excluded_count:
         lines.append(f"本次规划已排除 {excluded_count} 只受保护库存素材；记录仍保留在素材库存中。")
         lines.append("")
@@ -511,9 +529,9 @@ def _make_report_with_candidates(
                 else "百变怪策略：本次不使用百变怪。"
             )
         if convert_maternal_with_ditto:
-            lines.append("转性别保护：随机性格转母使用同档位百变怪；只有携带不变之石保留目标性格并升 V 时，才允许匹配的 2V＋3V 转母。子代须保留原有有效 IV，且不低于双方档位；不使用 3V＋2V 转母。")
+            lines.append("转母须保住公体原有的目标个体值。普通公体用更高档百变怪时，必须同时锁定目标性格并升 V。")
             if nature and str(nature_strategy).strip().lower() == "chain":
-                lines.append("不变石链：目标性格公体转母时携带不变之石，保留性格与原有有效 IV；转母候选按性格分别比较。")
+                lines.append("不变石链：由目标性格的一方携带不变之石；若公体要带护腕，须由同性格的百变怪锁性格。")
             if candidates and candidates[0].root.maternal_conversion:
                 lines.append(
                     "母体转换：比较候选后，已单独使用目标公体＋百变怪锁母建立母系；"
@@ -558,6 +576,8 @@ def _make_report_with_candidates(
             lines.append("")
     else:
         lines.append("当前库存没有找到能严格保证目标结果的完整孵化链。")
+        if min_inventory_v or min_purchase_v:
+            lines.append("没有自动降低 V 数门槛。请补充符合条件的素材，或调整库存／补购最低 V 数后重试。")
         if selected_moves and offspring_record is not None:
             gap = _egg_move_gap_lines(
                 available_inventory, planning_inventory, offspring_record, selected_moves,
@@ -583,6 +603,7 @@ def _make_report_with_candidates(
 def _particle_gap_lines(
     inventory: list[Monster], policy, target_ivs, excluded_ids, *, target_alpha: bool,
     allow_alpha_materials: bool, allow_ditto: bool, convert_maternal_with_ditto: bool,
+    min_inventory_v: int = 0, allow_lower_ditto: bool = False,
 ) -> list[str]:
     """Per target particle with no usable carrier: who carries it and why each one is blocked."""
     from chain_planner import leaf_block_reason
@@ -597,6 +618,7 @@ def _particle_gap_lines(
             reason = "本次手动保护" if monster.id in excluded else leaf_block_reason(
                 monster, target_ivs, target_alpha=target_alpha, allow_alpha_materials=allow_alpha_materials,
                 allow_ditto=allow_ditto, convert_maternal_with_ditto=convert_maternal_with_ditto,
+                min_inventory_v=min_inventory_v, allow_lower_ditto=allow_lower_ditto,
             )
             groups.setdefault(reason, Counter())[monster.species] += 1
         if "" in groups:
@@ -677,6 +699,8 @@ def make_report(
     target_moves: tuple[str, ...] | list[str] | None = None,
     convert_maternal_with_ditto: bool = False,
     preferred_material_ids: set[str] | frozenset[str] | None = None,
+    min_inventory_v: int = 0, min_purchase_v: int = 0, allow_lower_ditto: bool = False,
+    max_purchase_v: int | None = None,
 ) -> str:
     report, _candidates = make_report_with_candidates(
         inventory,
@@ -696,5 +720,7 @@ def make_report(
         target_moves,
         convert_maternal_with_ditto,
         preferred_material_ids,
+        min_inventory_v=min_inventory_v, min_purchase_v=min_purchase_v,
+        allow_lower_ditto=allow_lower_ditto, max_purchase_v=max_purchase_v,
     )
     return report

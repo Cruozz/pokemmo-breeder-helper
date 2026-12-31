@@ -1,6 +1,14 @@
 package com.example.pokemmobreederhelper.ui.main
 
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalContext
+import com.example.pokemmobreederhelper.ui.guide.ParallelGuideHolder
+import com.example.pokemmobreederhelper.ui.guide.ParallelGuideScreen
+import com.example.pokemmobreederhelper.ui.reference.ReferenceScreen
+import com.example.pokemmobreederhelper.ui.reference.ReferenceViewModel
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -106,6 +114,9 @@ fun MainScreen(
     if (uri != null) viewModel.exportInventory(uri)
   }
   var showMenu by remember { mutableStateOf(false) }
+  val context = LocalContext.current
+  val guide = remember { ParallelGuideHolder() }
+  DisposableEffect(Unit) { onDispose { guide.destroy() } }
 
   Scaffold(
     modifier = modifier.fillMaxSize(),
@@ -140,17 +151,21 @@ fun MainScreen(
     },
   ) { innerPadding ->
     Column(Modifier.fillMaxSize().padding(innerPadding).imePadding()) {
-      PrimaryTabRow(selectedTabIndex = if (state.tab == MainTab.Inventory) 0 else 1) {
-        Tab(
-          selected = state.tab == MainTab.Inventory,
-          onClick = { viewModel.selectTab(MainTab.Inventory) },
-          text = { Text("素材库存 ${state.inventory.size}") },
-        )
-        Tab(
-          selected = state.tab == MainTab.Planner,
-          onClick = { viewModel.selectTab(MainTab.Planner) },
-          text = { Text("孵蛋规划") },
-        )
+      PrimaryScrollableTabRow(selectedTabIndex = state.tab.ordinal, edgePadding = 0.dp) {
+        MainTab.entries.forEach { tab ->
+          Tab(
+            selected = state.tab == tab,
+            onClick = { viewModel.selectTab(tab) },
+            text = {
+              Text(when (tab) {
+                MainTab.Inventory -> "素材库存 ${state.inventory.size}"
+                MainTab.Planner -> "孵蛋规划"
+                MainTab.Reference -> "资料"
+                MainTab.Guide -> "平行五通"
+              }, maxLines = 1)
+            },
+          )
+        }
       }
       if (state.message.isNotBlank() || state.error.isNotBlank()) {
         MessageBanner(
@@ -166,9 +181,14 @@ fun MainScreen(
               onImport = { if (!state.isPlanning) importer.launch(arrayOf("application/json", "text/json", "text/plain")) },
               onExport = { exporter.launch("pokemmo-inventory.json") })
           MainTab.Planner -> PlannerScreen(state, viewModel)
+          MainTab.Reference -> ReferenceScreen(viewModel<ReferenceViewModel>())
+          MainTab.Guide -> ParallelGuideScreen(guide.get(context))
         }
       }
     }
+  }
+  BackHandler(enabled = state.tab == MainTab.Guide) {
+    guide.view?.back { viewModel.selectTab(MainTab.Inventory) } ?: viewModel.selectTab(MainTab.Inventory)
   }
   pendingImport?.let { selected ->
     AlertDialog(onDismissRequest = { pendingImport = null }, title = { Text("导入电脑库存") },
@@ -654,6 +674,16 @@ private fun PlannerForm(state: MainScreenUiState, viewModel: MainScreenViewModel
         state.convertMaternalWithDitto -> "仅用于目标公体转母；IV 匹配时可同时保性格升 V。"
         else -> "本次规划不使用百变怪。"
       }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      if (state.convertMaternalWithDitto || state.targetCostume) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+          Column(Modifier.weight(1f)) {
+            Text("转母可用低一档百变怪", fontWeight = FontWeight.SemiBold)
+            Text("仅限能保住原有目标个体值的配对，可低于下限 1V。", style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant)
+          }
+          Switch(checked = state.allowLowerDitto, onCheckedChange = viewModel::setAllowLowerDitto, enabled = !state.isPlanning)
+        }
+      }
       HorizontalDivider()
       Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {

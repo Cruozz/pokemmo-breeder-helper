@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -6,7 +7,81 @@ import unittest
 from unittest.mock import patch
 
 from app import App
-from parallel_guide import ParallelGuideWorkspace, guide_profile, verify_guide_assets
+from parallel_guide import ParallelGuideWorkspace, guide_profile, guide_site, verify_guide_assets
+from scripts import build_parallel_guide as guide_build
+
+
+class ParallelGuideSourceTests(unittest.TestCase):
+    def test_reader_data_and_manifest_are_built_from_the_sources(self):
+        guide_build.build(check=True)
+
+    def test_sources_round_trip_without_changing_the_reader(self):
+        with tempfile.TemporaryDirectory() as directory:
+            guide_build.extract(source=Path(directory))
+            data, _header = guide_build.assemble(Path(directory))
+        self.assertEqual(guide_build.reader_data(data).encode("utf-8"), (guide_site() / "reader-data.js").read_bytes())
+
+    def test_progress_ids_images_and_pixel_theme(self):
+        data, _header = guide_build.assemble()
+        ids = [step["id"] for steps in data["detailGuides"].values() for step in steps]
+        self.assertEqual((len(data["phases"]), len(ids), len(set(ids))), (26, 132, 132))
+        self.assertIn("u1-original-0", ids)
+        images = guide_build._asset_paths(data, set())
+        self.assertTrue(images)
+        self.assertEqual({Path(path).suffix for path in images}, {".webp"})
+        self.assertFalse([path for path in (guide_site() / "assets").rglob("*") if path.suffix.lower() in {".png", ".jpg"}])
+        listed = {record["path"] for record in json.loads((guide_site() / "manifest.json").read_text(encoding="utf-8"))["files"]}
+        self.assertTrue({"pixel.css", "assets/fonts/fusion-pixel.ttf", "assets/fonts/FUSION_PIXEL_LICENSE.txt"} <= listed)
+        self.assertIn('href="pixel.css"', (guide_site() / "index.html").read_text(encoding="utf-8"))
+
+    def test_trail_steps_keep_existing_progress_and_floor_order(self):
+        data, _ = guide_build.assemble()
+        steps = data["detailGuides"]
+        shortcuts = {s["id"] for items in steps.values() for s in items if s.get("featured")}
+        self.assertTrue({"j4-original-1", "j4-original-3", "k3-original-2"} <= shortcuts)
+        self.assertEqual([stop["map"] for stop in steps["k3"][2]["trail"]],
+                         [f"silph-co-{floor}f-frlg" for floor in (5, 3, 7, 11)] + ["saffron-gym-frlg"])
+        self.assertEqual([stop["map"] for stop in steps["j4"][3]["trail"]],
+                         [f"ice-path-{floor}-hgss" for floor in ("1f", "b1f", "b2f", "b3f", "b2f", "1f")])
+        self.assertNotIn("u2-original-1", shortcuts)
+        self.assertNotIn("trail", steps["u2"][1])
+        self.assertEqual(data["stepVisuals"]["u2"][1]["maps"], [])
+
+    def test_ice_path_uses_the_single_boulder_shortcut(self):
+        data, _ = guide_build.assemble()
+        floor = data["detailGuides"]["j4"][3]["trail"][1]
+        self.assertIn("只推②", floor["lines"][0])
+        self.assertIn("④上方", floor["lines"][1])
+        points = data["stepMapNotes"]["j4"]["3"][floor["map"]]["points"]
+        marks = {point["id"]: point for point in points}
+        self.assertLess(marks["推"]["y"], marks["2"]["y"])
+        self.assertLess(marks["跳"]["y"], marks["4"]["y"])
+        self.assertFalse({"1", "3", "5"} & marks.keys())
+        johto = next(p for p in data["phases"] if p["id"] == "j4")
+        for part in [johto, data["detailGuides"]["j4"], data["stepMapNotes"]["j4"]]:
+            self.assertNotIn("四块", str(part))
+
+    def test_trails_reject_missing_directions_and_unreachable_images(self):
+        data, _ = guide_build.assemble()
+        trail = data["detailGuides"]["k3"][2]["trail"]
+        trail[0]["map"] = "ice-path-1f-hgss"
+        trail[1]["lines"] = []
+        trail[0]["frame"] = [90, 0, 20, 100]
+        visual = data["stepVisuals"]["j4"][3]
+        visual["visualOrder"][0] = visual["visualOrder"][1]
+        with self.assertRaises(guide_build.GuideError) as caught:
+            guide_build.validate(data)
+        for message in ("本步地图不匹配", "路段 2", "visualOrder", "地图预览范围无效"):
+            self.assertIn(message, str(caught.exception))
+
+    def test_invalid_sources_are_rejected(self):
+        data, _header = guide_build.assemble()
+        data["detailGuides"]["u1"][1] = {**data["detailGuides"]["u1"][1], "id": data["detailGuides"]["u1"][0]["id"]}
+        data["stepVisuals"]["u1"][0] = {**data["stepVisuals"]["u1"][0], "shots": [{"src": "assets/docx/missing.webp"}]}
+        with self.assertRaises(guide_build.GuideError) as caught:
+            guide_build.validate(data)
+        self.assertIn("步骤 id 重复", str(caught.exception))
+        self.assertIn("缺少图片：assets/docx/missing.webp", str(caught.exception))
 
 
 class ParallelGuideTests(unittest.TestCase):

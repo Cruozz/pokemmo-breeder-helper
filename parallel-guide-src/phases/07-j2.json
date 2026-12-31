@@ -1,0 +1,241 @@
+{
+  "phase": {
+    "id": "j2",
+    "order": 7,
+    "region": "johto",
+    "title": "城都 5",
+    "npc": "NPC ×39",
+    "cap": "37 → 39",
+    "kicker": "湛蓝市取药",
+    "summary": "本段从浅葱市 / 灯塔开始，推进至湛蓝道馆。",
+    "route": [
+      {
+        "name": "浅葱市",
+        "x": 33.5,
+        "y": 50,
+        "guideIndices": [0, 1],
+        "summary": "进入灯塔，上到最顶层处理剧情和 NPC，从浅葱左侧水路向下再向左，抵达湛蓝。"
+      },
+      {
+        "name": "湛蓝市",
+        "x": 19,
+        "y": 65,
+        "guideIndices": [1, 2],
+        "summary": "在宝可梦中心左边的药店拿秘药，打完湛蓝道馆领飞翔。回浅葱市码头，坐船去合众。"
+      }
+    ],
+    "steps": [
+      ["浅葱市", "进入灯塔，上到最顶层处理剧情和 NPC，从浅葱左侧水路向下再向左，抵达湛蓝。", "对应执行步骤"],
+      ["湛蓝市", "在宝可梦中心左边的药店拿秘药，打完湛蓝道馆领飞翔。回浅葱市码头，坐船去合众。", "对应执行步骤"]
+    ],
+    "focus": "这一段短而集中，打完湛蓝后马上转回合众，不要在城都额外练级。"
+  },
+  "routePlans": {
+    "start": "从浅葱市灯塔顶层接取送药任务。",
+    "finish": "湛蓝第五馆完成，秘药已取，馆外领取飞翔。",
+    "arrival": "回合众帆巴市，继续 6 号路。",
+    "requirements": ["冲浪（40、41 号水路）"],
+    "reminders": ["先保留秘药；灯塔送药和浅葱第六馆在下一次城都阶段完成。"],
+    "sources": ["parallel"]
+  },
+  "detailGuides": [
+    {
+      "id": "j2-original-0",
+      "baseIndex": 0,
+      "place": "浅葱市 / 灯塔",
+      "action": "补充除虫喷雾后进入灯塔，上到最顶层处理剧情和 NPC。",
+      "npc": "城都 NPC 34—36",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image229.webp",
+            "kind": "浅葱灯塔入口",
+            "caption": "",
+            "visualId": "j2-original-0-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image230.webp",
+            "kind": "灯塔顶层阿蜜",
+            "caption": "",
+            "visualId": "j2-original-0-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["j2-original-0-media-shot-0", "j2-original-0-media-shot-1"]
+      }
+    },
+    {
+      "id": "j2-original-1",
+      "baseIndex": 1,
+      "place": "浅葱 → 湛蓝市",
+      "action": "从浅葱左侧水路向下再向左，抵达湛蓝，PC 左边房子拿药。",
+      "npc": "城都 NPC 37",
+      "gain": "秘药",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image231.webp",
+            "kind": "向湛蓝跨海",
+            "caption": "",
+            "visualId": "j2-original-1-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "cianwood-city-hgss",
+            "title": "湛蓝市",
+            "visualId": "j2-original-1-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 550,
+              "height": 671,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.5203802421589911,
+                  "y": 0.8940295069054333,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.3047871871197645,
+                  "y": 0.5562987339352483,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "1",
+                "x": 31,
+                "y": 62,
+                "label": "湛蓝道馆；馆后门外领飞翔",
+                "kind": "goal",
+                "detail": "湛蓝道馆；馆后门外领飞翔",
+                "hidden": true
+              },
+              {
+                "id": "2",
+                "x": 52,
+                "y": 86,
+                "label": "药店；领取秘药",
+                "kind": "item",
+                "detail": "药店；领取秘药",
+                "hidden": true
+              },
+              {
+                "id": "3",
+                "x": 75,
+                "y": 85,
+                "label": "PC",
+                "kind": "heal",
+                "detail": "PC",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["j2-original-1-media-shot-0", "j2-original-1-media-map-0"]
+      }
+    },
+    {
+      "id": "j2-original-2",
+      "baseIndex": 2,
+      "place": "湛蓝道馆",
+      "action": "打完湛蓝道馆，出门和馆主的妻子对话领飞翔。秘药先留着，等打完合众吹寄道馆再交。回浅葱市码头，乘船到合众飞云市。",
+      "npc": "城都 NPC 38—39",
+      "gain": "飞翔；下一站合众帆巴市",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image233.webp",
+            "kind": "湛蓝馆主",
+            "caption": "",
+            "visualId": "j2-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image234.webp",
+            "kind": "领取飞翔",
+            "caption": "",
+            "visualId": "j2-original-2-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "cianwood-gym-hgss",
+            "title": "湛蓝道馆",
+            "visualId": "j2-original-2-media-map-0",
+            "description": "",
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50.5,
+                "y": 69,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              },
+              {
+                "id": "S",
+                "x": 38,
+                "y": 25,
+                "label": "瀑布开关",
+                "kind": "switch",
+                "detail": "先沿阶梯走到左上方，操作开关停止瀑布，再回中央挑战馆主。",
+                "hidden": true
+              }
+            ],
+            "annotation": {
+              "version": 1,
+              "width": 416,
+              "height": 368,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.3844922268263964,
+                  "y": 0.3088911922562912,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.5060793534139492,
+                  "y": 0.7487267340209379,
+                  "size": 64,
+                  "color": "#ef3340",
+                  "width": 6
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": ["j2-original-2-media-map-0", "j2-original-2-media-shot-0", "j2-original-2-media-shot-1"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image229.webp",
+    "assets/docx/image230.webp",
+    "assets/docx/image231.webp",
+    "assets/docx/image232.webp",
+    "assets/docx/image233.webp",
+    "assets/docx/image234.webp"
+  ]
+}

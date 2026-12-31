@@ -1,0 +1,218 @@
+{
+  "phase": {
+    "id": "u2",
+    "order": 8,
+    "region": "unova",
+    "title": "合众 6",
+    "npc": "NPC ×60",
+    "cap": "38 → 43",
+    "kicker": "天堂塔与吹寄道馆",
+    "summary": "帆巴市 → 电石洞穴 → 吹寄市 → 天堂塔 → 吹寄道馆。",
+    "route": [
+      {
+        "name": "帆巴市",
+        "x": 28.9,
+        "y": 54.1,
+        "guideIndices": [0],
+        "summary": "西出帆巴市，过 6 号路的桥，走到洞口清掉蛛网。"
+      },
+      {
+        "name": "吹寄市",
+        "x": 15.6,
+        "y": 39.8,
+        "guideIndices": [1, 2, 3],
+        "summary": "穿过电石洞穴到吹寄市。沿 7 号路去天堂塔，敲钟后回来打道馆。"
+      }
+    ],
+    "steps": [
+      ["帆巴市", "西出帆巴市，过 6 号路的桥，走到洞口清掉蛛网。", "对应执行步骤"],
+      ["吹寄市", "穿过电石洞穴到吹寄市。沿 7 号路去天堂塔，敲钟后回来打道馆。", "对应执行步骤"]
+    ],
+    "focus": "到吹寄市后先见馆主，走 7 号路去天堂塔顶敲钟，再回机场挑战道馆。"
+  },
+  "routePlans": {
+    "start": "从飞云市回帆巴市，往西接 6 号路。",
+    "finish": "敲响天堂塔顶的钟，回吹寄市拿到第六枚徽章。",
+    "arrival": "在浅葱市下船，去灯塔顶层交秘药。",
+    "requirements": ["城都取到的秘药先留着", "飞翔可缩短回港路程"],
+    "reminders": ["先往返天堂塔，不走 7 号路东面的螺丝山。"],
+    "sources": [],
+    "references": [
+      {
+        "title": "PokeMMO · 合众剧情",
+        "url": "https://forums.pokemmo.com/index.php?/topic/174324-合众-剧情图文攻略/"
+      },
+      {
+        "title": "黑／白 · 吹寄道馆",
+        "url": "https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Black_and_White/Part_7"
+      }
+    ]
+  },
+  "detailGuides": [
+    {
+      "id": "u2-original-0",
+      "baseIndex": 0,
+      "place": "帆巴市 → 6 号路",
+      "action": "出帆巴市西口，沿 6 号路过桥。绕过季节研究所，顺路走到有黄色蛛网的洞口。靠近触发剧情，等馆主清掉蛛网再进去。",
+      "npc": "",
+      "gain": "进入电石洞穴",
+      "short": "6 号路",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image235.webp",
+            "kind": "电石洞穴入口",
+            "caption": "",
+            "visualId": "u2-original-0-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u2-original-0-media-shot-0"]
+      }
+    },
+    {
+      "id": "u2-original-1",
+      "baseIndex": 1,
+      "place": "电石洞穴",
+      "action": "穿过电石洞穴，到达吹寄市。",
+      "npc": "合众 NPC 48—55",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image236.webp",
+            "kind": "洞内剧情 NPC",
+            "caption": "",
+            "visualId": "u2-original-1-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u2-original-1-media-shot-0"]
+      },
+      "short": "去吹寄市"
+    },
+    {
+      "id": "u2-original-2",
+      "baseIndex": 2,
+      "place": "吹寄市 → 7 号路 → 天堂塔",
+      "action": "先在吹寄市见馆主，沿 7 号路往北上天堂塔。到塔顶敲钟后，回吹寄市机场。",
+      "npc": "",
+      "gain": "馆主返回吹寄道馆",
+      "short": "天堂塔",
+      "trail": [
+        {
+          "title": "吹寄市",
+          "map": "mistralton-city-spring-b",
+          "lines": ["出洞进城，到宝可梦中心②附近触发馆主剧情。", "道馆①在机场北面，现在先走右上角③去 7 号路。"]
+        },
+        {
+          "title": "7 号路",
+          "map": "unova-route-7-spring-bw",
+          "lines": ["从吹寄市一侧沿独木桥往北，朝道路左上方的高塔走。", "看见向东延伸的岔路，先往北进天堂塔。"],
+          "tip": "东边通往螺丝山，不是这次要去的地方。"
+        },
+        {
+          "title": "塔顶敲钟",
+          "map": "celestial-tower-rooftop-bwb2w2",
+          "lines": ["进塔沿楼梯逐层向上，绕过墓碑走到露天的塔顶。", "与馆主交谈，走到钟前互动。等馆主离开，飞回吹寄市或沿原路返回。"]
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image237.webp",
+            "kind": "7 号路馆主对话",
+            "caption": "",
+            "visualId": "u2-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image238.webp",
+            "kind": "天堂塔入口",
+            "caption": "",
+            "visualId": "u2-original-2-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "mistralton-city-spring-b",
+            "title": "吹寄市",
+            "visualId": "u2-original-2-media-map-0"
+          },
+          {
+            "id": "unova-route-7-spring-bw",
+            "title": "7 号路",
+            "visualId": "u2-original-2-media-map-1"
+          },
+          {
+            "id": "celestial-tower-rooftop-bwb2w2",
+            "title": "塔顶敲钟",
+            "visualId": "u2-original-2-media-map-2"
+          }
+        ],
+        "visualOrder": [
+          "u2-original-2-media-map-0",
+          "u2-original-2-media-map-1",
+          "u2-original-2-media-map-2",
+          "u2-original-2-media-shot-0",
+          "u2-original-2-media-shot-1"
+        ]
+      }
+    },
+    {
+      "id": "u2-original-3",
+      "baseIndex": 3,
+      "place": "吹寄道馆 → 飞云市码头",
+      "action": "进机场，沿跑道往北走到道馆。炮筒从哪一面进去，就会向相反方向发射。",
+      "npc": "合众 NPC 56—60",
+      "gain": "第六枚徽章；下一站浅葱灯塔",
+      "short": "吹寄道馆",
+      "trail": [
+        {
+          "title": "前半程",
+          "map": "mistralton-gym-bw",
+          "lines": ["进入门口第一座炮筒。落地向左走，钻进第二座。", "下台阶，再从左侧进同一座炮筒，向右飞。上台阶后往下进第三座，向左飞。", "绕到下一座炮筒下方，向上钻进去。"]
+        },
+        {
+          "title": "后半程",
+          "map": "mistralton-gym-bw",
+          "lines": [
+            "从中央炮筒向右飞。绕到它的另一侧再进去，向左飞到高台。",
+            "从左边上台阶。最后四次发射方向依次是 ↓ → ↑ ←，落在馆主身边。",
+            "拿到徽章后，从馆主身后的炮筒回入口。回飞云市码头坐船去城都，进浅葱灯塔交秘药。"
+          ],
+          "tip": "箭头是飞出去的方向。跨地区要坐船，飞翔只用来回港。"
+        }
+      ],
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image239.webp",
+            "kind": "吹寄馆主",
+            "caption": "",
+            "visualId": "u2-original-3-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "mistralton-gym-bw",
+            "title": "前半程",
+            "visualId": "u2-original-3-media-map-0"
+          }
+        ],
+        "visualOrder": ["u2-original-3-media-map-0", "u2-original-3-media-shot-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image235.webp",
+    "assets/docx/image236.webp",
+    "assets/docx/image237.webp",
+    "assets/docx/image238.webp",
+    "assets/docx/image239.webp"
+  ]
+}

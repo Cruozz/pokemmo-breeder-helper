@@ -1,0 +1,311 @@
+{
+  "phase": {
+    "id": "j5",
+    "order": 18,
+    "region": "johto",
+    "title": "城都 凤王",
+    "npc": "NPC ×75",
+    "cap": "48 → 55",
+    "kicker": "铃铛塔",
+    "summary": "本段从缘朱市 / 舞台开始，推进至凤王战。",
+    "route": [
+      {
+        "name": "缘朱市",
+        "x": 46.5,
+        "y": 34,
+        "guideIndices": [0, 1, 2],
+        "summary": "回家找博士，再飞缘朱市进入舞台，进入铃铛塔，前往顶层，挑战凤王，转关都。"
+      }
+    ],
+    "steps": [
+      ["缘朱市", "回家找博士，再飞缘朱市进入舞台，进入铃铛塔，前往顶层，挑战凤王，转关都。", "对应执行步骤"]
+    ],
+    "focus": "先完成缘朱舞台事件，再进铃铛塔触发凤王剧情。"
+  },
+  "routePlans": {
+    "start": "从若叶镇博士家补完剧情，再去缘朱市舞场。",
+    "finish": "舞场事件和铃铛塔凤王剧情对战完成。",
+    "arrival": "回关东真新镇，经 21 号水路到红莲岛。",
+    "requirements": ["已完成烟墨与龙之穴剧情"],
+    "reminders": ["铃铛塔逐层路线尚未配核对过的分层图；不要用烧焦塔代替。"],
+    "sources": []
+  },
+  "detailGuides": [
+    {
+      "id": "j5-original-0",
+      "baseIndex": 0,
+      "place": "缘朱市 / 舞台",
+      "action": "回家找博士，再飞缘朱市进入舞台，处理 NPC 71—75。",
+      "npc": "城都 NPC 71—75",
+      "gain": "铃铛塔入口",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image343.webp",
+            "kind": "缘朱舞场入口",
+            "caption": "",
+            "visualId": "j5-original-0-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["j5-original-0-media-shot-0"]
+      }
+    },
+    {
+      "id": "j5-original-1",
+      "baseIndex": 1,
+      "place": "铃铛塔",
+      "action": "进入铃铛塔，按传送点顺序前往顶层。",
+      "npc": "剧情路线",
+      "gain": "凤王战准备",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image344.webp",
+            "kind": "铃铛塔入口",
+            "caption": "",
+            "visualId": "j5-original-1-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "bell-tower-1f-hgss",
+            "title": "铃铛塔1F",
+            "visualId": "j5-original-1-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.4937004218328339, 0.9313370718194717], [0.5008999656327323, 0.7938884814968007], [0.1805219583155495, 0.7860341671047276], [0.2471173910458525, 0.24605753401632388]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-2f-hgss",
+            "title": "铃铛塔2F",
+            "visualId": "j5-original-1-media-map-1",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.2723156432938633, 0.27158369325737713], [0.4379042443817251, 0.2833650330152379], [0.4163057338233368, 0.8370866174170829], [0.49010068014321145, 0.8527949825407314]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-3f-hgss",
+            "title": "铃铛塔3F",
+            "visualId": "j5-original-1-media-map-2",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.4937004218328339, 0.8665398679390482], [0.5008999656327323, 0.770325801981079], [0.8482760658324106, 0.766398710700167], [0.8392766511877009, 0.5464809398178435], [0.09952752861642987, 0.5661163962224042], [0.11572641153522113, 0.3835061243389949], [0.42710501931285766, 0.37957903305808277], [0.42170540677842394, 0.2637295106955529], [0.6142921309591078, 0.2814014873747819], [0.616092001803919, 0.37957903305808277], [0.8266775552740222, 0.3815425786985388], [0.8770740597700438, 0.2578388737741847]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-4f-hgss",
+            "title": "铃铛塔4F",
+            "visualId": "j5-original-1-media-map-3",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.8752741889252326, 0.2833650330152379], [0.8014793030260113, 0.2735472388978332], [0.8032791738708226, 0.34619869125520525], [0.7024861044581259, 0.3403079884187126], [0.704285975302937, 0.41295944077608465], [0.6232915456038174, 0.41492298641654074], [0.6250914164486286, 0.49346500978015656], [0.12112603917481822, 0.47186594182001546], [0.1283255527643899, 0.2637295106955529]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-5f-hgss",
+            "title": "铃铛塔5F",
+            "visualId": "j5-original-1-media-map-4",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.12652568191957866, 0.2656930563360089], [0.12472581107476742, 0.18322387577635657], [0.5926936204007195, 0.18715096705726872], [0.5818943953318519, 0.2558753281337286], [0.2543168744250975, 0.2578388737741847], [0.2471173910458525, 0.4561575766963669], [0.3011136674418234, 0.4640117592581912], [0.29751392575220087, 0.8881389358991895], [0.41990547551295926, 0.8861753243436089], [0.4127059921337143, 0.8272688232996782]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-6f-hgss",
+            "title": "铃铛塔6F",
+            "visualId": "j5-original-1-media-map-5",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.4163057338233368, 0.8429771884233267], [0.43970411522653635, 0.6387679144949007], [0.8950728890594631, 0.6289501203774959], [0.8932729577939984, 0.39725100973731176], [0.08332864569763862, 0.3835061243389949], [0.08692838738726111, 0.6505491883376371], [0.12472581107476742, 0.632877211658408]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-7f-hgss",
+            "title": "铃铛塔7F",
+            "visualId": "j5-original-1-media-map-6",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 352,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.1283255527643899, 0.6466220970567249], [0.13552506635396158, 0.3599435107383977], [0.8050790447156339, 0.34619869125520525], [0.8050790447156339, 0.7389089399035332], [0.4937004218328339, 0.7271276660607968], [0.5044997073223548, 0.8920660271801015]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-8f-hgss",
+            "title": "铃铛塔8F",
+            "visualId": "j5-original-1-media-map-7",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 384,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.16131309449500345, 0.3834943700322117], [0.163276579953584, 0.6348212337746655]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-9f-hgss",
+            "title": "铃铛塔9F",
+            "visualId": "j5-original-1-media-map-8",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 384,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.7032367288908341, 0.23230559424288583], [0.21825433757659926, 0.2558674856589564], [0.21629085211801874, 0.348151565864658], [0.12400677191231711, 0.3756404281978896]]
+                }
+              ]
+            }
+          },
+          {
+            "id": "bell-tower-10f-hgss",
+            "title": "铃铛塔10F",
+            "visualId": "j5-original-1-media-map-9",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 384,
+              "height": 384,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.33410034215492346, 0.5503911613163901], [0.4479828283181151, 0.5798435091082023], [0.4990335820674172, 0.8056450618891091]]
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": [
+          "j5-original-1-media-shot-0",
+          "j5-original-1-media-map-0",
+          "j5-original-1-media-map-1",
+          "j5-original-1-media-map-2",
+          "j5-original-1-media-map-3",
+          "j5-original-1-media-map-4",
+          "j5-original-1-media-map-5",
+          "j5-original-1-media-map-6",
+          "j5-original-1-media-map-7",
+          "j5-original-1-media-map-8",
+          "j5-original-1-media-map-9"
+        ]
+      }
+    },
+    {
+      "id": "j5-original-2",
+      "baseIndex": 2,
+      "place": "凤王战",
+      "action": "在塔顶触发凤王剧情并完成对战，结束后按轮换顺序前往关东。",
+      "npc": "Boss：凤王",
+      "gain": "城都凤王完成；转关东红莲岛",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image348.webp",
+            "kind": "铃铛塔顶剧情",
+            "caption": "",
+            "visualId": "j5-original-2-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["j5-original-2-media-shot-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image342.webp",
+    "assets/docx/image343.webp",
+    "assets/docx/image344.webp",
+    "assets/docx/image345.webp",
+    "assets/docx/image346.webp",
+    "assets/docx/image347.webp",
+    "assets/docx/image348.webp",
+    "assets/docx/image349.webp"
+  ]
+}

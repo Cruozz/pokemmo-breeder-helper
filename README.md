@@ -4,8 +4,8 @@ Windows 只读 OCR、素材库存与孵蛋规划工具，同时提供原生 Andr
 
 | 平台 | 当前版本 | 功能 |
 | --- | --- | --- |
-| Windows | **0.2.56** | OCR、库存、规划与执行、市场行情、离线攻略 |
-| Android | **0.10.11** | 实时浮窗 / 截图 / 录屏采集、库存、规划与执行、费用与补购设置 |
+| Windows | **0.2.60** | OCR、库存、规划与执行、市场行情、资料、平行五通攻略 |
+| Android | **0.10.15** | 实时浮窗 / 截图 / 录屏采集、库存、规划与执行、费用与补购设置、资料、平行五通攻略 |
 
 下载见 [GitHub Releases](https://github.com/Cruozz/pokemmo-breeder-helper/releases)。APK 文件名包含 Android 版本；Windows 标签和 APK 版本分别维护。Android 需要 Android 8.0+，支持 arm64-v8a / x86_64。覆盖安装保留数据，请勿为升级卸载应用。
 
@@ -13,12 +13,19 @@ Windows 只读 OCR、素材库存与孵蛋规划工具，同时提供原生 Andr
 
 ## 本次更新
 
+- 0.2.60 / 安卓 0.10.15：库存和补购分别设置最低 V 数。例如库存选 2V、补购选不限，已有的 1V 不参与常规配对，缺材料时仍可建议买 1V。
+- 「转母可用低一档百变怪」默认关闭。开启后，2V～6V 公体可用少一个 V 的匹配百变怪锁母。公体带护腕，若还要锁性格，百变怪须是目标性格并带不变之石。
+
+- 0.2.59 / 安卓 0.10.14：平行五通总览可直达满金地道、冰之通道和西尔佛公司。点楼层看走法，点图看全层。冰之通道 B1F 只把②推入上方的洞，再从④上方跳下。原有勾选和阅读位置保留。
+
+- 0.2.58 / 安卓 0.10.13：解除双端孵蛋路线规划对精灵实时行情挂牌的强绑定，库存不足时直接按孵蛋规则与“补购最高 V 数”给出待采购补购方案，不再因第三方精灵行情停更或断网而规划失败；同步适配 `tool.lzpoke.com` 新版拆分行情接口与日 K 历史数据，恢复电脑端「市场行情」刷新与不变之石实时道具挂牌自动报价。
+- 0.2.57 / 安卓 0.10.12：安卓新增「资料」页（精灵图鉴、群怪分布、努力值纯点，带游戏时钟与“现在可遇／现在遇不到”标注）和「平行五通」攻略页，与电脑端使用同一份离线资料和攻略，阅读进度保存在手机上。平行五通换成与软件一致的 GBA 像素风；685 张配图改为 WebP（约 45 MB → 17 MB），步骤编号不变，已勾选的进度保留。攻略内容拆成可编辑的 `parallel-guide-src/`，由 `scripts/build_parallel_guide.py` 生成并校验。
 - 路线导图更好拖：按住左键在任意位置（包括卡片上）拖动即可平移，单击仍看详情、勾选核销；滚轮上下滚动、Shift+滚轮左右，Ctrl+滚轮缩放（最大 200%），放大后金字塔和横向树底部的精灵都能拖到眼前。
 - “路线”区固定为一屏高：页面滚到路线处，导图或文字步骤连同滚动条完整显示；滚轮先把路线区滚进屏幕，再滚动路线本身，到头后继续滚动页面。修复上方表单和说明较长时文字步骤被挤得看不见的问题。
 - 重绘提速：路线文字改用轻量绘制，缩放一步约快 4 倍，页面滚动时的重绘也更快。
 - 0.2.56：资料页顶部显示当前游戏时间、时段和季节（按服务器 UTC 时间推算，现实 1 小时＝游戏 4 小时，季节按月轮换），以及距下个时段还有多久；群怪分布、精灵图鉴野外分布和努力值纯点的卡片标出“现在可遇／现在遇不到”，遇不到的变灰并写明哪个时段或季节才有，小方格里红框是当前季节和时段。
 - 0.2.55：修复 0.2.54 规划页出现大片空白、按钮行被拉开的问题；文字步骤每次切换都重新排版，万一绘制出错会直接显示错误并写入本机 `ui-errors.log`。
-- 详见 [Windows 0.2.56](docs/releases/windows/DESKTOP_0256_NOTES.md)、[Windows 0.2.55](docs/releases/windows/DESKTOP_0255_NOTES.md)、[Windows 0.2.54](docs/releases/windows/DESKTOP_0254_NOTES.md) 与 [Android 0.10.11](docs/releases/android/ANDROID_0111_NOTES.md)；孵蛋规则保持 0.2.43。
+- 详见 [Windows 0.2.60](docs/releases/windows/DESKTOP_0260_NOTES.md)、[Android 0.10.15](docs/releases/android/ANDROID_0115_NOTES.md)、[Windows 0.2.59](docs/releases/windows/DESKTOP_0259_NOTES.md)、[Android 0.10.14](docs/releases/android/ANDROID_0114_NOTES.md)、[Windows 0.2.58](docs/releases/windows/DESKTOP_0258_NOTES.md)、[Android 0.10.13](docs/releases/android/ANDROID_0113_NOTES.md)、[Windows 0.2.57](docs/releases/windows/DESKTOP_0257_NOTES.md)、[Android 0.10.12](docs/releases/android/ANDROID_0112_NOTES.md)、[Windows 0.2.56](docs/releases/windows/DESKTOP_0256_NOTES.md) 与 [Windows 0.2.55](docs/releases/windows/DESKTOP_0255_NOTES.md)；孵蛋规则保持 0.2.43。
 
 ### 本地名字词典
 

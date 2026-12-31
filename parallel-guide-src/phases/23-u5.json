@@ -1,0 +1,270 @@
+{
+  "phase": {
+    "id": "u5",
+    "order": 23,
+    "region": "unova",
+    "title": "合众 冠军之路",
+    "npc": "NPC ×97",
+    "cap": "56 → 联盟",
+    "kicker": "冠军之路 02",
+    "summary": "本段从双龙市 → 合众冠军之路开始，推进至魁奇思战。",
+    "route": [
+      {
+        "name": "双龙市",
+        "x": 51.5,
+        "y": 25.5,
+        "guideIndices": [0],
+        "summary": "从双龙市向北进入 10 号路，完成黑连对战，经八徽章检查进入冠军之路。"
+      },
+      {
+        "name": "合众联盟",
+        "x": 66.4,
+        "y": 8.8,
+        "guideIndices": [0, 1, 2, 3],
+        "summary": "完成四天王挑战，四天王后进入 N 的城堡，完成 N 对战与传说宝可梦事件，完成魁奇思剧情对战和合众主线，随后回飞云市码头坐船前往丰缘。"
+      }
+    ],
+    "steps": [
+      ["双龙市", "从双龙市向北进入 10 号路，完成黑连对战，经八徽章检查进入冠军之路。", "对应执行步骤"],
+      ["合众联盟", "完成四天王挑战，四天王后进入 N 的城堡，完成 N 对战与传说宝可梦事件，完成魁奇思剧情对战和合众主线，随后回飞云市码头坐船前往丰缘。", "对应执行步骤"]
+    ],
+    "focus": "四天王后还有 N 的城堡与魁奇思剧情，不要打完四天王就离开。"
+  },
+  "routePlans": {
+    "start": "从双龙市向北，经 10 号路与八徽章检查进入冠军之路。",
+    "finish": "四天王、N 的城堡和魁奇思剧情战完成。",
+    "arrival": "回丰缘绿岭市，经 127、128 号水路到彩幽。",
+    "requirements": ["合众八枚徽章；联盟前上限 56"],
+    "reminders": ["N 城堡的对战与传说宝可梦事件按当前游戏提示完成；不把不同版本的触发顺序写成固定步骤。"],
+    "sources": []
+  },
+  "detailGuides": [
+    {
+      "id": "u5-original-0",
+      "baseIndex": 0,
+      "place": "双龙市 → 合众冠军之路",
+      "action": "从双龙市向北进入 10 号路，完成黑连对战，经八徽章检查进入冠军之路。对照下方室外与洞内图，按洞口字母切换楼层。",
+      "npc": "合众 NPC 96—97",
+      "gain": "合众联盟入口",
+      "visuals": {
+        "shots": [],
+        "maps": [
+          {
+            "id": "victory-road-bw",
+            "title": "合众冠军之路全图",
+            "visualId": "u5-original-0-media-map-2",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 1920,
+              "height": 1375,
+              "elements": [
+                {
+                  "type": "number",
+                  "number": 1,
+                  "x": 0.48945947426612924,
+                  "y": 0.8839531310511044,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 8
+                },
+                {
+                  "type": "number",
+                  "number": 2,
+                  "x": 0.4920171820947085,
+                  "y": 0.7732358151468819,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 8
+                },
+                {
+                  "type": "number",
+                  "number": 3,
+                  "x": 0.668454149780662,
+                  "y": 0.8509523564334908,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 8
+                },
+                {
+                  "type": "number",
+                  "number": 4,
+                  "x": 0.5549245946512624,
+                  "y": 0.6632690884872297,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 8
+                },
+                {
+                  "type": "number",
+                  "number": 5,
+                  "x": 0.4231259222879731,
+                  "y": 0.6650912284680908,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 8
+                },
+                {
+                  "type": "number",
+                  "number": 6,
+                  "x": 0.5229536457143813,
+                  "y": 0.38903284641217273,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 8
+                },
+                {
+                  "type": "number",
+                  "number": 7,
+                  "x": 0.6293060307553109,
+                  "y": 0.5275175702631537,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 8
+                },
+                {
+                  "type": "arrow",
+                  "color": "#ef3340",
+                  "width": 8,
+                  "points": [[0.5523147349833946, 0.3981436853368474], [0.5927677713978277, 0.5493835975844099]]
+                },
+                {
+                  "type": "number",
+                  "number": 8,
+                  "x": 0.5275209063555759,
+                  "y": 0.29701333504235705,
+                  "size": 28,
+                  "color": "#ef3340",
+                  "width": 8
+                }
+              ]
+            }
+          }
+        ],
+        "visualOrder": ["u5-original-0-media-map-2"]
+      }
+    },
+    {
+      "id": "u5-original-1",
+      "baseIndex": 1,
+      "place": "合众四天王",
+      "action": "完成幽灵、恶、超能、格斗四天王挑战；原文从左到右推进，不是强制顺序。",
+      "npc": "联盟四天王",
+      "gain": "四天王挑战完成",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image381.webp",
+            "kind": "四天王大厅",
+            "caption": "",
+            "visualId": "u5-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image382.webp",
+            "kind": "婉龙",
+            "caption": "",
+            "visualId": "u5-original-1-media-shot-1",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image383.webp",
+            "kind": "越橘",
+            "caption": "",
+            "visualId": "u5-original-1-media-shot-2",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image384.webp",
+            "kind": "嘉德丽雅",
+            "caption": "",
+            "visualId": "u5-original-1-media-shot-3",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image385.webp",
+            "kind": "连武",
+            "caption": "",
+            "visualId": "u5-original-1-media-shot-4",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "pok-mon-league-bw",
+            "title": "合众联盟",
+            "visualId": "u5-original-1-media-map-0",
+            "description": ""
+          }
+        ],
+        "visualOrder": [
+          "u5-original-1-media-shot-0",
+          "u5-original-1-media-shot-1",
+          "u5-original-1-media-shot-2",
+          "u5-original-1-media-shot-3",
+          "u5-original-1-media-shot-4",
+          "u5-original-1-media-map-0"
+        ]
+      }
+    },
+    {
+      "id": "u5-original-2",
+      "baseIndex": 2,
+      "place": "N 战",
+      "action": "四天王后进入 N 的城堡，按当前游戏提示完成 N 对战与传说宝可梦事件。确认剧情推进后再进入魁奇思战。",
+      "npc": "N + Boss",
+      "gain": "N 的城堡剧情",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image386.webp",
+            "kind": "城堡传奇剧情",
+            "caption": "",
+            "visualId": "u5-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image387.webp",
+            "kind": "N 战场景",
+            "caption": "",
+            "visualId": "u5-original-2-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u5-original-2-media-shot-0", "u5-original-2-media-shot-1"]
+      }
+    },
+    {
+      "id": "u5-original-3",
+      "baseIndex": 3,
+      "place": "魁奇思战",
+      "action": "完成魁奇思剧情对战和合众主线，随后回飞云市码头坐船前往丰缘。",
+      "npc": "N 他爹 + Boss",
+      "gain": "合众联盟线结束；转丰缘",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image388.webp",
+            "kind": "魁奇思战场景",
+            "caption": "",
+            "visualId": "u5-original-3-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u5-original-3-media-shot-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image381.webp",
+    "assets/docx/image382.webp",
+    "assets/docx/image383.webp",
+    "assets/docx/image384.webp",
+    "assets/docx/image385.webp",
+    "assets/docx/image386.webp",
+    "assets/docx/image387.webp",
+    "assets/docx/image388.webp"
+  ]
+}

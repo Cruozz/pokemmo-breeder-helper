@@ -15,8 +15,8 @@ android {
         applicationId = "com.example.pokemmobreederhelper"
         minSdk = 26
         targetSdk = 36
-        versionCode = 29
-        versionName = "0.10.11"
+        versionCode = 33
+        versionName = "0.10.15"
         buildConfigField("String", "PLANNER_RULES_VERSION", "\"$plannerRulesVersion\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
@@ -91,6 +91,29 @@ chaquopy {
       srcDir(plannerPythonDir)
     }
   }
+}
+
+// The offline 平行五通 guide is shared with Windows; the pixel font comes from res/font instead.
+abstract class SyncParallelGuide : DefaultTask() {
+  @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val source: DirectoryProperty
+  @get:OutputDirectory abstract val output: DirectoryProperty
+  @get:javax.inject.Inject abstract val files: FileSystemOperations
+
+  @TaskAction fun copy() {
+    files.sync {
+      from(source) { exclude("self-test.js", "manifest.json", "assets/fonts/**") }
+      into(output.dir("parallel-guide"))
+    }
+  }
+}
+
+val syncParallelGuide by tasks.registering(SyncParallelGuide::class) {
+  source.set(rootProject.layout.projectDirectory.dir("../assets/parallel-guide"))
+  output.set(layout.buildDirectory.dir("generated/assets/guide"))
+}
+
+androidComponents {
+  onVariants { variant -> variant.sources.assets?.addGeneratedSourceDirectory(syncParallelGuide, SyncParallelGuide::output) }
 }
 
 tasks.named("preBuild").configure {

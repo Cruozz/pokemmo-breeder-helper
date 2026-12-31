@@ -1,0 +1,206 @@
+{
+  "phase": {
+    "id": "s3",
+    "order": 15,
+    "region": "sinnoh",
+    "title": "神奥 7",
+    "npc": "NPC ×53",
+    "cap": "46 → 52",
+    "kicker": "冰雪路线",
+    "summary": "本段从水脉 → 帷幕市开始，推进至雪峰道馆。",
+    "route": [
+      {
+        "name": "水脉市",
+        "x": 5.5,
+        "y": 73,
+        "guideIndices": [0],
+        "summary": "到水脉市图书馆 3F 触发湖区剧情，再回帷幕市。"
+      },
+      {
+        "name": "帷幕市",
+        "x": 72,
+        "y": 56,
+        "guideIndices": [0],
+        "summary": "向下到立志湖，飞双叶镇。"
+      },
+      {
+        "name": "双叶镇",
+        "x": 31.5,
+        "y": 95.5,
+        "guideIndices": [1],
+        "summary": "飞双叶镇前往心齐湖，飞神和。"
+      },
+      {
+        "name": "神和镇",
+        "x": 48,
+        "y": 46,
+        "guideIndices": [2],
+        "summary": "向左进洞，往上走到 216、217 号路，拾取攀岩（重点），到雪峰。"
+      },
+      {
+        "name": "雪峰市",
+        "x": 38,
+        "y": 6.5,
+        "guideIndices": [2, 3],
+        "summary": "打完雪峰道馆，回野原市水边找跨区船员，坐船去关东。"
+      }
+    ],
+    "steps": [
+      ["水脉市", "到水脉市图书馆 3F 触发湖区剧情，再回帷幕市。", "对应执行步骤"],
+      ["帷幕市", "向下到立志湖，飞双叶镇。", "对应执行步骤"],
+      ["双叶镇", "飞双叶镇前往心齐湖，飞神和。", "对应执行步骤"],
+      ["神和镇", "向左进洞，往上走到 216、217 号路，拾取攀岩（重点），到雪峰。", "对应执行步骤"],
+      ["雪峰市", "打完雪峰道馆，回野原市水边找跨区船员，坐船去关东。", "对应执行步骤"]
+    ],
+    "focus": "雪地区域重点确认 217 号路攀岩拾取点及雪峰市出口。"
+  },
+  "routePlans": {
+    "start": "回水脉市图书馆三楼，触发湖区事件。",
+    "finish": "立志湖、心齐湖事件完成；217 号路取得攀岩，打完雪峰第七馆。",
+    "arrival": "回关东彩虹市，处理火箭队游戏厅。",
+    "requirements": ["怪力（天冠山北行通路）"],
+    "reminders": ["立志湖与心齐湖是两个不同目的地；最后从神和镇走雪地去雪峰。"],
+    "sources": []
+  },
+  "detailGuides": [
+    {
+      "id": "s3-original-0",
+      "baseIndex": 0,
+      "place": "水脉 → 帷幕市",
+      "action": "从野原市回水脉市，上图书馆 3F 触发湖区剧情。飞回帷幕市，向下走到立志湖。",
+      "npc": "剧情转场",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image301.webp",
+            "kind": "水脉图书馆剧情",
+            "caption": "",
+            "visualId": "s3-original-0-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s3-original-0-media-shot-0"]
+      }
+    },
+    {
+      "id": "s3-original-1",
+      "baseIndex": 1,
+      "place": "双叶镇 → 心齐湖",
+      "action": "飞双叶镇前往心齐湖，处理湖边 NPC 和剧情。",
+      "npc": "神奥 NPC 47—49",
+      "gain": "湖区剧情",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image302.webp",
+            "kind": "心齐湖入口",
+            "caption": "",
+            "visualId": "s3-original-1-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image303.webp",
+            "kind": "湖边银河队事件",
+            "caption": "",
+            "visualId": "s3-original-1-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s3-original-1-media-shot-0", "s3-original-1-media-shot-1"]
+      }
+    },
+    {
+      "id": "s3-original-2",
+      "baseIndex": 2,
+      "place": "神和镇 → 216/217号路",
+      "action": "飞神和镇向左进洞，往上走到 216、217 号路，处理沿途 NPC 并拾取攀岩。",
+      "npc": "神奥 NPC 50—52",
+      "gain": "攀岩",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image304.webp",
+            "kind": "天冠山北侧出口",
+            "caption": "",
+            "visualId": "s3-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image306.webp",
+            "kind": "217 号路领取攀岩",
+            "caption": "",
+            "visualId": "s3-original-2-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["s3-original-2-media-shot-0", "s3-original-2-media-shot-1"]
+      }
+    },
+    {
+      "id": "s3-original-3",
+      "baseIndex": 3,
+      "place": "雪峰道馆",
+      "action": "完成雪峰道馆后，回野原市水边找跨区船员。坐船到关东枯叶市，再回彩虹市游戏厅。",
+      "npc": "神奥 NPC 53",
+      "gain": "雪峰第 7 馆完成；转关东",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image308.webp",
+            "kind": "雪峰道馆入口",
+            "caption": "",
+            "visualId": "s3-original-3-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [
+          {
+            "id": "snowpoint-gym-pt",
+            "title": "雪峰道馆",
+            "visualId": "s3-original-3-media-map-0",
+            "description": "",
+            "annotation": {
+              "version": 1,
+              "width": 336,
+              "height": 368,
+              "elements": [
+                {
+                  "type": "path",
+                  "color": "#ef3340",
+                  "width": 6,
+                  "points": [[0.4900604956952515, 0.9461156473722111], [0.4922731079042301, 0.8046970614170071], [0.007709585753002688, 0.7824741368915331], [0.009922197961981308, 0.29963064425185965], [0.8816940451028547, 0.32993467539867727], [0.8728435962669402, 0.35215759992415124], [0.16259292317647597, 0.33801571420103743], [0.15816766162044413, 0.8046970614170071], [0.01656005315795447, 0.7986363501342205], [0.027623151340922178, 0.125887767449248], [0.2068452787702722, 0.1339688740705917], [0.21127054032630405, 0.4309479317041134], [0.7312359692354132, 0.45923163533135747], [0.7201728339143709, 0.4753938485740448], [0.3086257374878856, 0.46731267413371763], [0.3086257374878856, 0.5562043722356135], [0.6958340253394568, 0.5764071048794809], [0.6980467118245847, 0.6248934733316089], [0.3019879008609497, 0.606711068207315], [0.3219014850179065, 0.7319675765577986], [0.17808124577740092, 0.7137851714335047], [0.18693173175139, 0.7764134256087466], [0.5055488554342511, 0.7925755032134669], [0.5033362432252725, 0.09962432352259397]]
+                }
+              ]
+            },
+            "landmarks": [
+              {
+                "id": "G",
+                "x": 50,
+                "y": 8,
+                "label": "馆主位置",
+                "kind": "goal",
+                "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。",
+                "hidden": true
+              }
+            ]
+          }
+        ],
+        "visualOrder": ["s3-original-3-media-shot-0", "s3-original-3-media-map-0"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image301.webp",
+    "assets/docx/image302.webp",
+    "assets/docx/image303.webp",
+    "assets/docx/image304.webp",
+    "assets/docx/image305.webp",
+    "assets/docx/image306.webp",
+    "assets/docx/image307.webp",
+    "assets/docx/image308.webp"
+  ]
+}

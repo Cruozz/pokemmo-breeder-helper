@@ -14,3 +14,5 @@ breeding_cost.py
 market_data.py
 live_data.py
 ocr_engine.py
+guide_data.py
+dex_data.py

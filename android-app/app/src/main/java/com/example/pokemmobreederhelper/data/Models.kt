@@ -120,6 +120,9 @@ data class PlanRequest(
   @SerialName("target_particles") val targetParticles: List<String> = emptyList(),
   @SerialName("target_costume") val targetCostume: Boolean = false,
   @SerialName("costume_lineage") val costumeLineage: String = "",
+  @SerialName("min_inventory_v") val minInventoryV: Int = 0,
+  @SerialName("min_purchase_v") val minPurchaseV: Int = 0,
+  @SerialName("allow_lower_ditto") val allowLowerDitto: Boolean = false,
 )
 
 @Serializable

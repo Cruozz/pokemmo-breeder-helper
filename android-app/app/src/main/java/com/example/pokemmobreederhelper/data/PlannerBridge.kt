@@ -7,7 +7,7 @@ import kotlinx.serialization.encodeToString
 
 class PlannerBridge(context: Context) {
   internal val applicationContext: Context = context.applicationContext
-  private companion object { val startupLock = Any() }
+  internal companion object { val startupLock = Any() }
   private val python: Python
   private val module by lazy { python.getModule("mobile_bridge") }
 

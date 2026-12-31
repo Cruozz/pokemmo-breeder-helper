@@ -186,3 +186,41 @@ class MarketClientTests(unittest.TestCase):
         with self.assertRaises(MarketError) as caught:
             client.snapshot()
         self.assertEqual(caught.exception.retry_after, 7200)
+
+    def test_split_views_and_ohlc_history_format(self):
+        items_payload = {
+            'itemSourceUpdatedAt': '2026-12-07T00:00:25Z',
+            'itemsStale': False,
+            'pokemonSourceUpdatedAt': '2026-10-30T13:11:51Z',
+            'pokemonStale': True,
+            'items': [{'id': 5229, 'price': 4860, 'quantity': 5415, 'listings': 189, 'updatedAt': '2026-12-07T00:00:25Z'}],
+        }
+        poke_payload = {
+            'pokemonSourceUpdatedAt': '2026-10-30T13:11:51Z',
+            'pokemonStale': True,
+            'species': [{'familyId': 129, 'lowestPrice': 1700, 'quantity': 7070, 'listings': 7070,
+                         'malePrice': 1800, 'femalePrice': 1000, 'alphaPrice': 139999}],
+            'eggGroups': [{'name': '龙组', 'base1vPrice': 3539, 'male1vPrice': 3929, 'female1vPrice': 3148},
+                          {'name': '百变怪组', 'base1vPrice': 4100}],
+            'particles': [{'id': 'particle-10', 'price': 7999999, 'listings': 20, 'quantity': 20}],
+        }
+        responses = []
+        for data in (items_payload, poke_payload):
+            resp = Mock(url=API_URL, headers={})
+            resp.__enter__ = Mock(return_value=resp)
+            resp.__exit__ = Mock(return_value=False)
+            resp.read.return_value = json.dumps(data).encode()
+            responses.append(resp)
+        opener = Mock()
+        opener.open.side_effect = responses
+        snap = MarketClient(opener).snapshot()
+        self.assertEqual(snap.items[5229].price, 4860)
+        self.assertFalse(snap.items[5229].stale)
+        self.assertTrue(snap.stale)
+        catalog = load_catalog()
+        egg_rows = pokemon_rows(snap, catalog, mode='蛋组1V', egg_group='龙组')
+        self.assertEqual([(r.series, r.quote.price) for r in egg_rows], [('male', 3929), ('female', 3148)])
+        ditto_rows = pokemon_rows(snap, catalog, mode='蛋组1V', egg_group='百变怪')
+        self.assertEqual([(r.series, r.quote.price) for r in ditto_rows], [('all', 4100)])
+        points = parse_history({'history': [{'time': 1794009600, 'open': 5490, 'high': 5600, 'low': 5100, 'close': 5200, 'volume': 2467}]})
+        self.assertEqual(candles(points, 86400)[0][1:], (5490, 5600, 5100, 5200))

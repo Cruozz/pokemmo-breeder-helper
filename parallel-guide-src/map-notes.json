@@ -1,0 +1,1806 @@
+{
+  "azalea-gym-hgss": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 22,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "blackthorn-gym-hgss": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 7,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "canalave-gym-4f-dppt": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 51.5,
+        "y": 4,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "castelia-gym-bw": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 9,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "celadon-gym-frlg": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 23,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "cerulean-gym-frlg": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 33,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "cianwood-gym-hgss": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50.5,
+        "y": 69,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      },
+      {
+        "id": "S",
+        "x": 38,
+        "y": 25,
+        "label": "瀑布开关",
+        "kind": "switch",
+        "detail": "先沿阶梯走到左上方，操作开关停止瀑布，再回中央挑战馆主。"
+      }
+    ]
+  },
+  "cinnabar-gym-frlg": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 18.5,
+        "y": 19,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ],
+    "note": "答对各房间的问题可开启门并绕过训练家；红色战斗并非全部强制。地图只标馆主，随机/题目机关以当前游戏为准。"
+  },
+  "dewford-gym-e": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 20,
+        "y": 11,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "ecruteak-gym-hgss": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 31,
+        "y": 10,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "eterna-gym-pt": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 14,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "fortree-gym-e": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 77,
+        "y": 10,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "fuchsia-gym-frlg": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 61,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "goldenrod-gym-hgss": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 47,
+        "y": 27,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "hearthome-gym-pt": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 18,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "lavaridge-gym-1f-e": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 79.4,
+        "y": 42.4,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "mahogany-gym-hgss": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 52,
+        "y": 8,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "mauville-gym-e": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 11,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "mistralton-gym-bw": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 16,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "mossdeep-gym-e": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 92.5,
+        "y": 21,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "nacrene-gym-basement-bw": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 60,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "nimbasa-gym-bw": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 15,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "olivine-gym-hgss": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 17,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "opelucid-gym-b": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 45.5,
+        "y": 6,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "oreburgh-gym-dppt": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 23,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "pastoria-gym-dppt": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 10,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "petalburg-gym-e": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 6,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "pewter-gym-frlg": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 35,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "rustboro-gym-e": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 10,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "saffron-gym-frlg": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 46,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "snowpoint-gym-pt": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 8,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "sootopolis-gym-1f-e": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 10,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "striaton-gym-bw": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 14,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "sunyshore-gym-third-room-dppt": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 13,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "veilstone-gym-pt": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 47,
+        "y": 15,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "vermilion-gym-frlg": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 11,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ],
+    "note": "垃圾桶开关位置会随机变化，不固定绘制“第几个桶”。找到第一个后，第二个在相邻桶中。"
+  },
+  "violet-gym-hgss": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 40,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "viridian-gym-frlg": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 11,
+        "y": 10,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "accumula-town-spring-bw": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 80,
+        "y": 54,
+        "label": "PC 门口博士对话",
+        "kind": "story",
+        "detail": "PC 门口博士对话"
+      },
+      {
+        "id": "2",
+        "x": 50,
+        "y": 56,
+        "label": "等离子团集会广场",
+        "kind": "story",
+        "detail": "等离子团集会广场"
+      }
+    ]
+  },
+  "celestic-town-pt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 50,
+        "y": 41,
+        "label": "壁画洞口",
+        "kind": "story",
+        "detail": "壁画洞口"
+      }
+    ]
+  },
+  "cerulean-city-frlg": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 66,
+        "y": 53,
+        "label": "华蓝道馆",
+        "kind": "goal",
+        "detail": "华蓝道馆"
+      },
+      {
+        "id": "2",
+        "x": 28,
+        "y": 70,
+        "label": "自行车店",
+        "kind": "item",
+        "detail": "自行车店"
+      },
+      {
+        "id": "3",
+        "x": 49,
+        "y": 8,
+        "label": "北上 24 号路",
+        "kind": "exit",
+        "detail": "北上 24 号路"
+      }
+    ]
+  },
+  "cherrygrove-city-hgss": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 80,
+        "y": 23,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "2",
+        "x": 99,
+        "y": 53,
+        "label": "出城道路",
+        "kind": "exit",
+        "detail": "出城道路"
+      }
+    ]
+  },
+  "cianwood-city-hgss": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 31,
+        "y": 62,
+        "label": "湛蓝道馆；馆后门外领飞翔",
+        "kind": "goal",
+        "detail": "湛蓝道馆；馆后门外领飞翔"
+      },
+      {
+        "id": "2",
+        "x": 52,
+        "y": 86,
+        "label": "药店；领取秘药",
+        "kind": "item",
+        "detail": "药店；领取秘药"
+      },
+      {
+        "id": "3",
+        "x": 75,
+        "y": 85,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "cinnabar-island-frlg": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 35,
+        "y": 20,
+        "label": "宝可梦屋入口",
+        "kind": "story",
+        "detail": "宝可梦屋入口"
+      },
+      {
+        "id": "2",
+        "x": 85,
+        "y": 23,
+        "label": "红莲道馆",
+        "kind": "goal",
+        "detail": "红莲道馆"
+      },
+      {
+        "id": "3",
+        "x": 60,
+        "y": 58,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "dewford-town-e": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 43,
+        "y": 87,
+        "label": "武斗道馆",
+        "kind": "goal",
+        "detail": "武斗道馆"
+      },
+      {
+        "id": "2",
+        "x": 15,
+        "y": 52,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "3",
+        "x": 58,
+        "y": 49,
+        "label": "船只停靠处",
+        "kind": "exit",
+        "detail": "船只停靠处"
+      }
+    ]
+  },
+  "ecruteak-city-hgss": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 58,
+        "y": 34,
+        "label": "舞场入口",
+        "kind": "story",
+        "detail": "舞场入口"
+      },
+      {
+        "id": "2",
+        "x": 33.5,
+        "y": 24.5,
+        "label": "烧焦塔入口",
+        "kind": "story",
+        "detail": "烧焦塔入口"
+      },
+      {
+        "id": "3",
+        "x": 34,
+        "y": 80,
+        "label": "缘朱道馆",
+        "kind": "goal",
+        "detail": "缘朱道馆"
+      }
+    ]
+  },
+  "fortree-city-e": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 55,
+        "y": 53,
+        "label": "道馆；先清除隐形路障",
+        "kind": "goal",
+        "detail": "道馆；先清除隐形路障"
+      },
+      {
+        "id": "2",
+        "x": 96,
+        "y": 72,
+        "label": "向东去 120 号路找大吾",
+        "kind": "exit",
+        "detail": "向东去 120 号路找大吾"
+      },
+      {
+        "id": "3",
+        "x": 15,
+        "y": 33,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "goldenrod-city-hgss": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 19.2,
+        "y": 44,
+        "label": "广播塔",
+        "kind": "story",
+        "detail": "广播塔"
+      },
+      {
+        "id": "2",
+        "x": 79.2,
+        "y": 25,
+        "label": "满金道馆",
+        "kind": "goal",
+        "detail": "满金道馆"
+      },
+      {
+        "id": "3",
+        "x": 78.8,
+        "y": 72.5,
+        "label": "自行车店",
+        "kind": "item",
+        "detail": "自行车店"
+      }
+    ]
+  },
+  "hearthome-city-pt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 80,
+        "y": 39,
+        "label": "家缘道馆",
+        "kind": "goal",
+        "detail": "家缘道馆"
+      },
+      {
+        "id": "2",
+        "x": 27,
+        "y": 39,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "3",
+        "x": 50,
+        "y": 85,
+        "label": "城市南侧出口",
+        "kind": "exit",
+        "detail": "城市南侧出口"
+      }
+    ]
+  },
+  "mauville-city-e": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 21.2,
+        "y": 25,
+        "label": "紫堇道馆",
+        "kind": "goal",
+        "detail": "紫堇道馆"
+      },
+      {
+        "id": "2",
+        "x": 57,
+        "y": 28,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "3",
+        "x": 92,
+        "y": 23,
+        "label": "自行车店",
+        "kind": "item",
+        "detail": "自行车店"
+      },
+      {
+        "id": "4",
+        "x": 82.5,
+        "y": 72,
+        "label": "碎岩领取房间",
+        "kind": "item",
+        "detail": "碎岩领取房间"
+      }
+    ]
+  },
+  "mistralton-city-spring-b": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 23,
+        "y": 12.5,
+        "label": "吹寄道馆",
+        "kind": "goal",
+        "detail": "吹寄道馆"
+      },
+      {
+        "id": "2",
+        "x": 70,
+        "y": 49,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "3",
+        "x": 83,
+        "y": 36,
+        "label": "向北接 7 号路",
+        "kind": "exit",
+        "detail": "向北接 7 号路"
+      }
+    ]
+  },
+  "mossdeep-city-e": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 79.5,
+        "y": 38.6,
+        "label": "宇宙中心",
+        "kind": "story",
+        "detail": "宇宙中心"
+      },
+      {
+        "id": "2",
+        "x": 24.4,
+        "y": 25.2,
+        "label": "大吾家；事件后领取潜水",
+        "kind": "item",
+        "detail": "大吾家；事件后领取潜水"
+      },
+      {
+        "id": "3",
+        "x": 48,
+        "y": 23,
+        "label": "绿岭道馆",
+        "kind": "goal",
+        "detail": "绿岭道馆"
+      }
+    ]
+  },
+  "nacrene-city-spring-bw": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 57,
+        "y": 27,
+        "label": "博物馆／七宝道馆入口",
+        "kind": "story",
+        "detail": "博物馆／七宝道馆入口"
+      },
+      {
+        "id": "2",
+        "x": 46,
+        "y": 69,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "3",
+        "x": 2,
+        "y": 45,
+        "label": "西侧通往矢车森林",
+        "kind": "exit",
+        "detail": "西侧通往矢车森林"
+      }
+    ]
+  },
+  "new-bark-town-hgss": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 39,
+        "y": 32,
+        "label": "博士实验室",
+        "kind": "story",
+        "detail": "博士实验室"
+      },
+      {
+        "id": "2",
+        "x": 56,
+        "y": 74,
+        "label": "玩家家",
+        "kind": "story",
+        "detail": "玩家家"
+      },
+      {
+        "id": "3",
+        "x": 97,
+        "y": 52,
+        "label": "东侧冲浪出发点",
+        "kind": "exit",
+        "detail": "东侧冲浪出发点"
+      }
+    ]
+  },
+  "nimbasa-city-spring-bw": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 92,
+        "y": 63,
+        "label": "摩天轮剧情点",
+        "kind": "story",
+        "detail": "摩天轮剧情点"
+      },
+      {
+        "id": "2",
+        "x": 80,
+        "y": 58,
+        "label": "雷文道馆入口",
+        "kind": "goal",
+        "detail": "雷文道馆入口"
+      },
+      {
+        "id": "3",
+        "x": 22,
+        "y": 75,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "oldale-town-e": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 35,
+        "y": 82,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "2",
+        "x": 50,
+        "y": 7,
+        "label": "北上 103 号路",
+        "kind": "exit",
+        "detail": "北上 103 号路"
+      }
+    ]
+  },
+  "olivine-city-hgss": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 72.5,
+        "y": 59,
+        "label": "灯塔入口",
+        "kind": "story",
+        "detail": "灯塔入口"
+      },
+      {
+        "id": "2",
+        "x": 23,
+        "y": 27,
+        "label": "浅葱道馆",
+        "kind": "goal",
+        "detail": "浅葱道馆"
+      },
+      {
+        "id": "3",
+        "x": 38.3,
+        "y": 92,
+        "label": "港口入口",
+        "kind": "exit",
+        "detail": "港口入口"
+      }
+    ]
+  },
+  "opelucid-city-b": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 34,
+        "y": 29,
+        "label": "双龙道馆入口",
+        "kind": "goal",
+        "detail": "双龙道馆入口"
+      },
+      {
+        "id": "2",
+        "x": 63,
+        "y": 68,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "oreburgh-city-dppt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 67,
+        "y": 96,
+        "label": "矿坑入口；先找馆主",
+        "kind": "story",
+        "detail": "矿坑入口；先找馆主"
+      },
+      {
+        "id": "2",
+        "x": 41,
+        "y": 33,
+        "label": "黑金道馆",
+        "kind": "goal",
+        "detail": "黑金道馆"
+      },
+      {
+        "id": "3",
+        "x": 74,
+        "y": 33,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "pallet-town-frlg": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 68,
+        "y": 65,
+        "label": "博士实验室",
+        "kind": "story",
+        "detail": "博士实验室"
+      },
+      {
+        "id": "2",
+        "x": 31,
+        "y": 30,
+        "label": "玩家家",
+        "kind": "story",
+        "detail": "玩家家"
+      },
+      {
+        "id": "3",
+        "x": 43,
+        "y": 7,
+        "label": "北上 1 号路",
+        "kind": "exit",
+        "detail": "北上 1 号路"
+      },
+      {
+        "id": "4",
+        "x": 36,
+        "y": 95,
+        "label": "南下 21 号水路",
+        "kind": "exit",
+        "detail": "南下 21 号水路"
+      }
+    ]
+  },
+  "pastoria-city-pt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 21,
+        "y": 44,
+        "label": "野原道馆",
+        "kind": "goal",
+        "detail": "野原道馆"
+      },
+      {
+        "id": "2",
+        "x": 38,
+        "y": 27,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "petalburg-city-e": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 52,
+        "y": 29,
+        "label": "橙华道馆",
+        "kind": "goal",
+        "detail": "橙华道馆"
+      },
+      {
+        "id": "2",
+        "x": 70,
+        "y": 55,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "3",
+        "x": 22,
+        "y": 20,
+        "label": "满充家；第五馆后领取冲浪",
+        "kind": "item",
+        "detail": "满充家；第五馆后领取冲浪"
+      }
+    ]
+  },
+  "sandgem-town-pt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 24.6,
+        "y": 36,
+        "label": "博士实验室",
+        "kind": "story",
+        "detail": "博士实验室"
+      },
+      {
+        "id": "2",
+        "x": 55,
+        "y": 34,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "slateport-city-e": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 78,
+        "y": 44,
+        "label": "海洋博物馆",
+        "kind": "story",
+        "detail": "海洋博物馆"
+      },
+      {
+        "id": "2",
+        "x": 67.5,
+        "y": 73,
+        "label": "船厂；先找负责人",
+        "kind": "story",
+        "detail": "船厂；先找负责人"
+      },
+      {
+        "id": "3",
+        "x": 68.8,
+        "y": 60,
+        "label": "码头建筑入口",
+        "kind": "exit",
+        "detail": "码头建筑入口"
+      },
+      {
+        "id": "4",
+        "x": 50,
+        "y": 32,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "solaceon-town-pt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 37,
+        "y": 52,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "2",
+        "x": 29,
+        "y": 2,
+        "label": "北上 210 号路",
+        "kind": "exit",
+        "detail": "北上 210 号路"
+      }
+    ]
+  },
+  "sootopolis-city-e": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 52,
+        "y": 54,
+        "label": "琉璃道馆",
+        "kind": "goal",
+        "detail": "琉璃道馆"
+      },
+      {
+        "id": "2",
+        "x": 52,
+        "y": 28,
+        "label": "觉醒祠堂入口",
+        "kind": "story",
+        "detail": "觉醒祠堂入口"
+      },
+      {
+        "id": "3",
+        "x": 73,
+        "y": 53,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "sunyshore-city-pt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 21,
+        "y": 15,
+        "label": "滨海道馆",
+        "kind": "goal",
+        "detail": "滨海道馆"
+      },
+      {
+        "id": "2",
+        "x": 85,
+        "y": 79,
+        "label": "灯塔；先找馆主对话",
+        "kind": "story",
+        "detail": "灯塔；先找馆主对话"
+      },
+      {
+        "id": "3",
+        "x": 39.5,
+        "y": 11,
+        "label": "北侧沙滩；领取攀瀑后走水路",
+        "kind": "exit",
+        "detail": "北侧沙滩；领取攀瀑后走水路"
+      }
+    ]
+  },
+  "twinleaf-town-pt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 65,
+        "y": 35,
+        "label": "对手家",
+        "kind": "story",
+        "detail": "对手家"
+      },
+      {
+        "id": "2",
+        "x": 65,
+        "y": 68,
+        "label": "玩家家",
+        "kind": "story",
+        "detail": "玩家家"
+      },
+      {
+        "id": "3",
+        "x": 50,
+        "y": 2,
+        "label": "北上 201 号路",
+        "kind": "exit",
+        "detail": "北上 201 号路"
+      }
+    ]
+  },
+  "veilstone-city-pt": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 19.5,
+        "y": 55,
+        "label": "帷幕道馆",
+        "kind": "goal",
+        "detail": "帷幕道馆"
+      },
+      {
+        "id": "2",
+        "x": 71,
+        "y": 55,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "vermilion-city-frlg": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 30,
+        "y": 64,
+        "label": "枯叶道馆；入口需要居合斩",
+        "kind": "goal",
+        "detail": "枯叶道馆；入口需要居合斩"
+      },
+      {
+        "id": "2",
+        "x": 26,
+        "y": 45,
+        "label": "爱好者俱乐部；自行车兑换券",
+        "kind": "item",
+        "detail": "爱好者俱乐部；自行车兑换券"
+      },
+      {
+        "id": "3",
+        "x": 49,
+        "y": 91,
+        "label": "圣特安努号码头通路",
+        "kind": "exit",
+        "detail": "圣特安努号码头通路"
+      },
+      {
+        "id": "4",
+        "x": 32,
+        "y": 17,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      }
+    ]
+  },
+  "viridian-city-frlg": {
+    "mode": "地点标注",
+    "points": [
+      {
+        "id": "1",
+        "x": 76,
+        "y": 26,
+        "label": "常磐道馆；八馆阶段进入",
+        "kind": "goal",
+        "detail": "常磐道馆；八馆阶段进入"
+      },
+      {
+        "id": "2",
+        "x": 55,
+        "y": 65,
+        "label": "PC",
+        "kind": "heal",
+        "detail": "PC"
+      },
+      {
+        "id": "3",
+        "x": 7,
+        "y": 47,
+        "label": "西侧 22 号路方向",
+        "kind": "exit",
+        "detail": "西侧 22 号路方向"
+      }
+    ]
+  },
+  "nuvema-town-spring-bw": {
+    "mode": "按顺序办事",
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "points": [
+      {
+        "id": "1",
+        "x": 45.5,
+        "y": 43.2,
+        "label": "玩家家：领取伙伴并完成开局对战",
+        "kind": "story",
+        "detail": "在中央蓝顶房屋内领取初始伙伴，与白露、黑连对战；下楼与妈妈对话后出门。"
+      },
+      {
+        "id": "2",
+        "x": 26.8,
+        "y": 67.2,
+        "label": "白露家：完成出发对话",
+        "kind": "story",
+        "detail": "进入左下方蓝顶房屋，完成白露与父亲的出发对话，再去实验室。"
+      },
+      {
+        "id": "3",
+        "x": 29.9,
+        "y": 21,
+        "label": "博士实验室：完成博士剧情",
+        "kind": "story",
+        "detail": "进入左上方橙顶实验室，与博士对话并完成图鉴相关剧情。"
+      },
+      {
+        "id": "4",
+        "x": 64.5,
+        "y": 3.3,
+        "label": "1 号路：离镇向北前进",
+        "kind": "exit",
+        "detail": "从东北侧出口进入 1 号路，完成捕捉教学后继续向唐草镇前进。"
+      }
+    ]
+  },
+  "unova-route-2-spring-bw": {
+    "mode": "必打 NPC 顺序",
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "points": [
+      {
+        "id": "1",
+        "x": 28,
+        "y": 39.5,
+        "label": "必打：道路转弯处的训练家",
+        "kind": "battle",
+        "detail": "领取跑步鞋后沿道路向北，在第一个转弯处完成训练家对战（合众 NPC 4）。"
+      },
+      {
+        "id": "2",
+        "x": 80,
+        "y": 10.5,
+        "label": "必打：出口前与白露对战",
+        "kind": "battle",
+        "detail": "继续沿主路向北，在三曜市入口前完成白露对战（合众 NPC 5），随后进城。"
+      }
+    ]
+  },
+  "striaton-city-spring-bw": {
+    "mode": "按顺序办事",
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "secondarySource": "https://bulbapedia.bulbagarden.net/wiki/Striaton_City",
+    "points": [
+      {
+        "id": "1",
+        "x": 52.1,
+        "y": 35.5,
+        "label": "学校：先与黑连对战",
+        "kind": "battle",
+        "detail": "先进入 PC 左侧的学校，与黑连对话并完成对战，让道馆开放。"
+      },
+      {
+        "id": "2",
+        "x": 71.2,
+        "y": 34,
+        "label": "三曜道馆：完成第一馆挑战",
+        "kind": "goal",
+        "detail": "离开学校，进入 PC 右侧的道馆；领取美味水，完成机关及馆主挑战。"
+      },
+      {
+        "id": "3",
+        "x": 76.2,
+        "y": 49.5,
+        "label": "真菰研究所：领取居合斩",
+        "kind": "item",
+        "detail": "馆后跟随真菰，到最右侧建筑的北侧入口，上楼领取居合斩；遗迹剧情后仍回这里交接。"
+      },
+      {
+        "id": "4",
+        "x": 92.5,
+        "y": 20,
+        "label": "梦之遗迹：处理等离子团剧情",
+        "kind": "exit",
+        "detail": "从东北侧道路前往梦之遗迹，使用居合斩开路并完成等离子团事件；之后回研究所推进剧情，再走 3 号路。"
+      }
+    ]
+  },
+  "driftveil-gym-bw": {
+    "mode": "电梯方向参考",
+    "note": "绿色箭头下降、紫色箭头上升。馆主在单独的最底层图，不在这张平台图里。",
+    "points": []
+  },
+  "driftveil-gym-bottom-bw": {
+    "mode": "目标标注",
+    "points": [
+      {
+        "id": "G",
+        "x": 50,
+        "y": 19,
+        "label": "馆主位置",
+        "kind": "goal",
+        "detail": "完成本步所述机关与剧情后，到此挑战馆主。其余战斗以步骤中的原文编号及已标注走法为准。"
+      }
+    ]
+  },
+  "community-k2-0": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "START 为入口，END 为出口；数字标识跨层楼梯。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+    "walkthrough": [
+      "从 9 号路、10 号路进入岩山隧道，对照 1F 的 START。",
+      "沿浅绿色路线走；遇楼梯时切换楼层图，用相同编号衔接。",
+      "回到 1F 的 END 后离开隧道，继续前往紫苑镇。"
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/"
+  },
+  "community-k2-1": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "与 1F 的楼梯编号配对，不要把两层当成连续平面。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。"
+  },
+  "community-k6-0": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "浅绿色路径与楼梯编号。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+    "walkthrough": [
+      "从 23 号路进入 1F，先对照入口附近的推石机关与路线。",
+      "按图中楼梯编号往返 1F、2F、3F；到机关位置先确认石块与开关，再继续前进。",
+      "后半程需要跨楼层，不是按三张图各走一次；沿出口标记离洞后前往石英高原。"
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/"
+  },
+  "community-k6-1": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "NoGoodLife 2024-05-29 回帖修订；保留原图机关标记。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。"
+  },
+  "community-k6-2": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "对照楼梯编号，注意石块落穴及返回 2F 的衔接。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。"
+  },
+  "community-h4-0": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "入口 Start 与出口 End 位于同层，但需要经过地下层。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+    "walkthrough": [
+      "从彩幽市进入 1F，以图中 Start 为起点。",
+      "沿浅绿色路线，对照编号切换 B1F 与 B2F；不要只在同一张图找终点。",
+      "地下水路和楼梯衔接完成后返回 1F 的 End，出洞前往联盟。"
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/"
+  },
+  "community-h4-1": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "按编号衔接楼梯；注意推石和碎岩位置。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。"
+  },
+  "community-h4-2": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "水路、瀑布与楼梯共同连接前后路段。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。"
+  },
+  "community-u5-0": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "洞口字母和山体位置对应洞内图。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+    "walkthrough": [
+      "从 10 号路通过徽章检查后进入冠军之路，先确认室外图底部入口。",
+      "进出洞口时在两张图之间切换，使用字母标记对应洞口，洞内图按 1F 至 7F 查层。",
+      "室外滑坡可能把你送回低处，下滑前确认目的洞口；到顶部出口后进入联盟。"
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/"
+  },
+  "community-u5-1": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "纵向长图；请打开大图查看洞口字母与红色连接线。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。"
+  },
+  "community-s5-0": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "主层连接入口、各层楼梯和 Pokémon League 出口。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。",
+    "walkthrough": [
+      "从 223 号水路抵达冠军之路，在 1F 对照入口与楼梯字母。",
+      "按字母标记切换 2F 与 B1F，对照推石区域、水路与瀑布后再返回主层。",
+      "以 1F 上方 Pokémon League 出口为目标；首次通关不要绕去通关后开放的支洞。"
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/127570-visual-guide-for-confusing-maps-wip/"
+  },
+  "community-s5-1": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "按 A / B 等字母与主层连接。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。"
+  },
+  "community-s5-2": {
+    "mode": "社区分层走法",
+    "points": [],
+    "note": "水路与瀑布区域；原图来自 Psypoke，由社区添加路线。 社区路线图供寻路参考，并非当前版本实测。图中道具、NPC 与必打战斗可能因 PokeMMO 更新而不同，以游戏内状态为准。"
+  },
+  "icirrus-city-spring-bw": {
+    "mode": "进城到道馆路线",
+    "note": "春季地形参考。先完成螺丝山出口对话，再按青色路线去道馆；需要回复时走蓝色支线进 PC。北侧龙螺旋之塔留到后续 u4 阶段。",
+    "points": [
+      {
+        "id": "1",
+        "x": 17.2,
+        "y": 76.4,
+        "label": "螺丝山出口",
+        "kind": "entry",
+        "detail": "从山洞出来，完成博士的出口对话。"
+      },
+      {
+        "id": "2",
+        "x": 27.3,
+        "y": 61.2,
+        "label": "上台阶进入城内主路",
+        "kind": "story",
+        "detail": "沿岸边路向东，然后沿楼梯上到高处。"
+      },
+      {
+        "id": "3",
+        "x": 19.4,
+        "y": 12.5,
+        "label": "雪花道馆入口",
+        "kind": "goal",
+        "detail": "沿主路北上，到左上山壁内的道馆入口。"
+      },
+      {
+        "id": "P",
+        "x": 38.3,
+        "y": 51.4,
+        "label": "PC 回复（可选）",
+        "kind": "heal",
+        "detail": "需要回复时在上楼梯后的岔路向右；回复后原路回主路。"
+      }
+    ],
+    "paths": [
+      {
+        "kind": "route",
+        "points": [[17.2, 76.4], [20.8, 77.7], [27.2, 77.7], [27.2, 66.2], [27.2, 56.5], [27.2, 51.8], [27.2, 38.2], [32.1, 38.2], [32.1, 18.7], [24.2, 17.4], [19.4, 16.5], [19.4, 13.5]]
+      },
+      {
+        "kind": "optional",
+        "points": [[27.2, 56.5], [38.3, 56.5], [38.3, 52.8]]
+      }
+    ],
+    "walkthrough": [
+      "从 1 螺丝山出口完成对话，沿岸边小路向东。",
+      "到 2 沿台阶向上；PC 在右侧，回复后回主路。",
+      "沿主路北上，再向左进 3 雪花道馆。城内道具与支线不影响本段目标。"
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/"
+  },
+  "icirrus-gym-bw": {
+    "mode": "滑冰分段走法",
+    "note": "红色 1—6 是此图的沿途训练家，G 是馆主；S1—S3 是开关。按下方每一段的方向滑到停住再输入下一方向。编号是本图编号，原文另记为合众 NPC 64—70。",
+    "points": [
+      {
+        "id": "E",
+        "x": 31.1,
+        "y": 95,
+        "label": "道馆入口",
+        "kind": "entry",
+        "detail": "先与入口引导员对话领取美味水，沿阶梯向上。"
+      },
+      {
+        "id": "1",
+        "x": 39,
+        "y": 80.8,
+        "label": "第一名训练家",
+        "kind": "battle",
+        "detail": "从入口向上滑，经弯板转到左侧蓝格；向右滑到平台并对战。"
+      },
+      {
+        "id": "S1",
+        "x": 39,
+        "y": 76.2,
+        "labelX": 42.5,
+        "labelY": 76.2,
+        "label": "第一处红色开关",
+        "kind": "switch",
+        "detail": "从训练家 1 向上踩开关，旋转弯板；向左滑回弯板，到上方平台。"
+      },
+      {
+        "id": "2",
+        "x": 39,
+        "y": 69.3,
+        "label": "第二名训练家",
+        "kind": "battle",
+        "detail": "在第一片冰面的右上平台对战；之后向右跨跳台。"
+      },
+      {
+        "id": "3",
+        "x": 70.1,
+        "y": 63,
+        "label": "第三名训练家",
+        "kind": "battle",
+        "detail": "落在第二片冰面左下平台后对战，然后依次向右、上、右、上滑。"
+      },
+      {
+        "id": "4",
+        "x": 80.7,
+        "y": 49.8,
+        "label": "第四名训练家",
+        "kind": "battle",
+        "detail": "第二片冰面上方平台对战。随后向下、右，绕到右侧实地，从箭头向左滑入弯板。"
+      },
+      {
+        "id": "S2",
+        "x": 85.8,
+        "y": 55.6,
+        "label": "第二处红色开关",
+        "kind": "switch",
+        "detail": "弯板把你送到右下蓝格；向上到开关并踩下，改变弯板方向。"
+      },
+      {
+        "id": "5",
+        "x": 39,
+        "y": 45.3,
+        "label": "第五名训练家",
+        "kind": "battle",
+        "detail": "回到上方平台，向左利用旋转后的弯板，再向左跨跳台到第三片冰面的右下平台，对战。"
+      },
+      {
+        "id": "6",
+        "x": 25.9,
+        "y": 35,
+        "label": "第六名训练家",
+        "kind": "battle",
+        "detail": "从平台向左，利用第三处弯板转向；依次向上、右、上、右，再向上到训练家处对战。"
+      },
+      {
+        "id": "S3",
+        "x": 28.5,
+        "y": 34.7,
+        "labelX": 29.5,
+        "labelY": 30,
+        "label": "第三处红色开关",
+        "kind": "switch",
+        "detail": "对战 6 后向右踩开关；依次右、下、左、下、左、上滑，抵达北侧台阶。"
+      },
+      {
+        "id": "G",
+        "x": 31.1,
+        "y": 10.6,
+        "label": "馆主哈奇库",
+        "kind": "goal",
+        "detail": "沿北侧台阶上去挑战馆主。胜利后沿左侧长滑道返回入口，出门完成白露、黑连对话。"
+      }
+    ],
+    "paths": [
+      {
+        "kind": "route",
+        "points": [[40.2, 68.8], [43.3, 68.8], [46.5, 66.6], [57, 66.6], [62.7, 63.5], [68.5, 63.5]]
+      },
+      {
+        "kind": "route",
+        "points": [[70, 49], [64, 49], [59, 45.5], [48, 45.5], [44, 48], [40, 48]]
+      },
+      {
+        "kind": "route",
+        "points": [[31.1, 21.3], [31.1, 17.2], [31.1, 12.8]]
+      },
+      {
+        "kind": "optional",
+        "points": [[20.2, 23.8], [16, 30], [13, 45], [12.7, 68], [15.2, 84], [20.8, 90]]
+      }
+    ],
+    "walkthrough": [
+      "第一片冰面：入口向上 → 弯板 → 左侧蓝格 → 右到 1。打完后向上踩 S1，再向左经弯板到 2；打完 2 向右跨跳台到 3。",
+      "第二片冰面：打完 3 依次右 → 上 → 右 → 上到 4。打完 4 下 → 右到实地，绕石块，从箭头向左进弯板到右下蓝格；向上踩 S2。",
+      "回到 4 所在上方平台，再向左经旋转后的弯板到左上蓝格，向左跨跳台到 5。",
+      "第三片冰面：打完 5 向左进弯板，再上 → 右 → 上 → 右 → 上到 6。打完 6 向右踩 S3，再右 → 下 → 左 → 下 → 左 → 上，沿阶梯到 G。",
+      "打完 G 走左侧长滑道出馆，完成门外剧情，本轮按顺序转丰缘。图中青色只连接跳台和台阶；冰面输入顺序见以上分段。"
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "secondarySource": "https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Black_and_White/Part_9"
+  }
+}

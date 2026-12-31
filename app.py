@@ -14,7 +14,17 @@ _APP_IMPORT_STARTED = time.perf_counter()
 
 BASE_DIR = Path(__file__).resolve().parent
 VENDOR_DIR = BASE_DIR / "vendor"
-APP_VERSION = "0.2.56"
+APP_VERSION = "0.2.60"
+V_MIN_CHOICES = ("不限", "1V", "2V", "3V", "4V", "5V", "6V")
+V_MAX_CHOICES = ("自动（成品减2V）", *V_MIN_CHOICES[1:])
+MATERIAL_DEFAULTS = {
+    "target_inventory_min_v_var": "不限",
+    "target_purchase_min_v_var": "不限",
+    "target_allow_lower_ditto_var": False,
+}
+PLAN_RULE_FIELDS = ("target_allow_ditto_var", "target_allow_alpha_materials_var",
+                    "target_convert_mother_with_ditto_var", "target_strategy_var",
+                    "target_purchase_max_v_var", *MATERIAL_DEFAULTS)
 APP_TITLE = "Pokemmo孵蛋助手——作者：晨若 QQ1052495869 有问题反馈哦"
 LIVE_PREVIEW_INTERVAL_MS = 300
 BATCH_SCAN_INTERVAL_MS = 350
@@ -289,7 +299,10 @@ class App(CosmeticControls):
             value="关闭＝仅普通素材；开启＝普通与头目均可用，最终仍为普通。"
         )
         self.target_strategy_var = StringVar(value="省钱规划")
-        self.target_purchase_max_v_var = StringVar(value="自动（成品减2V）")
+        self.target_inventory_min_v_var = StringVar(value="不限")
+        self.target_purchase_min_v_var = StringVar(value="不限")
+        self.target_purchase_max_v_var = StringVar(value=V_MAX_CHOICES[0])
+        self.target_allow_lower_ditto_var = BooleanVar(value=False)
         self.target_intermediate_gender_strategy_var = StringVar(value="智能锁定")
         self.target_gender_strategy_hint_var = StringVar(
             value="母体锁母，直接辅助素材锁公；已有配偶或配对性别明确时按下一步需求锁定。"
@@ -2310,14 +2323,14 @@ class App(CosmeticControls):
         ).grid(row=1, column=2, columnspan=4, sticky="w", pady=3)
         ttk.Checkbutton(
             rules,
-            text="仅用百变怪转换母体",
+            text="允许百变怪转母",
             variable=self.target_convert_mother_with_ditto_var,
-        ).grid(row=2, column=0, columnspan=2, sticky="w", padx=(0, 12), pady=3)
-        ttk.Label(
-            rules,
-            text="比较现有母体与公体＋百变怪转母路线；转换只用于建立母系，其余支线仍遵守上方百变怪开关。",
-            style="Muted.TLabel",
-        ).grid(row=2, column=2, columnspan=4, sticky="w", pady=3)
+        ).grid(row=2, column=0, sticky="w", pady=3)
+        lower_check = ttk.Checkbutton(rules, text="转母可用低一档百变怪", variable=self.target_allow_lower_ditto_var)
+        lower_check.grid(row=2, column=1, columnspan=2, sticky="w", pady=3)
+        self._bind_lower_ditto_check(lower_check)
+        ttk.Label(rules, text="仅限能保住原有目标个体值的配对，可低于下限 1V。",
+                  style="Muted.TLabel").grid(row=2, column=3, columnspan=3, sticky="w", pady=3)
         ttk.Label(rules, text="中间性别", style="Field.TLabel").grid(
             row=3, column=0, sticky="w", padx=(0, 4), pady=3
         )
@@ -2409,9 +2422,13 @@ class App(CosmeticControls):
                      values=("库存优先", "步骤优先", "省钱规划"), state="readonly", width=10).pack(side=LEFT)
         purchasing = ttk.Frame(parent, style="Toolbar.TFrame", padding=(8, 4))
         purchasing.pack(fill=X, pady=(0, 6))
+        for text, var in (("库存最低 V 数", self.target_inventory_min_v_var), ("补购最低 V 数", self.target_purchase_min_v_var)):
+            ttk.Label(purchasing, text=text, style="Field.TLabel").pack(side=LEFT)
+            ttk.Combobox(purchasing, textvariable=var, values=V_MIN_CHOICES,
+                         state="readonly", width=6).pack(side=LEFT, padx=8)
         ttk.Label(purchasing, text="补购最高 V 数", style="Field.TLabel").pack(side=LEFT)
         ttk.Combobox(purchasing, textvariable=self.target_purchase_max_v_var,
-                     values=("自动（成品减2V）", "1V", "2V", "3V", "4V", "5V", "6V"),
+                     values=V_MAX_CHOICES,
                      state="readonly", width=19).pack(side=LEFT, padx=8)
         self.next_step_gender_frame = ttk.Frame(parent, style="Toolbar.TFrame", padding=(8, 5))
         ttk.Label(self.next_step_gender_frame, text="下一步性别", style="Field.TLabel").pack(side=LEFT)
@@ -2737,8 +2754,11 @@ class App(CosmeticControls):
         for var, iv in zip(self.target_iv_vars, ivs):
             var.set("X" if iv is None else str(iv))
         self.target_intermediate_gender_strategy_var.set({"smart": "智能锁定", "minimal": "尽量不锁"}.get(plan.gender_strategy, "全程锁定"))
-        for name, value in plan.planning_options.items():
-            if name in {"target_allow_ditto_var", "target_allow_alpha_materials_var", "target_convert_mother_with_ditto_var", "target_strategy_var", "target_purchase_max_v_var"}:
+        # An older route must not inherit floors from a new proposal.
+        options = {**MATERIAL_DEFAULTS, **plan.planning_options}
+        for name in PLAN_RULE_FIELDS:
+            if name in options and hasattr(self, name):
+                value = options[name]
                 if name == "target_strategy_var" and value == "最省钱":
                     value = "省钱规划"
                 getattr(self, name).set(value)
@@ -5549,7 +5569,7 @@ class App(CosmeticControls):
             "target_lock_gender_var": False, "target_allow_ditto_var": False,
             "target_convert_mother_with_ditto_var": False, "target_allow_alpha_materials_var": False,
             "target_strategy_var": "省钱规划", "target_intermediate_gender_strategy_var": "智能锁定",
-            "target_purchase_max_v_var": "自动（成品减2V）",
+            "target_purchase_max_v_var": V_MAX_CHOICES[0], **MATERIAL_DEFAULTS,
             "next_step_gender_var": "自动", "next_step_gender_hint_var": "", "target_iv_var": "x/x/x/x/x/x",
             "target_groups_var": "待选择", "target_info_var": "", "target_egg_moves_var": "不需要遗传技能",
         }
@@ -5613,15 +5633,25 @@ class App(CosmeticControls):
     def _current_cost_book(self):
         cached = load_market_cache(self.cost_price_path.with_name("market_cache.json"))
         values = self.cost_book.to_dict()
-        values["require_market_availability"] = True
+        values["require_market_availability"] = False
         return PriceBook(values, cached[0] if cached else self.cost_book.snapshot)
+
+    def _bind_lower_ditto_check(self, checkbox):
+        def sync(*_):
+            enabled = self.target_convert_mother_with_ditto_var.get() or self.target_costume_var.get()
+            checkbox.configure(state="normal" if enabled else "disabled")
+
+        self.target_convert_mother_with_ditto_var.trace_add("write", sync)
+        self.target_costume_var.trace_add("write", sync)
+        sync()
 
     def _purchase_v_limit(self):
         selected = self.target_purchase_max_v_var.get()
         if selected.endswith("V") and selected[:-1].isdigit():
             return int(selected[:-1])
         count = sum(variable.get().strip() == "31" for variable in self.target_iv_vars)
-        return max(2 if self.target_alpha_var.get() == "头目" else 1, count-2)
+        return max(2 if self.target_alpha_var.get() == "头目" else 1, count-2,
+                   V_MIN_CHOICES.index(self.target_purchase_min_v_var.get()))
 
     def cancel_plan_calculation(self):
         if getattr(self, "plan_job", None) is not None:
@@ -5679,7 +5709,14 @@ class App(CosmeticControls):
             self.target_lock_nature_var.set(True)
         breeding_parent = self.species_db.breeding_parent(record)
         groups = list(breeding_parent.egg_groups if breeding_parent else record.egg_groups)
+        inventory_min = V_MIN_CHOICES.index(self.target_inventory_min_v_var.get())
+        purchase_min = V_MIN_CHOICES.index(self.target_purchase_min_v_var.get())
+        purchase_max = self._purchase_v_limit()
+        if purchase_min > purchase_max:
+            messagebox.showwarning("补购范围有误", "补购最低 V 数不能高于补购最高 V 数。请调高上限，或选“自动”。")
+            return
         snapshot = [Monster.from_dict(item.to_dict()) for item in self.inventory]
+        scope = [item for item in snapshot if item.v_count >= inventory_min and item.id not in self.plan_excluded_ids]
         allow_ditto = bool(self.target_allow_ditto_var.get())
         allow_alpha_materials = bool(self.target_allow_alpha_materials_var.get())
         if self.target_alpha_var.get() == "普通" and not allow_alpha_materials:
@@ -5691,14 +5728,14 @@ class App(CosmeticControls):
                 )
             } or {record.display_name}
             normal_scope, alpha_scope, alpha_ditto_scope = self._plan_material_scope_counts(
-                snapshot,
+                scope,
                 family_names,
                 set(groups),
-                allow_ditto,
+                allow_ditto or self.target_convert_mother_with_ditto_var.get(),
             )
             warning_key = (
                 record.id,
-                tuple(sorted(item.id for item in snapshot if item.planner_usable and item.is_alpha)),
+                tuple(sorted(item.id for item in scope if item.planner_usable and item.is_alpha)),
                 allow_ditto,
             )
             if (
@@ -5743,15 +5780,15 @@ class App(CosmeticControls):
             bool(self.target_convert_mother_with_ditto_var.get()),
             frozenset(self.auto_replan_preferred_material_ids),
             self._current_cost_book(),
-            self._purchase_v_limit(),
+            purchase_max,
             self._cosmetic_options(),
+            inventory_min, purchase_min, bool(self.target_allow_lower_ditto_var.get()),
         )
         self._set_planner_busy(True)
-        self.pending_plan_options = {name: getattr(self, name).get() for name in (
-            "target_allow_ditto_var", "target_allow_alpha_materials_var", "target_convert_mother_with_ditto_var", "target_strategy_var", "target_purchase_max_v_var")}
+        self.pending_plan_options = {name: getattr(self, name).get() for name in PLAN_RULE_FIELDS}
         self.pending_plan_options.update(self._cosmetic_options())
         self.plan_status_var.set(
-            f"正在从 {sum(item.planner_usable and item.id not in excluded_snapshot for item in snapshot)} 条可用库存中（含未审核素材）"
+            f"正在从 {sum(item.planner_usable for item in scope)} 条符合常规门槛的库存中"
             f"按{self.target_strategy_var.get()}搜索最佳路线"
             + (f"（本次保护 {len(excluded_snapshot)} 只）……" if excluded_snapshot else "……")
         )

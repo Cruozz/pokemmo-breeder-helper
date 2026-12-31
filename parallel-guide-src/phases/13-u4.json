@@ -1,0 +1,187 @@
+{
+  "phase": {
+    "id": "u4",
+    "order": 13,
+    "region": "unova",
+    "title": "合众 8",
+    "npc": "NPC ×95",
+    "cap": "46 → 56",
+    "kicker": "双龙市收尾",
+    "summary": "本段从雪花 → 龙螺旋之塔→雷文开始，推进至双龙道馆。",
+    "route": [
+      {
+        "name": "雪花市",
+        "x": 28.9,
+        "y": 25.5,
+        "guideIndices": [0, 3],
+        "summary": "飞雪花市向上进入龙螺旋之塔完成剧情，飞雷文。"
+      },
+      {
+        "name": "雷文市",
+        "x": 51.5,
+        "y": 54.1,
+        "guideIndices": [1],
+        "summary": "到荒野名胜区，进入古代城堡完成剧情，飞七宝。"
+      },
+      {
+        "name": "七宝市",
+        "x": 79.3,
+        "y": 70,
+        "guideIndices": [2],
+        "summary": "完成剧情，飞雪花。"
+      },
+      {
+        "name": "双龙市",
+        "x": 51.5,
+        "y": 25.5,
+        "guideIndices": [3, 4],
+        "summary": "向右对战白露，到双龙市。先去爱丽丝家触发剧情再进道馆，完成道馆后转城都。"
+      }
+    ],
+    "steps": [
+      ["雪花市", "飞雪花市向上进入龙螺旋之塔完成剧情，飞雷文。", "对应执行步骤"],
+      ["雷文市", "到荒野名胜区，进入古代城堡完成剧情，飞七宝。", "对应执行步骤"],
+      ["七宝市", "完成剧情，飞雪花。", "对应执行步骤"],
+      ["双龙市", "向右对战白露，到双龙市。先去爱丽丝家触发剧情再进道馆，完成道馆后转城都。", "对应执行步骤"]
+    ],
+    "focus": "先完成龙螺旋之塔、古代城堡剧情，再前往双龙市道馆。"
+  },
+  "routePlans": {
+    "start": "回雪花市向北进入龙螺旋之塔。",
+    "finish": "古代城堡与七宝博物馆剧情结束，完成双龙第八馆。",
+    "arrival": "回城都满金市，处理电视台事件。",
+    "requirements": [],
+    "reminders": ["古代城堡后必须到七宝博物馆完成剧情，再走圆桶桥去双龙。"],
+    "sources": ["parallel"]
+  },
+  "detailGuides": [
+    {
+      "id": "u4-original-0",
+      "baseIndex": 0,
+      "place": "雪花 → 龙螺旋之塔→雷文",
+      "action": "飞雪花市向上进入龙螺旋之塔，沿主路推进并处理塔内剧情，飞雷文。",
+      "npc": "合众 NPC 71—79",
+      "gain": "龙螺旋之塔剧情完成",
+      "visuals": {
+        "shots": [],
+        "maps": [],
+        "visualOrder": []
+      }
+    },
+    {
+      "id": "u4-original-1",
+      "baseIndex": 1,
+      "place": "雷文 → 荒野名胜区古堡",
+      "action": "飞雷文，从 4 号路向左到荒野名胜区，完成古堡剧情。",
+      "npc": "资源路线",
+      "gain": "黑色眼镜",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image279.webp",
+            "kind": "荒野名胜区",
+            "caption": "",
+            "visualId": "u4-original-1-media-shot-0",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u4-original-1-media-shot-0"]
+      }
+    },
+    {
+      "id": "u4-original-2",
+      "baseIndex": 2,
+      "place": "古代城堡→七宝",
+      "action": "进入古代城堡处理 NPC 80—86。完成深处事件后飞七宝市。",
+      "npc": "合众 NPC 80—86",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image280.webp",
+            "kind": "古代城堡入口",
+            "caption": "",
+            "visualId": "u4-original-2-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image281.webp",
+            "kind": "城堡内剧情",
+            "caption": "",
+            "visualId": "u4-original-2-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u4-original-2-media-shot-0", "u4-original-2-media-shot-1"]
+      }
+    },
+    {
+      "id": "u4-original-3",
+      "baseIndex": 3,
+      "place": "七宝 → 双龙市",
+      "action": "七宝道馆触发剧情。飞雪花向右对战白露，到双龙市，先去爱丽丝家触发剧情再进道馆。",
+      "npc": "合众 NPC 87",
+      "gain": "双龙市道馆入口",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image282.webp",
+            "kind": "七宝博物馆剧情",
+            "caption": "",
+            "visualId": "u4-original-3-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image284.webp",
+            "kind": "双龙市剧情",
+            "caption": "",
+            "visualId": "u4-original-3-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u4-original-3-media-shot-0", "u4-original-3-media-shot-1"]
+      }
+    },
+    {
+      "id": "u4-original-4",
+      "baseIndex": 4,
+      "place": "双龙道馆",
+      "action": "挑战道馆，转城都。",
+      "npc": "合众 NPC 88—95",
+      "gain": "",
+      "visuals": {
+        "shots": [
+          {
+            "src": "assets/docx/image285.webp",
+            "kind": "爱丽丝家",
+            "caption": "",
+            "visualId": "u4-original-4-media-shot-0",
+            "captionEdited": true
+          },
+          {
+            "src": "assets/docx/image286.webp",
+            "kind": "道馆",
+            "caption": "",
+            "visualId": "u4-original-4-media-shot-1",
+            "captionEdited": true
+          }
+        ],
+        "maps": [],
+        "visualOrder": ["u4-original-4-media-shot-0", "u4-original-4-media-shot-1"]
+      }
+    }
+  ],
+  "docxScreenshots": [
+    "assets/docx/image279.webp",
+    "assets/docx/image280.webp",
+    "assets/docx/image281.webp",
+    "assets/docx/image282.webp",
+    "assets/docx/image283.webp",
+    "assets/docx/image284.webp",
+    "assets/docx/image285.webp",
+    "assets/docx/image286.webp"
+  ]
+}

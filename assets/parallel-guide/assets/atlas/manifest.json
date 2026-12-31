@@ -1,7 +1,7 @@
 {
   "Accumula Town Spring BW": {
     "id": "accumula-town-spring-bw",
-    "src": "assets/atlas/accumula-town-spring-bw.png",
+    "src": "assets/atlas/accumula-town-spring-bw.webp",
     "file": "Accumula Town Spring BW.png",
     "width": 700,
     "height": 620,
@@ -13,7 +13,7 @@
   },
   "Aqua Hideout 1F SE": {
     "id": "aqua-hideout-1f-se",
-    "src": "assets/atlas/aqua-hideout-1f-se.png",
+    "src": "assets/atlas/aqua-hideout-1f-se.webp",
     "file": "Aqua Hideout 1F SE.png",
     "width": 448,
     "height": 480,
@@ -25,7 +25,7 @@
   },
   "Aqua Hideout B1F SE": {
     "id": "aqua-hideout-b1f-se",
-    "src": "assets/atlas/aqua-hideout-b1f-se.png",
+    "src": "assets/atlas/aqua-hideout-b1f-se.webp",
     "file": "Aqua Hideout B1F SE.png",
     "width": 816,
     "height": 384,
@@ -37,7 +37,7 @@
   },
   "Aqua Hideout B2F SE": {
     "id": "aqua-hideout-b2f-se",
-    "src": "assets/atlas/aqua-hideout-b2f-se.png",
+    "src": "assets/atlas/aqua-hideout-b2f-se.webp",
     "file": "Aqua Hideout B2F SE.png",
     "width": 544,
     "height": 384,
@@ -49,7 +49,7 @@
   },
   "Azalea Gym HGSS": {
     "id": "azalea-gym-hgss",
-    "src": "assets/atlas/azalea-gym-hgss.png",
+    "src": "assets/atlas/azalea-gym-hgss.webp",
     "file": "Azalea Gym HGSS.png",
     "width": 384,
     "height": 550,
@@ -61,7 +61,7 @@
   },
   "Bell Tower 10F HGSS": {
     "id": "bell-tower-10f-hgss",
-    "src": "assets/atlas/bell-tower-10f-hgss.png",
+    "src": "assets/atlas/bell-tower-10f-hgss.webp",
     "file": "Bell Tower 10F HGSS.png",
     "width": 384,
     "height": 384,
@@ -73,7 +73,7 @@
   },
   "Bell Tower 1F HGSS": {
     "id": "bell-tower-1f-hgss",
-    "src": "assets/atlas/bell-tower-1f-hgss.png",
+    "src": "assets/atlas/bell-tower-1f-hgss.webp",
     "file": "Bell Tower 1F HGSS.png",
     "width": 384,
     "height": 352,
@@ -85,7 +85,7 @@
   },
   "Bell Tower 2F HGSS": {
     "id": "bell-tower-2f-hgss",
-    "src": "assets/atlas/bell-tower-2f-hgss.png",
+    "src": "assets/atlas/bell-tower-2f-hgss.webp",
     "file": "Bell Tower 2F HGSS.png",
     "width": 384,
     "height": 352,
@@ -97,7 +97,7 @@
   },
   "Bell Tower 3F HGSS": {
     "id": "bell-tower-3f-hgss",
-    "src": "assets/atlas/bell-tower-3f-hgss.png",
+    "src": "assets/atlas/bell-tower-3f-hgss.webp",
     "file": "Bell Tower 3F HGSS.png",
     "width": 384,
     "height": 352,
@@ -109,7 +109,7 @@
   },
   "Bell Tower 4F HGSS": {
     "id": "bell-tower-4f-hgss",
-    "src": "assets/atlas/bell-tower-4f-hgss.png",
+    "src": "assets/atlas/bell-tower-4f-hgss.webp",
     "file": "Bell Tower 4F HGSS.png",
     "width": 384,
     "height": 352,
@@ -121,7 +121,7 @@
   },
   "Bell Tower 5F HGSS": {
     "id": "bell-tower-5f-hgss",
-    "src": "assets/atlas/bell-tower-5f-hgss.png",
+    "src": "assets/atlas/bell-tower-5f-hgss.webp",
     "file": "Bell Tower 5F HGSS.png",
     "width": 384,
     "height": 352,
@@ -133,7 +133,7 @@
   },
   "Bell Tower 6F HGSS": {
     "id": "bell-tower-6f-hgss",
-    "src": "assets/atlas/bell-tower-6f-hgss.png",
+    "src": "assets/atlas/bell-tower-6f-hgss.webp",
     "file": "Bell Tower 6F HGSS.png",
     "width": 384,
     "height": 352,
@@ -145,7 +145,7 @@
   },
   "Bell Tower 7F HGSS": {
     "id": "bell-tower-7f-hgss",
-    "src": "assets/atlas/bell-tower-7f-hgss.png",
+    "src": "assets/atlas/bell-tower-7f-hgss.webp",
     "file": "Bell Tower 7F HGSS.png",
     "width": 384,
     "height": 352,
@@ -157,7 +157,7 @@
   },
   "Bell Tower 8F HGSS": {
     "id": "bell-tower-8f-hgss",
-    "src": "assets/atlas/bell-tower-8f-hgss.png",
+    "src": "assets/atlas/bell-tower-8f-hgss.webp",
     "file": "Bell Tower 8F HGSS.png",
     "width": 384,
     "height": 384,
@@ -169,7 +169,7 @@
   },
   "Bell Tower 9F HGSS": {
     "id": "bell-tower-9f-hgss",
-    "src": "assets/atlas/bell-tower-9f-hgss.png",
+    "src": "assets/atlas/bell-tower-9f-hgss.webp",
     "file": "Bell Tower 9F HGSS.png",
     "width": 384,
     "height": 384,
@@ -181,7 +181,7 @@
   },
   "Bell Tower Summit HGSS": {
     "id": "bell-tower-summit-hgss",
-    "src": "assets/atlas/bell-tower-summit-hgss.png",
+    "src": "assets/atlas/bell-tower-summit-hgss.webp",
     "file": "Bell Tower Summit HGSS.png",
     "width": 448,
     "height": 574,
@@ -193,7 +193,7 @@
   },
   "Blackthorn Gym HGSS": {
     "id": "blackthorn-gym-hgss",
-    "src": "assets/atlas/blackthorn-gym-hgss.png",
+    "src": "assets/atlas/blackthorn-gym-hgss.webp",
     "file": "Blackthorn Gym HGSS.png",
     "width": 400,
     "height": 1136,
@@ -205,7 +205,7 @@
   },
   "Canalave City Pt": {
     "id": "canalave-city-pt",
-    "src": "assets/atlas/canalave-city-pt.png",
+    "src": "assets/atlas/canalave-city-pt.webp",
     "file": "Canalave City Pt.png",
     "width": 496,
     "height": 775,
@@ -217,7 +217,7 @@
   },
   "Canalave Gym 1F DPPt": {
     "id": "canalave-gym-1f-dppt",
-    "src": "assets/atlas/canalave-gym-1f-dppt.png",
+    "src": "assets/atlas/canalave-gym-1f-dppt.webp",
     "file": "Canalave Gym 1F DPPt.png",
     "width": 400,
     "height": 258,
@@ -229,7 +229,7 @@
   },
   "Canalave Gym 2F DPPt": {
     "id": "canalave-gym-2f-dppt",
-    "src": "assets/atlas/canalave-gym-2f-dppt.png",
+    "src": "assets/atlas/canalave-gym-2f-dppt.webp",
     "file": "Canalave Gym 2F DPPt.png",
     "width": 480,
     "height": 331,
@@ -241,7 +241,7 @@
   },
   "Canalave Gym 3F DPPt": {
     "id": "canalave-gym-3f-dppt",
-    "src": "assets/atlas/canalave-gym-3f-dppt.png",
+    "src": "assets/atlas/canalave-gym-3f-dppt.webp",
     "file": "Canalave Gym 3F DPPt.png",
     "width": 480,
     "height": 332,
@@ -253,7 +253,7 @@
   },
   "Canalave Gym 4F DPPt": {
     "id": "canalave-gym-4f-dppt",
-    "src": "assets/atlas/canalave-gym-4f-dppt.png",
+    "src": "assets/atlas/canalave-gym-4f-dppt.webp",
     "file": "Canalave Gym 4F DPPt.png",
     "width": 480,
     "height": 334,
@@ -265,7 +265,7 @@
   },
   "Castelia City Map BW": {
     "id": "castelia-city-map-bw",
-    "src": "assets/atlas/castelia-city-map-bw.png",
+    "src": "assets/atlas/castelia-city-map-bw.webp",
     "file": "Castelia City Map BW.png",
     "width": 1130,
     "height": 1070,
@@ -277,7 +277,7 @@
   },
   "Castelia Gym BW": {
     "id": "castelia-gym-bw",
-    "src": "assets/atlas/castelia-gym-bw.png",
+    "src": "assets/atlas/castelia-gym-bw.webp",
     "file": "Castelia Gym BW.png",
     "width": 640,
     "height": 768,
@@ -289,7 +289,7 @@
   },
   "Cave of Origin 1F E": {
     "id": "cave-of-origin-1f-e",
-    "src": "assets/atlas/cave-of-origin-1f-e.png",
+    "src": "assets/atlas/cave-of-origin-1f-e.webp",
     "file": "Cave of Origin 1F E.png",
     "width": 368,
     "height": 368,
@@ -301,7 +301,7 @@
   },
   "Celadon City FRLG": {
     "id": "celadon-city-frlg",
-    "src": "assets/atlas/celadon-city-frlg.png",
+    "src": "assets/atlas/celadon-city-frlg.webp",
     "file": "Celadon City FRLG.png",
     "width": 960,
     "height": 640,
@@ -313,7 +313,7 @@
   },
   "Celadon Gym FRLG": {
     "id": "celadon-gym-frlg",
-    "src": "assets/atlas/celadon-gym-frlg.png",
+    "src": "assets/atlas/celadon-gym-frlg.webp",
     "file": "Celadon Gym FRLG.png",
     "width": 208,
     "height": 308,
@@ -325,7 +325,7 @@
   },
   "Celestial Tower 1F BWB2W2": {
     "id": "celestial-tower-1f-bwb2w2",
-    "src": "assets/atlas/celestial-tower-1f-bwb2w2.png",
+    "src": "assets/atlas/celestial-tower-1f-bwb2w2.webp",
     "file": "Celestial Tower 1F BWB2W2.png",
     "width": 435,
     "height": 440,
@@ -337,7 +337,7 @@
   },
   "Celestial Tower Rooftop BWB2W2": {
     "id": "celestial-tower-rooftop-bwb2w2",
-    "src": "assets/atlas/celestial-tower-rooftop-bwb2w2.png",
+    "src": "assets/atlas/celestial-tower-rooftop-bwb2w2.webp",
     "file": "Celestial Tower Rooftop BWB2W2.png",
     "width": 582,
     "height": 550,
@@ -349,7 +349,7 @@
   },
   "Celestic Town Pt": {
     "id": "celestic-town-pt",
-    "src": "assets/atlas/celestic-town-pt.png",
+    "src": "assets/atlas/celestic-town-pt.webp",
     "file": "Celestic Town Pt.png",
     "width": 512,
     "height": 468,
@@ -361,7 +361,7 @@
   },
   "Cerulean City FRLG": {
     "id": "cerulean-city-frlg",
-    "src": "assets/atlas/cerulean-city-frlg.png",
+    "src": "assets/atlas/cerulean-city-frlg.webp",
     "file": "Cerulean City FRLG.png",
     "width": 768,
     "height": 640,
@@ -373,7 +373,7 @@
   },
   "Cerulean Gym FRLG": {
     "id": "cerulean-gym-frlg",
-    "src": "assets/atlas/cerulean-gym-frlg.png",
+    "src": "assets/atlas/cerulean-gym-frlg.webp",
     "file": "Cerulean Gym FRLG.png",
     "width": 256,
     "height": 308,
@@ -385,7 +385,7 @@
   },
   "Chargestone Cave BW": {
     "id": "chargestone-cave-bw",
-    "src": "assets/atlas/chargestone-cave-bw.png",
+    "src": "assets/atlas/chargestone-cave-bw.webp",
     "file": "Chargestone Cave BW.png",
     "width": 256,
     "height": 192,
@@ -397,7 +397,7 @@
   },
   "Cherrygrove City HGSS": {
     "id": "cherrygrove-city-hgss",
-    "src": "assets/atlas/cherrygrove-city-hgss.png",
+    "src": "assets/atlas/cherrygrove-city-hgss.webp",
     "file": "Cherrygrove City HGSS.png",
     "width": 1034,
     "height": 370,
@@ -409,7 +409,7 @@
   },
   "Cianwood City HGSS": {
     "id": "cianwood-city-hgss",
-    "src": "assets/atlas/cianwood-city-hgss.png",
+    "src": "assets/atlas/cianwood-city-hgss.webp",
     "file": "Cianwood City HGSS.png",
     "width": 550,
     "height": 671,
@@ -421,7 +421,7 @@
   },
   "Cianwood Gym HGSS": {
     "id": "cianwood-gym-hgss",
-    "src": "assets/atlas/cianwood-gym-hgss.png",
+    "src": "assets/atlas/cianwood-gym-hgss.webp",
     "file": "Cianwood Gym HGSS.png",
     "width": 416,
     "height": 368,
@@ -433,7 +433,7 @@
   },
   "Cinnabar Gym FRLG": {
     "id": "cinnabar-gym-frlg",
-    "src": "assets/atlas/cinnabar-gym-frlg.png",
+    "src": "assets/atlas/cinnabar-gym-frlg.webp",
     "file": "Cinnabar Gym FRLG.png",
     "width": 480,
     "height": 388,
@@ -445,7 +445,7 @@
   },
   "Cinnabar Island FRLG": {
     "id": "cinnabar-island-frlg",
-    "src": "assets/atlas/cinnabar-island-frlg.png",
+    "src": "assets/atlas/cinnabar-island-frlg.webp",
     "file": "Cinnabar Island FRLG.png",
     "width": 384,
     "height": 320,
@@ -457,7 +457,7 @@
   },
   "Cold Storage BW": {
     "id": "cold-storage-bw",
-    "src": "assets/atlas/cold-storage-bw.png",
+    "src": "assets/atlas/cold-storage-bw.webp",
     "file": "Cold Storage BW.png",
     "width": 529,
     "height": 555,
@@ -469,7 +469,7 @@
   },
   "Desert Resort BW": {
     "id": "desert-resort-bw",
-    "src": "assets/atlas/desert-resort-bw.png",
+    "src": "assets/atlas/desert-resort-bw.webp",
     "file": "Desert Resort BW.png",
     "width": 1578,
     "height": 1157,
@@ -481,7 +481,7 @@
   },
   "Dewford Gym E": {
     "id": "dewford-gym-e",
-    "src": "assets/atlas/dewford-gym-e.png",
+    "src": "assets/atlas/dewford-gym-e.webp",
     "file": "Dewford Gym E.png",
     "width": 288,
     "height": 448,
@@ -493,7 +493,7 @@
   },
   "Dewford Town E": {
     "id": "dewford-town-e",
-    "src": "assets/atlas/dewford-town-e.png",
+    "src": "assets/atlas/dewford-town-e.webp",
     "file": "Dewford Town E.png",
     "width": 320,
     "height": 320,
@@ -505,7 +505,7 @@
   },
   "Distortion World 1F Pt": {
     "id": "distortion-world-1f-pt",
-    "src": "assets/atlas/distortion-world-1f-pt.png",
+    "src": "assets/atlas/distortion-world-1f-pt.webp",
     "file": "Distortion World 1F Pt.png",
     "width": 688,
     "height": 632,
@@ -517,7 +517,7 @@
   },
   "Distortion World B7F Giratina Pt": {
     "id": "distortion-world-b7f-giratina-pt",
-    "src": "assets/atlas/distortion-world-b7f-giratina-pt.png",
+    "src": "assets/atlas/distortion-world-b7f-giratina-pt.webp",
     "file": "Distortion World B7F Giratina Pt.png",
     "width": 352,
     "height": 444,
@@ -529,7 +529,7 @@
   },
   "Dragons Den HGSS": {
     "id": "dragons-den-hgss",
-    "src": "assets/atlas/dragons-den-hgss.png",
+    "src": "assets/atlas/dragons-den-hgss.webp",
     "file": "Dragons Den HGSS.png",
     "width": 929,
     "height": 766,
@@ -541,7 +541,7 @@
   },
   "Dragonspiral Tower 1F BWB2W2": {
     "id": "dragonspiral-tower-1f-bwb2w2",
-    "src": "assets/atlas/dragonspiral-tower-1f-bwb2w2.png",
+    "src": "assets/atlas/dragonspiral-tower-1f-bwb2w2.webp",
     "file": "Dragonspiral Tower 1F BWB2W2.png",
     "width": 352,
     "height": 493,
@@ -553,7 +553,7 @@
   },
   "Dragonspiral Tower 2F BWB2W2": {
     "id": "dragonspiral-tower-2f-bwb2w2",
-    "src": "assets/atlas/dragonspiral-tower-2f-bwb2w2.png",
+    "src": "assets/atlas/dragonspiral-tower-2f-bwb2w2.webp",
     "file": "Dragonspiral Tower 2F BWB2W2.png",
     "width": 464,
     "height": 486,
@@ -565,7 +565,7 @@
   },
   "Dragonspiral Tower 3F BWB2W2": {
     "id": "dragonspiral-tower-3f-bwb2w2",
-    "src": "assets/atlas/dragonspiral-tower-3f-bwb2w2.png",
+    "src": "assets/atlas/dragonspiral-tower-3f-bwb2w2.webp",
     "file": "Dragonspiral Tower 3F BWB2W2.png",
     "width": 761,
     "height": 1129,
@@ -577,7 +577,7 @@
   },
   "Dragonspiral Tower 4F BWB2W2": {
     "id": "dragonspiral-tower-4f-bwb2w2",
-    "src": "assets/atlas/dragonspiral-tower-4f-bwb2w2.png",
+    "src": "assets/atlas/dragonspiral-tower-4f-bwb2w2.webp",
     "file": "Dragonspiral Tower 4F BWB2W2.png",
     "width": 508,
     "height": 725,
@@ -589,7 +589,7 @@
   },
   "Dragonspiral Tower 5F BWB2W2": {
     "id": "dragonspiral-tower-5f-bwb2w2",
-    "src": "assets/atlas/dragonspiral-tower-5f-bwb2w2.png",
+    "src": "assets/atlas/dragonspiral-tower-5f-bwb2w2.webp",
     "file": "Dragonspiral Tower 5F BWB2W2.png",
     "width": 483,
     "height": 483,
@@ -601,7 +601,7 @@
   },
   "Dragonspiral Tower 6F BWB2W2": {
     "id": "dragonspiral-tower-6f-bwb2w2",
-    "src": "assets/atlas/dragonspiral-tower-6f-bwb2w2.png",
+    "src": "assets/atlas/dragonspiral-tower-6f-bwb2w2.webp",
     "file": "Dragonspiral Tower 6F BWB2W2.png",
     "width": 845,
     "height": 933,
@@ -613,7 +613,7 @@
   },
   "Dragonspiral Tower 7F BWB2W2": {
     "id": "dragonspiral-tower-7f-bwb2w2",
-    "src": "assets/atlas/dragonspiral-tower-7f-bwb2w2.png",
+    "src": "assets/atlas/dragonspiral-tower-7f-bwb2w2.webp",
     "file": "Dragonspiral Tower 7F BWB2W2.png",
     "width": 618,
     "height": 760,
@@ -625,7 +625,7 @@
   },
   "Dreamyard Ruins Spring BW": {
     "id": "dreamyard-ruins-spring-bw",
-    "src": "assets/atlas/dreamyard-ruins-spring-bw.png",
+    "src": "assets/atlas/dreamyard-ruins-spring-bw.webp",
     "file": "Dreamyard Ruins Spring BW.png",
     "width": 896,
     "height": 743,
@@ -637,7 +637,7 @@
   },
   "Driftveil City Spring BW": {
     "id": "driftveil-city-spring-bw",
-    "src": "assets/atlas/driftveil-city-spring-bw.png",
+    "src": "assets/atlas/driftveil-city-spring-bw.webp",
     "file": "Driftveil City Spring BW.png",
     "width": 1504,
     "height": 820,
@@ -649,7 +649,7 @@
   },
   "Driftveil Gym BW": {
     "id": "driftveil-gym-bw",
-    "src": "assets/atlas/driftveil-gym-bw.png",
+    "src": "assets/atlas/driftveil-gym-bw.webp",
     "file": "Driftveil Gym BW.png",
     "width": 368,
     "height": 560,
@@ -661,7 +661,7 @@
   },
   "Ecruteak City HGSS": {
     "id": "ecruteak-city-hgss",
-    "src": "assets/atlas/ecruteak-city-hgss.png",
+    "src": "assets/atlas/ecruteak-city-hgss.webp",
     "file": "Ecruteak City HGSS.png",
     "width": 1032,
     "height": 785,
@@ -673,7 +673,7 @@
   },
   "Ecruteak Gym HGSS": {
     "id": "ecruteak-gym-hgss",
-    "src": "assets/atlas/ecruteak-gym-hgss.png",
+    "src": "assets/atlas/ecruteak-gym-hgss.webp",
     "file": "Ecruteak Gym HGSS.png",
     "width": 256,
     "height": 656,
@@ -685,7 +685,7 @@
   },
   "Eterna Forest Pt": {
     "id": "eterna-forest-pt",
-    "src": "assets/atlas/eterna-forest-pt.png",
+    "src": "assets/atlas/eterna-forest-pt.webp",
     "file": "Eterna Forest Pt.png",
     "width": 1535,
     "height": 1168,
@@ -697,7 +697,7 @@
   },
   "Eterna Gym Pt": {
     "id": "eterna-gym-pt",
-    "src": "assets/atlas/eterna-gym-pt.png",
+    "src": "assets/atlas/eterna-gym-pt.webp",
     "file": "Eterna Gym Pt.png",
     "width": 336,
     "height": 381,
@@ -709,7 +709,7 @@
   },
   "Ever Grande City E": {
     "id": "ever-grande-city-e",
-    "src": "assets/atlas/ever-grande-city-e.png",
+    "src": "assets/atlas/ever-grande-city-e.webp",
     "file": "Ever Grande City E.png",
     "width": 640,
     "height": 1280,
@@ -721,7 +721,7 @@
   },
   "Ever Grande City League Lobby E": {
     "id": "ever-grande-city-league-lobby-e",
-    "src": "assets/atlas/ever-grande-city-league-lobby-e.png",
+    "src": "assets/atlas/ever-grande-city-league-lobby-e.webp",
     "file": "Ever Grande City League Lobby E.png",
     "width": 304,
     "height": 192,
@@ -733,7 +733,7 @@
   },
   "Floaroma Meadow Pt": {
     "id": "floaroma-meadow-pt",
-    "src": "assets/atlas/floaroma-meadow-pt.png",
+    "src": "assets/atlas/floaroma-meadow-pt.webp",
     "file": "Floaroma Meadow Pt.png",
     "width": 1023,
     "height": 802,
@@ -745,7 +745,7 @@
   },
   "Fortree City E": {
     "id": "fortree-city-e",
-    "src": "assets/atlas/fortree-city-e.png",
+    "src": "assets/atlas/fortree-city-e.webp",
     "file": "Fortree City E.png",
     "width": 640,
     "height": 320,
@@ -757,7 +757,7 @@
   },
   "Fortree Gym E": {
     "id": "fortree-gym-e",
-    "src": "assets/atlas/fortree-gym-e.png",
+    "src": "assets/atlas/fortree-gym-e.webp",
     "file": "Fortree Gym E.png",
     "width": 320,
     "height": 400,
@@ -769,7 +769,7 @@
   },
   "Fuchsia Gym FRLG": {
     "id": "fuchsia-gym-frlg",
-    "src": "assets/atlas/fuchsia-gym-frlg.png",
+    "src": "assets/atlas/fuchsia-gym-frlg.webp",
     "file": "Fuchsia Gym FRLG.png",
     "width": 240,
     "height": 356,
@@ -781,7 +781,7 @@
   },
   "Galactic Eterna Building Pt": {
     "id": "galactic-eterna-building-pt",
-    "src": "assets/atlas/galactic-eterna-building-pt.png",
+    "src": "assets/atlas/galactic-eterna-building-pt.webp",
     "file": "Galactic Eterna Building Pt.png",
     "width": 256,
     "height": 192,
@@ -793,7 +793,7 @@
   },
   "Galactic HQ 1F Pt": {
     "id": "galactic-hq-1f-pt",
-    "src": "assets/atlas/galactic-hq-1f-pt.png",
+    "src": "assets/atlas/galactic-hq-1f-pt.webp",
     "file": "Galactic HQ 1F Pt.png",
     "width": 848,
     "height": 299,
@@ -805,7 +805,7 @@
   },
   "Galactic HQ 2F Pt": {
     "id": "galactic-hq-2f-pt",
-    "src": "assets/atlas/galactic-hq-2f-pt.png",
+    "src": "assets/atlas/galactic-hq-2f-pt.webp",
     "file": "Galactic HQ 2F Pt.png",
     "width": 848,
     "height": 299,
@@ -817,7 +817,7 @@
   },
   "Galactic HQ 3F Pt": {
     "id": "galactic-hq-3f-pt",
-    "src": "assets/atlas/galactic-hq-3f-pt.png",
+    "src": "assets/atlas/galactic-hq-3f-pt.webp",
     "file": "Galactic HQ 3F Pt.png",
     "width": 848,
     "height": 299,
@@ -829,7 +829,7 @@
   },
   "Galactic HQ 4F Pt": {
     "id": "galactic-hq-4f-pt",
-    "src": "assets/atlas/galactic-hq-4f-pt.png",
+    "src": "assets/atlas/galactic-hq-4f-pt.webp",
     "file": "Galactic HQ 4F Pt.png",
     "width": 369,
     "height": 249,
@@ -841,7 +841,7 @@
   },
   "Galactic Warehouse 1F DPPt": {
     "id": "galactic-warehouse-1f-dppt",
-    "src": "assets/atlas/galactic-warehouse-1f-dppt.png",
+    "src": "assets/atlas/galactic-warehouse-1f-dppt.webp",
     "file": "Galactic Warehouse 1F DPPt.png",
     "width": 256,
     "height": 164,
@@ -853,7 +853,7 @@
   },
   "Galactic Warehouse B1F Pt": {
     "id": "galactic-warehouse-b1f-pt",
-    "src": "assets/atlas/galactic-warehouse-b1f-pt.png",
+    "src": "assets/atlas/galactic-warehouse-b1f-pt.webp",
     "file": "Galactic Warehouse B1F Pt.png",
     "width": 224,
     "height": 125,
@@ -865,7 +865,7 @@
   },
   "Glitter Lighthouse 6F HGSS": {
     "id": "glitter-lighthouse-6f-hgss",
-    "src": "assets/atlas/glitter-lighthouse-6f-hgss.png",
+    "src": "assets/atlas/glitter-lighthouse-6f-hgss.webp",
     "file": "Glitter Lighthouse 6F HGSS.png",
     "width": 309,
     "height": 272,
@@ -877,7 +877,7 @@
   },
   "Glitter Lighthouse HGSS": {
     "id": "glitter-lighthouse-hgss",
-    "src": "assets/atlas/glitter-lighthouse-hgss.png",
+    "src": "assets/atlas/glitter-lighthouse-hgss.webp",
     "file": "Glitter Lighthouse HGSS.png",
     "width": 256,
     "height": 192,
@@ -889,7 +889,7 @@
   },
   "Goldenrod City HGSS": {
     "id": "goldenrod-city-hgss",
-    "src": "assets/atlas/goldenrod-city-hgss.png",
+    "src": "assets/atlas/goldenrod-city-hgss.webp",
     "file": "Goldenrod City HGSS.png",
     "width": 1330,
     "height": 885,
@@ -901,7 +901,7 @@
   },
   "Goldenrod Gym HGSS": {
     "id": "goldenrod-gym-hgss",
-    "src": "assets/atlas/goldenrod-gym-hgss.png",
+    "src": "assets/atlas/goldenrod-gym-hgss.webp",
     "file": "Goldenrod Gym HGSS.png",
     "width": 508,
     "height": 356,
@@ -913,7 +913,7 @@
   },
   "Goldenrod Radio Tower 1F HGSS": {
     "id": "goldenrod-radio-tower-1f-hgss",
-    "src": "assets/atlas/goldenrod-radio-tower-1f-hgss.png",
+    "src": "assets/atlas/goldenrod-radio-tower-1f-hgss.webp",
     "file": "Goldenrod Radio Tower 1F HGSS.png",
     "width": 432,
     "height": 192,
@@ -925,7 +925,7 @@
   },
   "Goldenrod Radio Tower 3F HGSS": {
     "id": "goldenrod-radio-tower-3f-hgss",
-    "src": "assets/atlas/goldenrod-radio-tower-3f-hgss.png",
+    "src": "assets/atlas/goldenrod-radio-tower-3f-hgss.webp",
     "file": "Goldenrod Radio Tower 3F HGSS.png",
     "width": 432,
     "height": 192,
@@ -937,7 +937,7 @@
   },
   "Goldenrod Radio Tower 4F HGSS": {
     "id": "goldenrod-radio-tower-4f-hgss",
-    "src": "assets/atlas/goldenrod-radio-tower-4f-hgss.png",
+    "src": "assets/atlas/goldenrod-radio-tower-4f-hgss.webp",
     "file": "Goldenrod Radio Tower 4F HGSS.png",
     "width": 432,
     "height": 192,
@@ -949,7 +949,7 @@
   },
   "Goldenrod Radio Tower 5F HGSS": {
     "id": "goldenrod-radio-tower-5f-hgss",
-    "src": "assets/atlas/goldenrod-radio-tower-5f-hgss.png",
+    "src": "assets/atlas/goldenrod-radio-tower-5f-hgss.webp",
     "file": "Goldenrod Radio Tower 5F HGSS.png",
     "width": 368,
     "height": 216,
@@ -961,7 +961,7 @@
   },
   "Goldenrod Tunnel Basement HGSS": {
     "id": "goldenrod-tunnel-basement-hgss",
-    "src": "assets/atlas/goldenrod-tunnel-basement-hgss.png",
+    "src": "assets/atlas/goldenrod-tunnel-basement-hgss.webp",
     "file": "Goldenrod Tunnel Basement HGSS.png",
     "width": 480,
     "height": 208,
@@ -973,7 +973,7 @@
   },
   "Goldenrod Tunnel HGSS": {
     "id": "goldenrod-tunnel-hgss",
-    "src": "assets/atlas/goldenrod-tunnel-hgss.png",
+    "src": "assets/atlas/goldenrod-tunnel-hgss.webp",
     "file": "Goldenrod Tunnel HGSS.png",
     "width": 432,
     "height": 462,
@@ -985,7 +985,7 @@
   },
   "Hearthome City Pt": {
     "id": "hearthome-city-pt",
-    "src": "assets/atlas/hearthome-city-pt.png",
+    "src": "assets/atlas/hearthome-city-pt.webp",
     "file": "Hearthome City Pt.png",
     "width": 1031,
     "height": 788,
@@ -997,7 +997,7 @@
   },
   "Hearthome Gym Pt": {
     "id": "hearthome-gym-pt",
-    "src": "assets/atlas/hearthome-gym-pt.png",
+    "src": "assets/atlas/hearthome-gym-pt.webp",
     "file": "Hearthome Gym Pt.png",
     "width": 448,
     "height": 784,
@@ -1009,7 +1009,7 @@
   },
   "Hoenn Route 116 E": {
     "id": "hoenn-route-116-e",
-    "src": "assets/atlas/hoenn-route-116-e.png",
+    "src": "assets/atlas/hoenn-route-116-e.webp",
     "file": "Hoenn Route 116 E.png",
     "width": 1600,
     "height": 320,
@@ -1021,7 +1021,7 @@
   },
   "Hoenn Route 119 E": {
     "id": "hoenn-route-119-e",
-    "src": "assets/atlas/hoenn-route-119-e.png",
+    "src": "assets/atlas/hoenn-route-119-e.webp",
     "file": "Hoenn Route 119 E.png",
     "width": 640,
     "height": 2240,
@@ -1033,7 +1033,7 @@
   },
   "Ice Path 1F HGSS": {
     "id": "ice-path-1f-hgss",
-    "src": "assets/atlas/ice-path-1f-hgss.png",
+    "src": "assets/atlas/ice-path-1f-hgss.webp",
     "file": "Ice Path 1F HGSS.png",
     "width": 896,
     "height": 768,
@@ -1045,7 +1045,7 @@
   },
   "Ice Path B1F HGSS": {
     "id": "ice-path-b1f-hgss",
-    "src": "assets/atlas/ice-path-b1f-hgss.png",
+    "src": "assets/atlas/ice-path-b1f-hgss.webp",
     "file": "Ice Path B1F HGSS.png",
     "width": 544,
     "height": 640,
@@ -1057,7 +1057,7 @@
   },
   "Ice Path B2F HGSS": {
     "id": "ice-path-b2f-hgss",
-    "src": "assets/atlas/ice-path-b2f-hgss.png",
+    "src": "assets/atlas/ice-path-b2f-hgss.webp",
     "file": "Ice Path B2F HGSS.png",
     "width": 992,
     "height": 384,
@@ -1069,7 +1069,7 @@
   },
   "Ice Path B3F HGSS": {
     "id": "ice-path-b3f-hgss",
-    "src": "assets/atlas/ice-path-b3f-hgss.png",
+    "src": "assets/atlas/ice-path-b3f-hgss.webp",
     "file": "Ice Path B3F HGSS.png",
     "width": 512,
     "height": 224,
@@ -1081,7 +1081,7 @@
   },
   "Icirrus City Spring BW": {
     "id": "icirrus-city-spring-bw",
-    "src": "assets/atlas/icirrus-city-spring-bw.png",
+    "src": "assets/atlas/icirrus-city-spring-bw.webp",
     "file": "Icirrus City Spring BW.png",
     "width": 1024,
     "height": 849,
@@ -1093,7 +1093,7 @@
   },
   "Icirrus Gym BW": {
     "id": "icirrus-gym-bw",
-    "src": "assets/atlas/icirrus-gym-bw.png",
+    "src": "assets/atlas/icirrus-gym-bw.webp",
     "file": "Icirrus Gym BW.png",
     "width": 1422,
     "height": 1026,
@@ -1105,7 +1105,7 @@
   },
   "Ilex Forest HGSS": {
     "id": "ilex-forest-hgss",
-    "src": "assets/atlas/ilex-forest-hgss.png",
+    "src": "assets/atlas/ilex-forest-hgss.webp",
     "file": "Ilex Forest HGSS.png",
     "width": 836,
     "height": 968,
@@ -1117,7 +1117,7 @@
   },
   "Indigo Plateau FRLG": {
     "id": "indigo-plateau-frlg",
-    "src": "assets/atlas/indigo-plateau-frlg.png",
+    "src": "assets/atlas/indigo-plateau-frlg.webp",
     "file": "Indigo Plateau FRLG.png",
     "width": 384,
     "height": 320,
@@ -1129,7 +1129,7 @@
   },
   "Indigo Plateau HGSS": {
     "id": "indigo-plateau-hgss",
-    "src": "assets/atlas/indigo-plateau-hgss.png",
+    "src": "assets/atlas/indigo-plateau-hgss.webp",
     "file": "Indigo Plateau HGSS.png",
     "width": 480,
     "height": 391,
@@ -1141,7 +1141,7 @@
   },
   "Johto Route 30 HGSS": {
     "id": "johto-route-30-hgss",
-    "src": "assets/atlas/johto-route-30-hgss.png",
+    "src": "assets/atlas/johto-route-30-hgss.webp",
     "file": "Johto Route 30 HGSS.png",
     "width": 563,
     "height": 1196,
@@ -1153,7 +1153,7 @@
   },
   "Jubilife City Pt": {
     "id": "jubilife-city-pt",
-    "src": "assets/atlas/jubilife-city-pt.png",
+    "src": "assets/atlas/jubilife-city-pt.webp",
     "file": "Jubilife City Pt.png",
     "width": 1056,
     "height": 798,
@@ -1165,7 +1165,7 @@
   },
   "Kanto Route 16 FRLG": {
     "id": "kanto-route-16-frlg",
-    "src": "assets/atlas/kanto-route-16-frlg.png",
+    "src": "assets/atlas/kanto-route-16-frlg.webp",
     "file": "Kanto Route 16 FRLG.png",
     "width": 768,
     "height": 320,
@@ -1177,7 +1177,7 @@
   },
   "Kanto Route 17 FRLG": {
     "id": "kanto-route-17-frlg",
-    "src": "assets/atlas/kanto-route-17-frlg.png",
+    "src": "assets/atlas/kanto-route-17-frlg.webp",
     "file": "Kanto Route 17 FRLG.png",
     "width": 384,
     "height": 2560,
@@ -1189,7 +1189,7 @@
   },
   "Kanto Route 21 FRLG": {
     "id": "kanto-route-21-frlg",
-    "src": "assets/atlas/kanto-route-21-frlg.png",
+    "src": "assets/atlas/kanto-route-21-frlg.webp",
     "file": "Kanto Route 21 FRLG.png",
     "width": 384,
     "height": 1600,
@@ -1201,7 +1201,7 @@
   },
   "Kanto Route 25 FRLG": {
     "id": "kanto-route-25-frlg",
-    "src": "assets/atlas/kanto-route-25-frlg.png",
+    "src": "assets/atlas/kanto-route-25-frlg.webp",
     "file": "Kanto Route 25 FRLG.png",
     "width": 1152,
     "height": 320,
@@ -1213,7 +1213,7 @@
   },
   "Kanto Route 26 HGSS": {
     "id": "kanto-route-26-hgss",
-    "src": "assets/atlas/kanto-route-26-hgss.png",
+    "src": "assets/atlas/kanto-route-26-hgss.webp",
     "file": "Kanto Route 26 HGSS.png",
     "width": 512,
     "height": 2118,
@@ -1225,7 +1225,7 @@
   },
   "Kanto Route 27 HGSS": {
     "id": "kanto-route-27-hgss",
-    "src": "assets/atlas/kanto-route-27-hgss.png",
+    "src": "assets/atlas/kanto-route-27-hgss.webp",
     "file": "Kanto Route 27 HGSS.png",
     "width": 3152,
     "height": 480,
@@ -1237,7 +1237,7 @@
   },
   "Kanto Route 9 FRLG": {
     "id": "kanto-route-9-frlg",
-    "src": "assets/atlas/kanto-route-9-frlg.png",
+    "src": "assets/atlas/kanto-route-9-frlg.webp",
     "file": "Kanto Route 9 FRLG.png",
     "width": 1152,
     "height": 320,
@@ -1249,7 +1249,7 @@
   },
   "Lake Acuity Pt": {
     "id": "lake-acuity-pt",
-    "src": "assets/atlas/lake-acuity-pt.png",
+    "src": "assets/atlas/lake-acuity-pt.webp",
     "file": "Lake Acuity Pt.png",
     "width": 752,
     "height": 612,
@@ -1261,7 +1261,7 @@
   },
   "Lake Valor Dry Pt": {
     "id": "lake-valor-dry-pt",
-    "src": "assets/atlas/lake-valor-dry-pt.png",
+    "src": "assets/atlas/lake-valor-dry-pt.webp",
     "file": "Lake Valor Dry Pt.png",
     "width": 928,
     "height": 660,
@@ -1273,7 +1273,7 @@
   },
   "Lake Verity Pt": {
     "id": "lake-verity-pt",
-    "src": "assets/atlas/lake-verity-pt.png",
+    "src": "assets/atlas/lake-verity-pt.webp",
     "file": "Lake Verity Pt.png",
     "width": 864,
     "height": 648,
@@ -1285,7 +1285,7 @@
   },
   "Lake of Rage HGSS wet": {
     "id": "lake-of-rage-hgss-wet",
-    "src": "assets/atlas/lake-of-rage-hgss-wet.png",
+    "src": "assets/atlas/lake-of-rage-hgss-wet.webp",
     "file": "Lake of Rage HGSS wet.png",
     "width": 1309,
     "height": 929,
@@ -1297,7 +1297,7 @@
   },
   "Lavaridge Gym 1F E": {
     "id": "lavaridge-gym-1f-e",
-    "src": "assets/atlas/lavaridge-gym-1f-e.png",
+    "src": "assets/atlas/lavaridge-gym-1f-e.webp",
     "file": "Lavaridge Gym 1F E.png",
     "width": 272,
     "height": 304,
@@ -1309,7 +1309,7 @@
   },
   "Lavaridge Gym B1F E": {
     "id": "lavaridge-gym-b1f-e",
-    "src": "assets/atlas/lavaridge-gym-b1f-e.png",
+    "src": "assets/atlas/lavaridge-gym-b1f-e.webp",
     "file": "Lavaridge Gym B1F E.png",
     "width": 272,
     "height": 304,
@@ -1321,7 +1321,7 @@
   },
   "Lavender Town FRLG": {
     "id": "lavender-town-frlg",
-    "src": "assets/atlas/lavender-town-frlg.png",
+    "src": "assets/atlas/lavender-town-frlg.webp",
     "file": "Lavender Town FRLG.png",
     "width": 384,
     "height": 320,
@@ -1333,7 +1333,7 @@
   },
   "Lilycove City E": {
     "id": "lilycove-city-e",
-    "src": "assets/atlas/lilycove-city-e.png",
+    "src": "assets/atlas/lilycove-city-e.webp",
     "file": "Lilycove City E.png",
     "width": 1280,
     "height": 640,
@@ -1345,7 +1345,7 @@
   },
   "Magma Hideout 1F E": {
     "id": "magma-hideout-1f-e",
-    "src": "assets/atlas/magma-hideout-1f-e.png",
+    "src": "assets/atlas/magma-hideout-1f-e.webp",
     "file": "Magma Hideout 1F E.png",
     "width": 592,
     "height": 608,
@@ -1357,7 +1357,7 @@
   },
   "Magma Hideout 2F1R E": {
     "id": "magma-hideout-2f1r-e",
-    "src": "assets/atlas/magma-hideout-2f1r-e.png",
+    "src": "assets/atlas/magma-hideout-2f1r-e.webp",
     "file": "Magma Hideout 2F1R E.png",
     "width": 528,
     "height": 624,
@@ -1369,7 +1369,7 @@
   },
   "Magma Hideout 4F E": {
     "id": "magma-hideout-4f-e",
-    "src": "assets/atlas/magma-hideout-4f-e.png",
+    "src": "assets/atlas/magma-hideout-4f-e.webp",
     "file": "Magma Hideout 4F E.png",
     "width": 944,
     "height": 448,
@@ -1381,7 +1381,7 @@
   },
   "Mahogany Gym HGSS": {
     "id": "mahogany-gym-hgss",
-    "src": "assets/atlas/mahogany-gym-hgss.png",
+    "src": "assets/atlas/mahogany-gym-hgss.webp",
     "file": "Mahogany Gym HGSS.png",
     "width": 208,
     "height": 768,
@@ -1393,7 +1393,7 @@
   },
   "Mahogany Town HGSS": {
     "id": "mahogany-town-hgss",
-    "src": "assets/atlas/mahogany-town-hgss.png",
+    "src": "assets/atlas/mahogany-town-hgss.webp",
     "file": "Mahogany Town HGSS.png",
     "width": 567,
     "height": 412,
@@ -1405,7 +1405,7 @@
   },
   "Mauville City E": {
     "id": "mauville-city-e",
-    "src": "assets/atlas/mauville-city-e.png",
+    "src": "assets/atlas/mauville-city-e.webp",
     "file": "Mauville City E.png",
     "width": 640,
     "height": 320,
@@ -1417,7 +1417,7 @@
   },
   "Mauville Gym E": {
     "id": "mauville-gym-e",
-    "src": "assets/atlas/mauville-gym-e.png",
+    "src": "assets/atlas/mauville-gym-e.webp",
     "file": "Mauville Gym E.png",
     "width": 160,
     "height": 336,
@@ -1429,7 +1429,7 @@
   },
   "Meteor Falls 1F1R E": {
     "id": "meteor-falls-1f1r-e",
-    "src": "assets/atlas/meteor-falls-1f1r-e.png",
+    "src": "assets/atlas/meteor-falls-1f1r-e.webp",
     "file": "Meteor Falls 1F1R E.png",
     "width": 480,
     "height": 672,
@@ -1441,7 +1441,7 @@
   },
   "Mistralton City Spring B": {
     "id": "mistralton-city-spring-b",
-    "src": "assets/atlas/mistralton-city-spring-b.png",
+    "src": "assets/atlas/mistralton-city-spring-b.webp",
     "file": "Mistralton City Spring B.png",
     "width": 1024,
     "height": 1230,
@@ -1453,7 +1453,7 @@
   },
   "Mistralton Gym BW": {
     "id": "mistralton-gym-bw",
-    "src": "assets/atlas/mistralton-gym-bw.png",
+    "src": "assets/atlas/mistralton-gym-bw.webp",
     "file": "Mistralton Gym BW.png",
     "width": 576,
     "height": 828,
@@ -1465,7 +1465,7 @@
   },
   "Mossdeep City E": {
     "id": "mossdeep-city-e",
-    "src": "assets/atlas/mossdeep-city-e.png",
+    "src": "assets/atlas/mossdeep-city-e.webp",
     "file": "Mossdeep City E.png",
     "width": 1280,
     "height": 640,
@@ -1477,7 +1477,7 @@
   },
   "Mossdeep City Space Center 1F RSE": {
     "id": "mossdeep-city-space-center-1f-rse",
-    "src": "assets/atlas/mossdeep-city-space-center-1f-rse.png",
+    "src": "assets/atlas/mossdeep-city-space-center-1f-rse.webp",
     "file": "Mossdeep City Space Center 1F RSE.png",
     "width": 256,
     "height": 160,
@@ -1489,7 +1489,7 @@
   },
   "Mossdeep City Space Center 2F RSE": {
     "id": "mossdeep-city-space-center-2f-rse",
-    "src": "assets/atlas/mossdeep-city-space-center-2f-rse.png",
+    "src": "assets/atlas/mossdeep-city-space-center-2f-rse.webp",
     "file": "Mossdeep City Space Center 2F RSE.png",
     "width": 256,
     "height": 160,
@@ -1501,7 +1501,7 @@
   },
   "Mossdeep Gym E": {
     "id": "mossdeep-gym-e",
-    "src": "assets/atlas/mossdeep-gym-e.png",
+    "src": "assets/atlas/mossdeep-gym-e.webp",
     "file": "Mossdeep Gym E.png",
     "width": 416,
     "height": 576,
@@ -1513,7 +1513,7 @@
   },
   "Mt Chimney E": {
     "id": "mt-chimney-e",
-    "src": "assets/atlas/mt-chimney-e.png",
+    "src": "assets/atlas/mt-chimney-e.webp",
     "file": "Mt Chimney E.png",
     "width": 640,
     "height": 752,
@@ -1525,7 +1525,7 @@
   },
   "Mt Coronet 1F south Pt": {
     "id": "mt-coronet-1f-south-pt",
-    "src": "assets/atlas/mt-coronet-1f-south-pt.png",
+    "src": "assets/atlas/mt-coronet-1f-south-pt.webp",
     "file": "Mt Coronet 1F south Pt.png",
     "width": 429,
     "height": 334,
@@ -1537,7 +1537,7 @@
   },
   "Mt Moon 1F FRLG": {
     "id": "mt-moon-1f-frlg",
-    "src": "assets/atlas/mt-moon-1f-frlg.png",
+    "src": "assets/atlas/mt-moon-1f-frlg.webp",
     "file": "Mt Moon 1F FRLG.png",
     "width": 768,
     "height": 640,
@@ -1549,7 +1549,7 @@
   },
   "Mt Moon B2F FRLG": {
     "id": "mt-moon-b2f-frlg",
-    "src": "assets/atlas/mt-moon-b2f-frlg.png",
+    "src": "assets/atlas/mt-moon-b2f-frlg.webp",
     "file": "Mt Moon B2F FRLG.png",
     "width": 768,
     "height": 640,
@@ -1561,7 +1561,7 @@
   },
   "Mt Pyre Summit E": {
     "id": "mt-pyre-summit-e",
-    "src": "assets/atlas/mt-pyre-summit-e.png",
+    "src": "assets/atlas/mt-pyre-summit-e.webp",
     "file": "Mt Pyre Summit E.png",
     "width": 800,
     "height": 592,
@@ -1573,7 +1573,7 @@
   },
   "N Castle Throne Room BW": {
     "id": "n-castle-throne-room-bw",
-    "src": "assets/atlas/n-castle-throne-room-bw.png",
+    "src": "assets/atlas/n-castle-throne-room-bw.webp",
     "file": "N Castle Throne Room BW.png",
     "width": 464,
     "height": 789,
@@ -1585,7 +1585,7 @@
   },
   "Nacrene City Spring BW": {
     "id": "nacrene-city-spring-bw",
-    "src": "assets/atlas/nacrene-city-spring-bw.png",
+    "src": "assets/atlas/nacrene-city-spring-bw.webp",
     "file": "Nacrene City Spring BW.png",
     "width": 1024,
     "height": 450,
@@ -1597,7 +1597,7 @@
   },
   "Nacrene Gym Basement BW": {
     "id": "nacrene-gym-basement-bw",
-    "src": "assets/atlas/nacrene-gym-basement-bw.png",
+    "src": "assets/atlas/nacrene-gym-basement-bw.webp",
     "file": "Nacrene Gym Basement BW.png",
     "width": 208,
     "height": 352,
@@ -1609,7 +1609,7 @@
   },
   "Nacrene Gym Library BW": {
     "id": "nacrene-gym-library-bw",
-    "src": "assets/atlas/nacrene-gym-library-bw.png",
+    "src": "assets/atlas/nacrene-gym-library-bw.webp",
     "file": "Nacrene Gym Library BW.png",
     "width": 400,
     "height": 560,
@@ -1621,7 +1621,7 @@
   },
   "New Bark Town HGSS": {
     "id": "new-bark-town-hgss",
-    "src": "assets/atlas/new-bark-town-hgss.png",
+    "src": "assets/atlas/new-bark-town-hgss.webp",
     "file": "New Bark Town HGSS.png",
     "width": 493,
     "height": 397,
@@ -1633,7 +1633,7 @@
   },
   "Nimbasa City Spring BW": {
     "id": "nimbasa-city-spring-bw",
-    "src": "assets/atlas/nimbasa-city-spring-bw.png",
+    "src": "assets/atlas/nimbasa-city-spring-bw.webp",
     "file": "Nimbasa City Spring BW.png",
     "width": 441,
     "height": 209,
@@ -1645,7 +1645,7 @@
   },
   "Nimbasa Gym BW": {
     "id": "nimbasa-gym-bw",
-    "src": "assets/atlas/nimbasa-gym-bw.png",
+    "src": "assets/atlas/nimbasa-gym-bw.webp",
     "file": "Nimbasa Gym BW.png",
     "width": 1216,
     "height": 832,
@@ -1657,7 +1657,7 @@
   },
   "Nuvema Town Spring BW": {
     "id": "nuvema-town-spring-bw",
-    "src": "assets/atlas/nuvema-town-spring-bw.png",
+    "src": "assets/atlas/nuvema-town-spring-bw.webp",
     "file": "Nuvema Town Spring BW.png",
     "width": 512,
     "height": 576,
@@ -1669,7 +1669,7 @@
   },
   "Oldale Town E": {
     "id": "oldale-town-e",
-    "src": "assets/atlas/oldale-town-e.png",
+    "src": "assets/atlas/oldale-town-e.webp",
     "file": "Oldale Town E.png",
     "width": 320,
     "height": 320,
@@ -1681,7 +1681,7 @@
   },
   "Olivine City HGSS": {
     "id": "olivine-city-hgss",
-    "src": "assets/atlas/olivine-city-hgss.png",
+    "src": "assets/atlas/olivine-city-hgss.webp",
     "file": "Olivine City HGSS.png",
     "width": 1035,
     "height": 858,
@@ -1693,7 +1693,7 @@
   },
   "Olivine Gym HGSS": {
     "id": "olivine-gym-hgss",
-    "src": "assets/atlas/olivine-gym-hgss.png",
+    "src": "assets/atlas/olivine-gym-hgss.webp",
     "file": "Olivine Gym HGSS.png",
     "width": 192,
     "height": 352,
@@ -1705,7 +1705,7 @@
   },
   "Opelucid City B": {
     "id": "opelucid-city-b",
-    "src": "assets/atlas/opelucid-city-b.png",
+    "src": "assets/atlas/opelucid-city-b.webp",
     "file": "Opelucid City B.png",
     "width": 1024,
     "height": 820,
@@ -1717,7 +1717,7 @@
   },
   "Opelucid Gym B": {
     "id": "opelucid-gym-b",
-    "src": "assets/atlas/opelucid-gym-b.png",
+    "src": "assets/atlas/opelucid-gym-b.webp",
     "file": "Opelucid Gym B.png",
     "width": 825,
     "height": 700,
@@ -1729,7 +1729,7 @@
   },
   "Oreburgh City DPPt": {
     "id": "oreburgh-city-dppt",
-    "src": "assets/atlas/oreburgh-city-dppt.png",
+    "src": "assets/atlas/oreburgh-city-dppt.webp",
     "file": "Oreburgh City DPPt.png",
     "width": 1024,
     "height": 832,
@@ -1741,7 +1741,7 @@
   },
   "Oreburgh Gym DPPt": {
     "id": "oreburgh-gym-dppt",
-    "src": "assets/atlas/oreburgh-gym-dppt.png",
+    "src": "assets/atlas/oreburgh-gym-dppt.webp",
     "file": "Oreburgh Gym DPPt.png",
     "width": 260,
     "height": 418,
@@ -1753,7 +1753,7 @@
   },
   "Pallet Town FRLG": {
     "id": "pallet-town-frlg",
-    "src": "assets/atlas/pallet-town-frlg.png",
+    "src": "assets/atlas/pallet-town-frlg.webp",
     "file": "Pallet Town FRLG.png",
     "width": 384,
     "height": 320,
@@ -1765,7 +1765,7 @@
   },
   "Pastoria City Pt": {
     "id": "pastoria-city-pt",
-    "src": "assets/atlas/pastoria-city-pt.png",
+    "src": "assets/atlas/pastoria-city-pt.webp",
     "file": "Pastoria City Pt.png",
     "width": 1024,
     "height": 840,
@@ -1777,7 +1777,7 @@
   },
   "Pastoria Gym DPPt": {
     "id": "pastoria-gym-dppt",
-    "src": "assets/atlas/pastoria-gym-dppt.png",
+    "src": "assets/atlas/pastoria-gym-dppt.webp",
     "file": "Pastoria Gym DPPt.png",
     "width": 416,
     "height": 548,
@@ -1789,7 +1789,7 @@
   },
   "Petalburg City E": {
     "id": "petalburg-city-e",
-    "src": "assets/atlas/petalburg-city-e.png",
+    "src": "assets/atlas/petalburg-city-e.webp",
     "file": "Petalburg City E.png",
     "width": 480,
     "height": 480,
@@ -1801,7 +1801,7 @@
   },
   "Petalburg Gym E": {
     "id": "petalburg-gym-e",
-    "src": "assets/atlas/petalburg-gym-e.png",
+    "src": "assets/atlas/petalburg-gym-e.webp",
     "file": "Petalburg Gym E.png",
     "width": 516,
     "height": 748,
@@ -1813,7 +1813,7 @@
   },
   "Petalburg Woods E": {
     "id": "petalburg-woods-e",
-    "src": "assets/atlas/petalburg-woods-e.png",
+    "src": "assets/atlas/petalburg-woods-e.webp",
     "file": "Petalburg Woods E.png",
     "width": 768,
     "height": 704,
@@ -1825,7 +1825,7 @@
   },
   "Pewter Gym FRLG": {
     "id": "pewter-gym-frlg",
-    "src": "assets/atlas/pewter-gym-frlg.png",
+    "src": "assets/atlas/pewter-gym-frlg.webp",
     "file": "Pewter Gym FRLG.png",
     "width": 192,
     "height": 244,
@@ -1837,7 +1837,7 @@
   },
   "Pinwheel Forest Spring BW": {
     "id": "pinwheel-forest-spring-bw",
-    "src": "assets/atlas/pinwheel-forest-spring-bw.png",
+    "src": "assets/atlas/pinwheel-forest-spring-bw.webp",
     "file": "Pinwheel Forest Spring BW.png",
     "width": 1856,
     "height": 973,
@@ -1849,7 +1849,7 @@
   },
   "Pokémon League BW": {
     "id": "pok-mon-league-bw",
-    "src": "assets/atlas/pok-mon-league-bw.png",
+    "src": "assets/atlas/pok-mon-league-bw.webp",
     "file": "Pokémon League BW.png",
     "width": 256,
     "height": 192,
@@ -1861,7 +1861,7 @@
   },
   "Pokémon Mansion 1F FRLG": {
     "id": "pok-mon-mansion-1f-frlg",
-    "src": "assets/atlas/pok-mon-mansion-1f-frlg.png",
+    "src": "assets/atlas/pok-mon-mansion-1f-frlg.webp",
     "file": "Pokémon Mansion 1F FRLG.png",
     "width": 608,
     "height": 560,
@@ -1873,7 +1873,7 @@
   },
   "Pokémon Mansion 2F FRLG": {
     "id": "pok-mon-mansion-2f-frlg",
-    "src": "assets/atlas/pok-mon-mansion-2f-frlg.png",
+    "src": "assets/atlas/pok-mon-mansion-2f-frlg.webp",
     "file": "Pokémon Mansion 2F FRLG.png",
     "width": 608,
     "height": 608,
@@ -1885,7 +1885,7 @@
   },
   "Pokémon Mansion 3F FRLG": {
     "id": "pok-mon-mansion-3f-frlg",
-    "src": "assets/atlas/pok-mon-mansion-3f-frlg.png",
+    "src": "assets/atlas/pok-mon-mansion-3f-frlg.webp",
     "file": "Pokémon Mansion 3F FRLG.png",
     "width": 608,
     "height": 400,
@@ -1897,7 +1897,7 @@
   },
   "Pokémon Mansion B1F FRLG": {
     "id": "pok-mon-mansion-b1f-frlg",
-    "src": "assets/atlas/pok-mon-mansion-b1f-frlg.png",
+    "src": "assets/atlas/pok-mon-mansion-b1f-frlg.webp",
     "file": "Pokémon Mansion B1F FRLG.png",
     "width": 608,
     "height": 560,
@@ -1909,7 +1909,7 @@
   },
   "Pokémon Tower FRLG": {
     "id": "pok-mon-tower-frlg",
-    "src": "assets/atlas/pok-mon-tower-frlg.png",
+    "src": "assets/atlas/pok-mon-tower-frlg.webp",
     "file": "Pokémon Tower FRLG.png",
     "width": 110,
     "height": 240,
@@ -1921,7 +1921,7 @@
   },
   "Relic Castle 1F L BW": {
     "id": "relic-castle-1f-l-bw",
-    "src": "assets/atlas/relic-castle-1f-l-bw.png",
+    "src": "assets/atlas/relic-castle-1f-l-bw.webp",
     "file": "Relic Castle 1F L BW.png",
     "width": 408,
     "height": 364,
@@ -1933,7 +1933,7 @@
   },
   "Relic Castle B1F B2F B3F L BW": {
     "id": "relic-castle-b1f-b2f-b3f-l-bw",
-    "src": "assets/atlas/relic-castle-b1f-b2f-b3f-l-bw.png",
+    "src": "assets/atlas/relic-castle-b1f-b2f-b3f-l-bw.webp",
     "file": "Relic Castle B1F B2F B3F L BW.png",
     "width": 408,
     "height": 348,
@@ -1945,7 +1945,7 @@
   },
   "Relic Castle B4F B5F L BW": {
     "id": "relic-castle-b4f-b5f-l-bw",
-    "src": "assets/atlas/relic-castle-b4f-b5f-l-bw.png",
+    "src": "assets/atlas/relic-castle-b4f-b5f-l-bw.webp",
     "file": "Relic Castle B4F B5F L BW.png",
     "width": 408,
     "height": 364,
@@ -1957,7 +1957,7 @@
   },
   "Rock Tunnel 1F FRLG": {
     "id": "rock-tunnel-1f-frlg",
-    "src": "assets/atlas/rock-tunnel-1f-frlg.png",
+    "src": "assets/atlas/rock-tunnel-1f-frlg.webp",
     "file": "Rock Tunnel 1F FRLG.png",
     "width": 768,
     "height": 640,
@@ -1969,7 +1969,7 @@
   },
   "Rock Tunnel B1F FRLG": {
     "id": "rock-tunnel-b1f-frlg",
-    "src": "assets/atlas/rock-tunnel-b1f-frlg.png",
+    "src": "assets/atlas/rock-tunnel-b1f-frlg.webp",
     "file": "Rock Tunnel B1F FRLG.png",
     "width": 768,
     "height": 640,
@@ -1981,7 +1981,7 @@
   },
   "Rocket Hideout B1F FRLG": {
     "id": "rocket-hideout-b1f-frlg",
-    "src": "assets/atlas/rocket-hideout-b1f-frlg.png",
+    "src": "assets/atlas/rocket-hideout-b1f-frlg.webp",
     "file": "Rocket Hideout B1F FRLG.png",
     "width": 448,
     "height": 544,
@@ -1993,7 +1993,7 @@
   },
   "Rocket Hideout B1F HGSS": {
     "id": "rocket-hideout-b1f-hgss",
-    "src": "assets/atlas/rocket-hideout-b1f-hgss.png",
+    "src": "assets/atlas/rocket-hideout-b1f-hgss.webp",
     "file": "Rocket Hideout B1F HGSS.png",
     "width": 781,
     "height": 432,
@@ -2005,7 +2005,7 @@
   },
   "Rocket Hideout B2F FRLG": {
     "id": "rocket-hideout-b2f-frlg",
-    "src": "assets/atlas/rocket-hideout-b2f-frlg.png",
+    "src": "assets/atlas/rocket-hideout-b2f-frlg.webp",
     "file": "Rocket Hideout B2F FRLG.png",
     "width": 512,
     "height": 352,
@@ -2017,7 +2017,7 @@
   },
   "Rocket Hideout B2F HGSS": {
     "id": "rocket-hideout-b2f-hgss",
-    "src": "assets/atlas/rocket-hideout-b2f-hgss.png",
+    "src": "assets/atlas/rocket-hideout-b2f-hgss.webp",
     "file": "Rocket Hideout B2F HGSS.png",
     "width": 784,
     "height": 416,
@@ -2029,7 +2029,7 @@
   },
   "Rocket Hideout B3F FRLG": {
     "id": "rocket-hideout-b3f-frlg",
-    "src": "assets/atlas/rocket-hideout-b3f-frlg.png",
+    "src": "assets/atlas/rocket-hideout-b3f-frlg.webp",
     "file": "Rocket Hideout B3F FRLG.png",
     "width": 352,
     "height": 432,
@@ -2041,7 +2041,7 @@
   },
   "Rocket Hideout B3F HGSS": {
     "id": "rocket-hideout-b3f-hgss",
-    "src": "assets/atlas/rocket-hideout-b3f-hgss.png",
+    "src": "assets/atlas/rocket-hideout-b3f-hgss.webp",
     "file": "Rocket Hideout B3F HGSS.png",
     "width": 786,
     "height": 417,
@@ -2053,7 +2053,7 @@
   },
   "Rocket Hideout B4F FRLG": {
     "id": "rocket-hideout-b4f-frlg",
-    "src": "assets/atlas/rocket-hideout-b4f-frlg.png",
+    "src": "assets/atlas/rocket-hideout-b4f-frlg.webp",
     "file": "Rocket Hideout B4F FRLG.png",
     "width": 384,
     "height": 432,
@@ -2065,7 +2065,7 @@
   },
   "Rustboro Gym E": {
     "id": "rustboro-gym-e",
-    "src": "assets/atlas/rustboro-gym-e.png",
+    "src": "assets/atlas/rustboro-gym-e.webp",
     "file": "Rustboro Gym E.png",
     "width": 176,
     "height": 320,
@@ -2077,7 +2077,7 @@
   },
   "Safari Zone area 1 FRLG": {
     "id": "safari-zone-area-1-frlg",
-    "src": "assets/atlas/safari-zone-area-1-frlg.png",
+    "src": "assets/atlas/safari-zone-area-1-frlg.webp",
     "file": "Safari Zone area 1 FRLG.png",
     "width": 864,
     "height": 560,
@@ -2089,7 +2089,7 @@
   },
   "Safari Zone area 2 FRLG": {
     "id": "safari-zone-area-2-frlg",
-    "src": "assets/atlas/safari-zone-area-2-frlg.png",
+    "src": "assets/atlas/safari-zone-area-2-frlg.webp",
     "file": "Safari Zone area 2 FRLG.png",
     "width": 912,
     "height": 640,
@@ -2101,7 +2101,7 @@
   },
   "Safari Zone area 3 FRLG": {
     "id": "safari-zone-area-3-frlg",
-    "src": "assets/atlas/safari-zone-area-3-frlg.png",
+    "src": "assets/atlas/safari-zone-area-3-frlg.webp",
     "file": "Safari Zone area 3 FRLG.png",
     "width": 768,
     "height": 576,
@@ -2113,7 +2113,7 @@
   },
   "Safari Zone entrance FRLG": {
     "id": "safari-zone-entrance-frlg",
-    "src": "assets/atlas/safari-zone-entrance-frlg.png",
+    "src": "assets/atlas/safari-zone-entrance-frlg.webp",
     "file": "Safari Zone entrance FRLG.png",
     "width": 816,
     "height": 576,
@@ -2125,7 +2125,7 @@
   },
   "Saffron Gym FRLG": {
     "id": "saffron-gym-frlg",
-    "src": "assets/atlas/saffron-gym-frlg.png",
+    "src": "assets/atlas/saffron-gym-frlg.webp",
     "file": "Saffron Gym FRLG.png",
     "width": 464,
     "height": 388,
@@ -2137,7 +2137,7 @@
   },
   "Sandgem Town Pt": {
     "id": "sandgem-town-pt",
-    "src": "assets/atlas/sandgem-town-pt.png",
+    "src": "assets/atlas/sandgem-town-pt.webp",
     "file": "Sandgem Town Pt.png",
     "width": 496,
     "height": 402,
@@ -2149,7 +2149,7 @@
   },
   "Seafloor Cavern R1 E": {
     "id": "seafloor-cavern-r1-e",
-    "src": "assets/atlas/seafloor-cavern-r1-e.png",
+    "src": "assets/atlas/seafloor-cavern-r1-e.webp",
     "file": "Seafloor Cavern R1 E.png",
     "width": 320,
     "height": 336,
@@ -2161,7 +2161,7 @@
   },
   "Seafloor Cavern R2 E": {
     "id": "seafloor-cavern-r2-e",
-    "src": "assets/atlas/seafloor-cavern-r2-e.png",
+    "src": "assets/atlas/seafloor-cavern-r2-e.webp",
     "file": "Seafloor Cavern R2 E.png",
     "width": 320,
     "height": 320,
@@ -2173,7 +2173,7 @@
   },
   "Seafloor Cavern R3 E": {
     "id": "seafloor-cavern-r3-e",
-    "src": "assets/atlas/seafloor-cavern-r3-e.png",
+    "src": "assets/atlas/seafloor-cavern-r3-e.webp",
     "file": "Seafloor Cavern R3 E.png",
     "width": 288,
     "height": 304,
@@ -2185,7 +2185,7 @@
   },
   "Seafloor Cavern R4 E": {
     "id": "seafloor-cavern-r4-e",
-    "src": "assets/atlas/seafloor-cavern-r4-e.png",
+    "src": "assets/atlas/seafloor-cavern-r4-e.webp",
     "file": "Seafloor Cavern R4 E.png",
     "width": 288,
     "height": 192,
@@ -2197,7 +2197,7 @@
   },
   "Seafloor Cavern R5 E": {
     "id": "seafloor-cavern-r5-e",
-    "src": "assets/atlas/seafloor-cavern-r5-e.png",
+    "src": "assets/atlas/seafloor-cavern-r5-e.webp",
     "file": "Seafloor Cavern R5 E.png",
     "width": 384,
     "height": 368,
@@ -2209,7 +2209,7 @@
   },
   "Seafloor Cavern R6 E": {
     "id": "seafloor-cavern-r6-e",
-    "src": "assets/atlas/seafloor-cavern-r6-e.png",
+    "src": "assets/atlas/seafloor-cavern-r6-e.webp",
     "file": "Seafloor Cavern R6 E.png",
     "width": 368,
     "height": 400,
@@ -2221,7 +2221,7 @@
   },
   "Seafloor Cavern R7 E": {
     "id": "seafloor-cavern-r7-e",
-    "src": "assets/atlas/seafloor-cavern-r7-e.png",
+    "src": "assets/atlas/seafloor-cavern-r7-e.webp",
     "file": "Seafloor Cavern R7 E.png",
     "width": 256,
     "height": 272,
@@ -2233,7 +2233,7 @@
   },
   "Seafloor Cavern R8 E": {
     "id": "seafloor-cavern-r8-e",
-    "src": "assets/atlas/seafloor-cavern-r8-e.png",
+    "src": "assets/atlas/seafloor-cavern-r8-e.webp",
     "file": "Seafloor Cavern R8 E.png",
     "width": 176,
     "height": 224,
@@ -2245,7 +2245,7 @@
   },
   "Seafloor Cavern end E": {
     "id": "seafloor-cavern-end-e",
-    "src": "assets/atlas/seafloor-cavern-end-e.png",
+    "src": "assets/atlas/seafloor-cavern-end-e.webp",
     "file": "Seafloor Cavern end E.png",
     "width": 432,
     "height": 736,
@@ -2257,7 +2257,7 @@
   },
   "Seafloor Cavern entrance E": {
     "id": "seafloor-cavern-entrance-e",
-    "src": "assets/atlas/seafloor-cavern-entrance-e.png",
+    "src": "assets/atlas/seafloor-cavern-entrance-e.webp",
     "file": "Seafloor Cavern entrance E.png",
     "width": 320,
     "height": 320,
@@ -2269,7 +2269,7 @@
   },
   "Silph Co 11F FRLG": {
     "id": "silph-co-11f-frlg",
-    "src": "assets/atlas/silph-co-11f-frlg.png",
+    "src": "assets/atlas/silph-co-11f-frlg.webp",
     "file": "Silph Co 11F FRLG.png",
     "width": 272,
     "height": 320,
@@ -2281,7 +2281,7 @@
   },
   "Silph Co 3F FRLG": {
     "id": "silph-co-3f-frlg",
-    "src": "assets/atlas/silph-co-3f-frlg.png",
+    "src": "assets/atlas/silph-co-3f-frlg.webp",
     "file": "Silph Co 3F FRLG.png",
     "width": 576,
     "height": 352,
@@ -2293,7 +2293,7 @@
   },
   "Silph Co 5F FRLG": {
     "id": "silph-co-5f-frlg",
-    "src": "assets/atlas/silph-co-5f-frlg.png",
+    "src": "assets/atlas/silph-co-5f-frlg.webp",
     "file": "Silph Co 5F FRLG.png",
     "width": 576,
     "height": 352,
@@ -2305,7 +2305,7 @@
   },
   "Silph Co 7F FRLG": {
     "id": "silph-co-7f-frlg",
-    "src": "assets/atlas/silph-co-7f-frlg.png",
+    "src": "assets/atlas/silph-co-7f-frlg.webp",
     "file": "Silph Co 7F FRLG.png",
     "width": 496,
     "height": 304,
@@ -2317,7 +2317,7 @@
   },
   "Sinnoh Pokémon League Pt": {
     "id": "sinnoh-pok-mon-league-pt",
-    "src": "assets/atlas/sinnoh-pok-mon-league-pt.png",
+    "src": "assets/atlas/sinnoh-pok-mon-league-pt.webp",
     "file": "Sinnoh Pokémon League Pt.png",
     "width": 496,
     "height": 996,
@@ -2329,7 +2329,7 @@
   },
   "Sinnoh Route 217 Pt": {
     "id": "sinnoh-route-217-pt",
-    "src": "assets/atlas/sinnoh-route-217-pt.png",
+    "src": "assets/atlas/sinnoh-route-217-pt.webp",
     "file": "Sinnoh Route 217 Pt.png",
     "width": 528,
     "height": 1589,
@@ -2341,7 +2341,7 @@
   },
   "Sinnoh Route 223 Pt": {
     "id": "sinnoh-route-223-pt",
-    "src": "assets/atlas/sinnoh-route-223-pt.png",
+    "src": "assets/atlas/sinnoh-route-223-pt.webp",
     "file": "Sinnoh Route 223 Pt.png",
     "width": 512,
     "height": 1584,
@@ -2353,7 +2353,7 @@
   },
   "Sky Pillar 1F before E": {
     "id": "sky-pillar-1f-before-e",
-    "src": "assets/atlas/sky-pillar-1f-before-e.png",
+    "src": "assets/atlas/sky-pillar-1f-before-e.webp",
     "file": "Sky Pillar 1F before E.png",
     "width": 224,
     "height": 224,
@@ -2365,7 +2365,7 @@
   },
   "Sky Pillar 2F before E": {
     "id": "sky-pillar-2f-before-e",
-    "src": "assets/atlas/sky-pillar-2f-before-e.png",
+    "src": "assets/atlas/sky-pillar-2f-before-e.webp",
     "file": "Sky Pillar 2F before E.png",
     "width": 224,
     "height": 224,
@@ -2377,7 +2377,7 @@
   },
   "Sky Pillar 3F before E": {
     "id": "sky-pillar-3f-before-e",
-    "src": "assets/atlas/sky-pillar-3f-before-e.png",
+    "src": "assets/atlas/sky-pillar-3f-before-e.webp",
     "file": "Sky Pillar 3F before E.png",
     "width": 224,
     "height": 224,
@@ -2389,7 +2389,7 @@
   },
   "Sky Pillar 4F before E": {
     "id": "sky-pillar-4f-before-e",
-    "src": "assets/atlas/sky-pillar-4f-before-e.png",
+    "src": "assets/atlas/sky-pillar-4f-before-e.webp",
     "file": "Sky Pillar 4F before E.png",
     "width": 224,
     "height": 224,
@@ -2401,7 +2401,7 @@
   },
   "Sky Pillar 5F before E": {
     "id": "sky-pillar-5f-before-e",
-    "src": "assets/atlas/sky-pillar-5f-before-e.png",
+    "src": "assets/atlas/sky-pillar-5f-before-e.webp",
     "file": "Sky Pillar 5F before E.png",
     "width": 224,
     "height": 224,
@@ -2413,7 +2413,7 @@
   },
   "Sky Pillar 6F before E": {
     "id": "sky-pillar-6f-before-e",
-    "src": "assets/atlas/sky-pillar-6f-before-e.png",
+    "src": "assets/atlas/sky-pillar-6f-before-e.webp",
     "file": "Sky Pillar 6F before E.png",
     "width": 432,
     "height": 384,
@@ -2425,7 +2425,7 @@
   },
   "Slateport City E": {
     "id": "slateport-city-e",
-    "src": "assets/atlas/slateport-city-e.png",
+    "src": "assets/atlas/slateport-city-e.webp",
     "file": "Slateport City E.png",
     "width": 640,
     "height": 960,
@@ -2437,7 +2437,7 @@
   },
   "Slowpoke Well B1F HGSS": {
     "id": "slowpoke-well-b1f-hgss",
-    "src": "assets/atlas/slowpoke-well-b1f-hgss.png",
+    "src": "assets/atlas/slowpoke-well-b1f-hgss.webp",
     "file": "Slowpoke Well B1F HGSS.png",
     "width": 574,
     "height": 476,
@@ -2449,7 +2449,7 @@
   },
   "Snowpoint Gym Pt": {
     "id": "snowpoint-gym-pt",
-    "src": "assets/atlas/snowpoint-gym-pt.png",
+    "src": "assets/atlas/snowpoint-gym-pt.webp",
     "file": "Snowpoint Gym Pt.png",
     "width": 336,
     "height": 368,
@@ -2461,7 +2461,7 @@
   },
   "Solaceon Town Pt": {
     "id": "solaceon-town-pt",
-    "src": "assets/atlas/solaceon-town-pt.png",
+    "src": "assets/atlas/solaceon-town-pt.webp",
     "file": "Solaceon Town Pt.png",
     "width": 1047,
     "height": 412,
@@ -2473,7 +2473,7 @@
   },
   "Sootopolis City E": {
     "id": "sootopolis-city-e",
-    "src": "assets/atlas/sootopolis-city-e.png",
+    "src": "assets/atlas/sootopolis-city-e.webp",
     "file": "Sootopolis City E.png",
     "width": 960,
     "height": 960,
@@ -2485,7 +2485,7 @@
   },
   "Sootopolis Gym 1F E": {
     "id": "sootopolis-gym-1f-e",
-    "src": "assets/atlas/sootopolis-gym-1f-e.png",
+    "src": "assets/atlas/sootopolis-gym-1f-e.webp",
     "file": "Sootopolis Gym 1F E.png",
     "width": 272,
     "height": 416,
@@ -2497,7 +2497,7 @@
   },
   "Sootopolis Gym B1F E": {
     "id": "sootopolis-gym-b1f-e",
-    "src": "assets/atlas/sootopolis-gym-b1f-e.png",
+    "src": "assets/atlas/sootopolis-gym-b1f-e.webp",
     "file": "Sootopolis Gym B1F E.png",
     "width": 272,
     "height": 416,
@@ -2509,7 +2509,7 @@
   },
   "Sprout Tower 1F HGSS": {
     "id": "sprout-tower-1f-hgss",
-    "src": "assets/atlas/sprout-tower-1f-hgss.png",
+    "src": "assets/atlas/sprout-tower-1f-hgss.webp",
     "file": "Sprout Tower 1F HGSS.png",
     "width": 384,
     "height": 352,
@@ -2521,7 +2521,7 @@
   },
   "Sprout Tower 2F HGSS": {
     "id": "sprout-tower-2f-hgss",
-    "src": "assets/atlas/sprout-tower-2f-hgss.png",
+    "src": "assets/atlas/sprout-tower-2f-hgss.webp",
     "file": "Sprout Tower 2F HGSS.png",
     "width": 384,
     "height": 352,
@@ -2533,7 +2533,7 @@
   },
   "Sprout Tower 3F HGSS": {
     "id": "sprout-tower-3f-hgss",
-    "src": "assets/atlas/sprout-tower-3f-hgss.png",
+    "src": "assets/atlas/sprout-tower-3f-hgss.webp",
     "file": "Sprout Tower 3F HGSS.png",
     "width": 384,
     "height": 352,
@@ -2545,7 +2545,7 @@
   },
   "Striaton City Spring BW": {
     "id": "striaton-city-spring-bw",
-    "src": "assets/atlas/striaton-city-spring-bw.png",
+    "src": "assets/atlas/striaton-city-spring-bw.webp",
     "file": "Striaton City Spring BW.png",
     "width": 1366,
     "height": 482,
@@ -2557,7 +2557,7 @@
   },
   "Striaton Gym BW": {
     "id": "striaton-gym-bw",
-    "src": "assets/atlas/striaton-gym-bw.png",
+    "src": "assets/atlas/striaton-gym-bw.webp",
     "file": "Striaton Gym BW.png",
     "width": 448,
     "height": 704,
@@ -2569,7 +2569,7 @@
   },
   "Sunyshore City Pt": {
     "id": "sunyshore-city-pt",
-    "src": "assets/atlas/sunyshore-city-pt.png",
+    "src": "assets/atlas/sunyshore-city-pt.webp",
     "file": "Sunyshore City Pt.png",
     "width": 1024,
     "height": 828,
@@ -2581,7 +2581,7 @@
   },
   "Sunyshore Gym first room DPPt": {
     "id": "sunyshore-gym-first-room-dppt",
-    "src": "assets/atlas/sunyshore-gym-first-room-dppt.png",
+    "src": "assets/atlas/sunyshore-gym-first-room-dppt.webp",
     "file": "Sunyshore Gym first room DPPt.png",
     "width": 242,
     "height": 185,
@@ -2593,7 +2593,7 @@
   },
   "Sunyshore Gym second room DPPt": {
     "id": "sunyshore-gym-second-room-dppt",
-    "src": "assets/atlas/sunyshore-gym-second-room-dppt.png",
+    "src": "assets/atlas/sunyshore-gym-second-room-dppt.webp",
     "file": "Sunyshore Gym second room DPPt.png",
     "width": 255,
     "height": 312,
@@ -2605,7 +2605,7 @@
   },
   "Sunyshore Gym third room DPPt": {
     "id": "sunyshore-gym-third-room-dppt",
-    "src": "assets/atlas/sunyshore-gym-third-room-dppt.png",
+    "src": "assets/atlas/sunyshore-gym-third-room-dppt.webp",
     "file": "Sunyshore Gym third room DPPt.png",
     "width": 335,
     "height": 402,
@@ -2617,7 +2617,7 @@
   },
   "Twinleaf Town Pt": {
     "id": "twinleaf-town-pt",
-    "src": "assets/atlas/twinleaf-town-pt.png",
+    "src": "assets/atlas/twinleaf-town-pt.webp",
     "file": "Twinleaf Town Pt.png",
     "width": 496,
     "height": 377,
@@ -2629,7 +2629,7 @@
   },
   "Twist Mountain 1F BW": {
     "id": "twist-mountain-1f-bw",
-    "src": "assets/atlas/twist-mountain-1f-bw.png",
+    "src": "assets/atlas/twist-mountain-1f-bw.webp",
     "file": "Twist Mountain 1F BW.png",
     "width": 1200,
     "height": 1001,
@@ -2641,7 +2641,7 @@
   },
   "Twist Mountain 2F BW": {
     "id": "twist-mountain-2f-bw",
-    "src": "assets/atlas/twist-mountain-2f-bw.png",
+    "src": "assets/atlas/twist-mountain-2f-bw.webp",
     "file": "Twist Mountain 2F BW.png",
     "width": 1201,
     "height": 923,
@@ -2653,7 +2653,7 @@
   },
   "Twist Mountain 3F BW": {
     "id": "twist-mountain-3f-bw",
-    "src": "assets/atlas/twist-mountain-3f-bw.png",
+    "src": "assets/atlas/twist-mountain-3f-bw.webp",
     "file": "Twist Mountain 3F BW.png",
     "width": 1199,
     "height": 968,
@@ -2665,7 +2665,7 @@
   },
   "Underground Path 5-6 FRLG": {
     "id": "underground-path-5-6-frlg",
-    "src": "assets/atlas/underground-path-5-6-frlg.png",
+    "src": "assets/atlas/underground-path-5-6-frlg.webp",
     "file": "Underground Path 5-6 FRLG.png",
     "width": 128,
     "height": 1008,
@@ -2677,7 +2677,7 @@
   },
   "Underground Warehouse HGSS": {
     "id": "underground-warehouse-hgss",
-    "src": "assets/atlas/underground-warehouse-hgss.png",
+    "src": "assets/atlas/underground-warehouse-hgss.webp",
     "file": "Underground Warehouse HGSS.png",
     "width": 496,
     "height": 304,
@@ -2689,7 +2689,7 @@
   },
   "Union Cave 1F HGSS": {
     "id": "union-cave-1f-hgss",
-    "src": "assets/atlas/union-cave-1f-hgss.png",
+    "src": "assets/atlas/union-cave-1f-hgss.webp",
     "file": "Union Cave 1F HGSS.png",
     "width": 544,
     "height": 962,
@@ -2701,7 +2701,7 @@
   },
   "Unova Route 1 Spring BW": {
     "id": "unova-route-1-spring-bw",
-    "src": "assets/atlas/unova-route-1-spring-bw.png",
+    "src": "assets/atlas/unova-route-1-spring-bw.webp",
     "file": "Unova Route 1 Spring BW.png",
     "width": 1024,
     "height": 1544,
@@ -2713,7 +2713,7 @@
   },
   "Unova Route 2 Spring BW": {
     "id": "unova-route-2-spring-bw",
-    "src": "assets/atlas/unova-route-2-spring-bw.png",
+    "src": "assets/atlas/unova-route-2-spring-bw.webp",
     "file": "Unova Route 2 Spring BW.png",
     "width": 1024,
     "height": 1024,
@@ -2725,7 +2725,7 @@
   },
   "Unova Route 3 Spring BW": {
     "id": "unova-route-3-spring-bw",
-    "src": "assets/atlas/unova-route-3-spring-bw.png",
+    "src": "assets/atlas/unova-route-3-spring-bw.webp",
     "file": "Unova Route 3 Spring BW.png",
     "width": 1536,
     "height": 820,
@@ -2737,7 +2737,7 @@
   },
   "Unova Route 4 BW": {
     "id": "unova-route-4-bw",
-    "src": "assets/atlas/unova-route-4-bw.png",
+    "src": "assets/atlas/unova-route-4-bw.webp",
     "file": "Unova Route 4 BW.png",
     "width": 1024,
     "height": 1641,
@@ -2749,7 +2749,7 @@
   },
   "Unova Route 6 Spring BW": {
     "id": "unova-route-6-spring-bw",
-    "src": "assets/atlas/unova-route-6-spring-bw.png",
+    "src": "assets/atlas/unova-route-6-spring-bw.webp",
     "file": "Unova Route 6 Spring BW.png",
     "width": 1024,
     "height": 820,
@@ -2761,7 +2761,7 @@
   },
   "Unova Route 7 Spring BW": {
     "id": "unova-route-7-spring-bw",
-    "src": "assets/atlas/unova-route-7-spring-bw.png",
+    "src": "assets/atlas/unova-route-7-spring-bw.webp",
     "file": "Unova Route 7 Spring BW.png",
     "width": 1024,
     "height": 820,
@@ -2773,7 +2773,7 @@
   },
   "Valley Windworks Pt": {
     "id": "valley-windworks-pt",
-    "src": "assets/atlas/valley-windworks-pt.png",
+    "src": "assets/atlas/valley-windworks-pt.webp",
     "file": "Valley Windworks Pt.png",
     "width": 512,
     "height": 407,
@@ -2785,7 +2785,7 @@
   },
   "Veilstone City Pt": {
     "id": "veilstone-city-pt",
-    "src": "assets/atlas/veilstone-city-pt.png",
+    "src": "assets/atlas/veilstone-city-pt.webp",
     "file": "Veilstone City Pt.png",
     "width": 1024,
     "height": 840,
@@ -2797,7 +2797,7 @@
   },
   "Veilstone Gym Pt": {
     "id": "veilstone-gym-pt",
-    "src": "assets/atlas/veilstone-gym-pt.png",
+    "src": "assets/atlas/veilstone-gym-pt.webp",
     "file": "Veilstone Gym Pt.png",
     "width": 400,
     "height": 408,
@@ -2809,7 +2809,7 @@
   },
   "Vermilion City FRLG": {
     "id": "vermilion-city-frlg",
-    "src": "assets/atlas/vermilion-city-frlg.png",
+    "src": "assets/atlas/vermilion-city-frlg.webp",
     "file": "Vermilion City FRLG.png",
     "width": 768,
     "height": 640,
@@ -2821,7 +2821,7 @@
   },
   "Vermilion Gym FRLG": {
     "id": "vermilion-gym-frlg",
-    "src": "assets/atlas/vermilion-gym-frlg.png",
+    "src": "assets/atlas/vermilion-gym-frlg.webp",
     "file": "Vermilion Gym FRLG.png",
     "width": 176,
     "height": 324,
@@ -2833,7 +2833,7 @@
   },
   "Victory Road 1F E": {
     "id": "victory-road-1f-e",
-    "src": "assets/atlas/victory-road-1f-e.png",
+    "src": "assets/atlas/victory-road-1f-e.webp",
     "file": "Victory Road 1F E.png",
     "width": 736,
     "height": 720,
@@ -2845,7 +2845,7 @@
   },
   "Victory Road 1F FRLG": {
     "id": "victory-road-1f-frlg",
-    "src": "assets/atlas/victory-road-1f-frlg.png",
+    "src": "assets/atlas/victory-road-1f-frlg.webp",
     "file": "Victory Road 1F FRLG.png",
     "width": 768,
     "height": 352,
@@ -2857,7 +2857,7 @@
   },
   "Victory Road 1F HGSS": {
     "id": "victory-road-1f-hgss",
-    "src": "assets/atlas/victory-road-1f-hgss.png",
+    "src": "assets/atlas/victory-road-1f-hgss.webp",
     "file": "Victory Road 1F HGSS.png",
     "width": 692,
     "height": 787,
@@ -2869,7 +2869,7 @@
   },
   "Victory Road 1F Pt": {
     "id": "victory-road-1f-pt",
-    "src": "assets/atlas/victory-road-1f-pt.png",
+    "src": "assets/atlas/victory-road-1f-pt.webp",
     "file": "Victory Road 1F Pt.png",
     "width": 848,
     "height": 996,
@@ -2881,7 +2881,7 @@
   },
   "Victory Road 2F FRLG": {
     "id": "victory-road-2f-frlg",
-    "src": "assets/atlas/victory-road-2f-frlg.png",
+    "src": "assets/atlas/victory-road-2f-frlg.webp",
     "file": "Victory Road 2F FRLG.png",
     "width": 848,
     "height": 368,
@@ -2893,7 +2893,7 @@
   },
   "Victory Road 2F HGSS": {
     "id": "victory-road-2f-hgss",
-    "src": "assets/atlas/victory-road-2f-hgss.png",
+    "src": "assets/atlas/victory-road-2f-hgss.webp",
     "file": "Victory Road 2F HGSS.png",
     "width": 1094,
     "height": 498,
@@ -2905,7 +2905,7 @@
   },
   "Victory Road 2F Pt": {
     "id": "victory-road-2f-pt",
-    "src": "assets/atlas/victory-road-2f-pt.png",
+    "src": "assets/atlas/victory-road-2f-pt.webp",
     "file": "Victory Road 2F Pt.png",
     "width": 960,
     "height": 504,
@@ -2917,7 +2917,7 @@
   },
   "Victory Road 3F FRLG": {
     "id": "victory-road-3f-frlg",
-    "src": "assets/atlas/victory-road-3f-frlg.png",
+    "src": "assets/atlas/victory-road-3f-frlg.webp",
     "file": "Victory Road 3F FRLG.png",
     "width": 736,
     "height": 368,
@@ -2929,7 +2929,7 @@
   },
   "Victory Road 3F HGSS": {
     "id": "victory-road-3f-hgss",
-    "src": "assets/atlas/victory-road-3f-hgss.png",
+    "src": "assets/atlas/victory-road-3f-hgss.webp",
     "file": "Victory Road 3F HGSS.png",
     "width": 1052,
     "height": 566,
@@ -2941,7 +2941,7 @@
   },
   "Victory Road B1F E": {
     "id": "victory-road-b1f-e",
-    "src": "assets/atlas/victory-road-b1f-e.png",
+    "src": "assets/atlas/victory-road-b1f-e.webp",
     "file": "Victory Road B1F E.png",
     "width": 736,
     "height": 496,
@@ -2953,7 +2953,7 @@
   },
   "Victory Road B1F Pt": {
     "id": "victory-road-b1f-pt",
-    "src": "assets/atlas/victory-road-b1f-pt.png",
+    "src": "assets/atlas/victory-road-b1f-pt.webp",
     "file": "Victory Road B1F Pt.png",
     "width": 640,
     "height": 624,
@@ -2965,7 +2965,7 @@
   },
   "Victory Road B2F E": {
     "id": "victory-road-b2f-e",
-    "src": "assets/atlas/victory-road-b2f-e.png",
+    "src": "assets/atlas/victory-road-b2f-e.webp",
     "file": "Victory Road B2F E.png",
     "width": 736,
     "height": 496,
@@ -2977,7 +2977,7 @@
   },
   "Victory Road BW": {
     "id": "victory-road-bw",
-    "src": "assets/atlas/victory-road-bw.png",
+    "src": "assets/atlas/victory-road-bw.webp",
     "file": "Victory Road BW.png",
     "width": 1920,
     "height": 1375,
@@ -2989,7 +2989,7 @@
   },
   "Violet Gym HGSS": {
     "id": "violet-gym-hgss",
-    "src": "assets/atlas/violet-gym-hgss.png",
+    "src": "assets/atlas/violet-gym-hgss.webp",
     "file": "Violet Gym HGSS.png",
     "width": 320,
     "height": 448,
@@ -3001,7 +3001,7 @@
   },
   "Viridian City FRLG": {
     "id": "viridian-city-frlg",
-    "src": "assets/atlas/viridian-city-frlg.png",
+    "src": "assets/atlas/viridian-city-frlg.webp",
     "file": "Viridian City FRLG.png",
     "width": 768,
     "height": 640,
@@ -3013,7 +3013,7 @@
   },
   "Viridian Forest FRLG": {
     "id": "viridian-forest-frlg",
-    "src": "assets/atlas/viridian-forest-frlg.png",
+    "src": "assets/atlas/viridian-forest-frlg.webp",
     "file": "Viridian Forest FRLG.png",
     "width": 864,
     "height": 1104,
@@ -3025,7 +3025,7 @@
   },
   "Viridian Gym FRLG": {
     "id": "viridian-gym-frlg",
-    "src": "assets/atlas/viridian-gym-frlg.png",
+    "src": "assets/atlas/viridian-gym-frlg.webp",
     "file": "Viridian Gym FRLG.png",
     "width": 320,
     "height": 372,
@@ -3037,7 +3037,7 @@
   },
   "Vista Lighthouse observation deck DPPt": {
     "id": "vista-lighthouse-observation-deck-dppt",
-    "src": "assets/atlas/vista-lighthouse-observation-deck-dppt.png",
+    "src": "assets/atlas/vista-lighthouse-observation-deck-dppt.webp",
     "file": "Vista Lighthouse observation deck DPPt.png",
     "width": 184,
     "height": 155,
@@ -3049,7 +3049,7 @@
   },
   "Weather Institute 1F RSE": {
     "id": "weather-institute-1f-rse",
-    "src": "assets/atlas/weather-institute-1f-rse.png",
+    "src": "assets/atlas/weather-institute-1f-rse.webp",
     "file": "Weather Institute 1F RSE.png",
     "width": 320,
     "height": 208,
@@ -3061,7 +3061,7 @@
   },
   "Weather Institute 2F RSE": {
     "id": "weather-institute-2f-rse",
-    "src": "assets/atlas/weather-institute-2f-rse.png",
+    "src": "assets/atlas/weather-institute-2f-rse.webp",
     "file": "Weather Institute 2F RSE.png",
     "width": 320,
     "height": 176,
@@ -3073,7 +3073,7 @@
   },
   "Wellspring Cave 1F BW": {
     "id": "wellspring-cave-1f-bw",
-    "src": "assets/atlas/wellspring-cave-1f-bw.png",
+    "src": "assets/atlas/wellspring-cave-1f-bw.webp",
     "file": "Wellspring Cave 1F BW.png",
     "width": 528,
     "height": 440,
@@ -3086,7 +3086,7 @@
   "Driftveil Gym Bottom BW": {
     "id": "driftveil-gym-bottom-bw",
     "file": "Driftveil Gym Bottom BW.png",
-    "src": "assets/atlas/driftveil-gym-bottom-bw.png",
+    "src": "assets/atlas/driftveil-gym-bottom-bw.webp",
     "width": 240,
     "height": 336,
     "source": "https://archives.bulbagarden.net/wiki/File:Driftveil_Gym_Bottom_BW.png",
