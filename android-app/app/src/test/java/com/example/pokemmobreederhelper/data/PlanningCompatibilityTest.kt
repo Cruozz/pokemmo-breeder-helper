@@ -27,5 +27,31 @@ class PlanningCompatibilityTest {
     assertEquals(0, target.minPurchaseV)
     assertFalse(target.allowLowerDitto)
     assertFalse(target.costPricing.includeInventoryValue)
+    assertEquals("", target.targetEggGroup)
+    assertTrue(target.allowCrossGroup)
+  }
+
+  @Test fun eggGroupPlanAndRequestRoundTripCleanly() {
+    val request = PlanRequest(
+      species = "",
+      targetEggGroup = "陆上",
+      allowCrossGroup = false,
+      targetGender = "F",
+      ivs = listOf("31", "31", "31", "X", "31", "31"),
+    )
+    val route = ExecutionPlanRecord(
+      id = "egg-group-route",
+      targetSpecies = "陆上组",
+      targetEggGroup = "陆上",
+      allowCrossGroup = false,
+      crossGroupMaterials = listOf(MonsterRecord(id = "cg1", species = "妙蛙种子", eggGroups = listOf("怪兽", "植物"))),
+      virtualMotherSteps = listOf(1),
+      planningOptions = request,
+    )
+    val restored = AppJson.codec.decodeFromString<ExecutionPlanRecord>(AppJson.codec.encodeToString(route))
+    assertEquals(route, restored)
+    assertEquals("陆上", restored.targetEggGroup)
+    assertFalse(restored.allowCrossGroup)
+    assertEquals(1, restored.virtualMotherSteps.single())
   }
 }

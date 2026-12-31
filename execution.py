@@ -4,9 +4,10 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from chain_planner import ChainCandidate, ChainState, child_gender_policy, gender_name, normalize_text
-from models import Monster
+from chain_planner import ChainCandidate, ChainState, child_gender_policy, gender_name, is_ditto, normalize_text
+from models import Monster, normalize_gender
 from cosmetics import monster_costume, particle_names
+from species_data import get_species_database, normalize_breedable_egg_group
 
 
 def cosmetic_text(monster: Monster) -> str:
@@ -14,6 +15,16 @@ def cosmetic_text(monster: Monster) -> str:
         "时装" if monster.is_costume else "",
         particle_names(monster.particles) if monster.particles else "带粒子" if monster.has_particles else "",
     ) if part)
+
+
+def is_virtual_species_placeholder(species: str) -> bool:
+    """True when ``species`` is a generic egg-group purchase placeholder, not a real Pokédex species."""
+    text = (species or "").strip()
+    if not text or is_ditto(text):
+        return False
+    if get_species_database().get(text, fuzzy=False) is not None:
+        return False
+    return ("兼容" in text) or ("对性" in text) or text.endswith("素材")
 
 
 def validate_cosmetic_inputs(plan, step, parents) -> None:
@@ -140,6 +151,342 @@ class ExecutionPlan:
     planning_options: dict[str, Any] = field(default_factory=dict)
     # Zero retains legacy N-1 prompts. New plans wait for the completed mother.
     maternal_nature_min_ivs: int = 0
+    target_egg_group: str = ""
+    allow_cross_group: bool = True
+
+    def final_target_monster(self) -> Monster:
+        from planner import parse_iv_requirements
+        snapshot, options = self.candidate_snapshot, self.planning_options
+        raw_ivs = snapshot.get("target_ivs")
+        if raw_ivs:
+            target_ivs = [v if v is None else int(v) for v in raw_ivs[:6]]
+        elif options.get("ivs"):
+            target_ivs = parse_iv_requirements("/".join(str(x) for x in options.get("ivs")))
+        else:
+            target_ivs = [None] * 6
+        return Monster(
+            id=f"target-{self.id}",
+            species=self.target_species,
+            gender=self.target_gender,
+            nature=self.target_nature,
+            ivs=target_ivs,
+            egg_groups=[self.target_egg_group] if self.target_egg_group else [],
+            is_alpha=bool(snapshot.get("target_alpha", options.get("target_alpha", False))),
+            has_hidden_ability=bool(snapshot.get("target_hidden_ability", options.get("need_hidden_ability", False))),
+            moves=list(snapshot.get("target_moves") or options.get("target_moves") or ()),
+            has_particles=bool(options.get("target_particles")) and options.get("particle_mode") == "target",
+            particles=list(options.get("target_particles") or ()) if options.get("particle_mode") == "target" else [],
+            is_costume=bool(options.get("target_costume")),
+            costume_lineage=str(options.get("costume_lineage") or ""),
+        )
+
+    def meets_final_target(self, child: Monster) -> bool:
+        """Shared final-product verification used by both desktop and Android."""
+        from planner import nature_matches, normalize_nature
+        if self.nature_phase in {"gamble_upper", "gamble_lower"}:
+            return False
+        target = self.final_target_monster()
+        database = get_species_database()
+        if self.target_egg_group:
+            from egg_group_planner import goal_species_allowed
+            if is_virtual_species_placeholder(child.species):
+                return False
+            species_match = goal_species_allowed(
+                child.species, child.egg_groups, self.target_egg_group, self.target_gender
+            )
+        else:
+            record = database.get(target.species, fuzzy=False)
+            source = database.get(child.species, fuzzy=False)
+            species_match = child.species == target.species or bool(
+                record and source and source.id in {item.id for item in database.ancestry(record)}
+            )
+        return bool(
+            species_match
+            and all(required is None or actual == required for actual, required in zip(child.ivs, target.ivs))
+            and sum(value is not None for value in child.ivs) >= self.required_iv_count
+            and (not target.nature or nature_matches(normalize_nature(target.nature), child.nature))
+            and (not target.gender or child.gender == target.gender)
+            and child.is_alpha == target.is_alpha
+            and (not target.has_hidden_ability or child.has_hidden_ability)
+            and set(target.moves).issubset(child.moves)
+            and self.meets_cosmetic_target(child)
+        )
+
+    def _maternal_parent_id(self, step: ExecutionStep) -> str:
+        """Return the parent ID whose species determines ``step.child.species``."""
+        known = {key: Monster.from_dict(val) for key, val in self.materials.items()}
+        known.update({s.child.id: s.child for s in self.steps})
+        pa = known.get(step.parent_a_id)
+        pb = known.get(step.parent_b_id)
+        if pa is not None and is_ditto(pa.species):
+            return step.parent_b_id
+        if pb is not None and is_ditto(pb.species):
+            return step.parent_a_id
+        if pa is not None and normalize_gender(pa.gender) == "F":
+            return step.parent_a_id
+        if pb is not None and normalize_gender(pb.gender) == "F":
+            return step.parent_b_id
+        return step.parent_a_id
+
+    def virtual_mother_steps(self) -> list[ExecutionStep]:
+        """Incomplete root steps where a purchased virtual mother introduces a placeholder species."""
+        producers = self._producer_by_child_id()
+        result: list[ExecutionStep] = []
+        for step in self.steps:
+            if step.completed or not is_virtual_species_placeholder(step.child.species):
+                continue
+            mat_id = self._maternal_parent_id(step)
+            if mat_id.startswith("buy:") and mat_id not in producers:
+                result.append(step)
+        return result
+
+    def _maternal_descendant_steps(self, start_step_number: int) -> list[ExecutionStep]:
+        """Return ``start_step`` and every downstream step that inherits its maternal species."""
+        by_num = {s.number: s for s in self.steps}
+        start = by_num.get(start_step_number)
+        if start is None:
+            return []
+        chain = [start]
+        tracked_ids = {start.child.id}
+        changed = True
+        while changed:
+            changed = False
+            for step in self.steps:
+                if step in chain:
+                    continue
+                if self._maternal_parent_id(step) in tracked_ids:
+                    chain.append(step)
+                    tracked_ids.add(step.child.id)
+                    changed = True
+        return chain
+
+    def valid_mother_species_for_step(self, step_number: int) -> list[dict[str, Any]]:
+        """List legal Pokédex species for a purchased mother at ``step_number``, recommended first."""
+        from egg_group_planner import species_breeding_info
+        chain = self._maternal_descendant_steps(step_number)
+        if not chain:
+            return []
+        start = chain[0]
+        known = {key: Monster.from_dict(val) for key, val in self.materials.items()}
+        known.update({s.child.id: s.child for s in self.steps})
+
+        required_groups: set[str] = set()
+        reaches_final = any(self.is_final_step(s) for s in chain)
+        if reaches_final and self.target_egg_group:
+            tg = normalize_breedable_egg_group(self.target_egg_group)
+            if tg:
+                required_groups.add(normalize_text(tg))
+        for g in start.child.egg_groups:
+            ng = normalize_breedable_egg_group(g)
+            if ng:
+                required_groups.add(normalize_text(ng))
+
+        mate_group_sets: list[set[str]] = []
+        required_genders: set[str] = {"F"}
+        for s in chain:
+            g = normalize_gender(s.expected_gender or s.child.gender)
+            if g in {"F", "M"}:
+                required_genders.add(g)
+            mat_id = self._maternal_parent_id(s)
+            other_id = s.parent_b_id if mat_id == s.parent_a_id else s.parent_a_id
+            other = known.get(other_id)
+            if other is not None and not is_ditto(other.species) and other.egg_groups:
+                og = {normalize_text(x) for x in other.egg_groups if normalize_text(x)}
+                if og:
+                    mate_group_sets.append(og)
+        if reaches_final and self.target_egg_group and normalize_gender(self.target_gender) != "F":
+            required_genders.add("M")
+
+        db = get_species_database()
+        seen_offspring: set[int] = set()
+        options: list[tuple[tuple[int, int, int, int], dict[str, Any]]] = []
+        for record in db.records:
+            if "未发现" in record.egg_groups or is_ditto(record.display_name):
+                continue
+            if db.requires_incense_for_target(record):
+                continue
+            info = species_breeding_info(record.display_name, record.egg_groups)
+            if info is None or info.output_genders == ("N",):
+                continue
+            off_rec = db.get(info.offspring_species, fuzzy=False)
+            off_id = off_rec.id if off_rec else record.id
+            if off_id in seen_offspring:
+                continue
+            group_keys = {normalize_text(g) for g in info.egg_groups}
+            if required_groups and not required_groups.issubset(group_keys):
+                continue
+            if not all(group_keys & mset for mset in mate_group_sets):
+                continue
+            if not required_genders.issubset(set(info.output_genders)):
+                continue
+            seen_offspring.add(off_id)
+            is_standard_ratio = info.female_percent in {50.0, 100.0}
+            ratio_text = (
+                "固定雌性" if info.output_genders == ("F",)
+                else f"雌性 {info.female_percent:g}%" if info.female_percent is not None
+                else "无性别"
+            )
+            hints = [ratio_text]
+            if info.needs_baby_evolution:
+                hints.append(f"需先进化为{info.breeding_species}再继续孵")
+            if is_standard_ratio and not info.needs_baby_evolution:
+                hints.insert(0, "推荐")
+            elif not is_standard_ratio:
+                hints.append("特殊性别比，锁性费可能较高")
+            rank_key = (
+                0 if is_standard_ratio else 1,
+                1 if info.needs_baby_evolution else 0,
+                0 if len(info.egg_groups) == 1 else 1,
+                off_id,
+            )
+            options.append((
+                rank_key,
+                {
+                    "id": off_id,
+                    "species": info.breeding_species,
+                    "offspring": info.offspring_species,
+                    "egg_groups": list(info.egg_groups),
+                    "female_percent": info.female_percent,
+                    "needs_baby_evolution": info.needs_baby_evolution,
+                    "hint": " · ".join(hints),
+                },
+            ))
+        options.sort(key=lambda item: item[0])
+        return [item[1] for item in options]
+
+    def assign_purchased_mother_species(
+        self,
+        step_number: int,
+        actual_species: str,
+        price_book=None,
+    ) -> dict[str, Any]:
+        """Bind a real Pokédex species to a purchased virtual mother, propagate & revalidate."""
+        from egg_group_planner import species_breeding_info
+        db = get_species_database()
+        record = db.get(actual_species, fuzzy=False)
+        if record is None or is_ditto(record.display_name):
+            raise ValueError(f"「{actual_species}」不是有效的可繁殖宝可梦名称。")
+        valid = self.valid_mother_species_for_step(step_number)
+        valid_names = {item["species"] for item in valid} | {item["offspring"] for item in valid}
+        info = species_breeding_info(record.display_name, record.egg_groups)
+        if info is None or (
+            record.display_name not in valid_names
+            and info.offspring_species not in valid_names
+            and info.breeding_species not in valid_names
+        ):
+            raise ValueError(
+                f"「{record.display_name}」不满足本条母线的蛋组或子代性别要求（可能蛋组不匹配，或为纯母/无性别导致后续无法产出所需性别）。"
+            )
+        chain = self._maternal_descendant_steps(step_number)
+        start = chain[0]
+        mat_id = self._maternal_parent_id(start)
+        warnings: list[str] = []
+        if info.female_percent is not None and info.female_percent not in {0.0, 50.0, 100.0}:
+            warnings.append(
+                f"{info.offspring_species} 雌性比例为 {info.female_percent:g}%，锁性费用与常规 50/50 不同，请核对成本与报价。"
+            )
+        if info.needs_baby_evolution and len(chain) > 1:
+            warnings.append(
+                f"{info.offspring_species} 为宝宝形态，中间代再次参与孵化前需先进化为 {info.breeding_species}。"
+            )
+
+        # 1) Update purchased mother record in materials & labels
+        old_label = start.parent_a_label if mat_id == start.parent_a_id else start.parent_b_label
+        if mat_id in self.materials:
+            mat_dict = dict(self.materials[mat_id])
+            old_species = str(mat_dict.get("species", ""))
+            mat_dict["species"] = info.breeding_species
+            mat_dict["egg_groups"] = list(info.egg_groups)
+            self.materials[mat_id] = mat_dict
+            new_label = old_label.replace(old_species, info.breeding_species, 1) if old_species else old_label
+            if mat_id == start.parent_a_id:
+                start.parent_a_label = new_label
+            else:
+                start.parent_b_label = new_label
+            self.purchase_requirements = [
+                new_label if (req == old_label or req.startswith(old_label + "（")) else req
+                for req in self.purchase_requirements
+            ]
+
+        # 2) Propagate concrete offspring species along the maternal spine
+        chain_child_ids = {s.child.id for s in chain}
+        for s in chain:
+            old_child_species = s.child.species
+            out_gender = normalize_gender(s.expected_gender or s.child.gender)
+            out_species = dict(info.gender_species).get(out_gender, info.offspring_species) if info.gender_species else info.offspring_species
+            s.child.species = out_species
+            s.child.egg_groups = list(info.egg_groups)
+            if info.output_genders != ("F", "M") and not info.gender_species:
+                s.gender_policy = "fixed"
+            if info.needs_baby_evolution and not self.is_final_step(s):
+                evo_note = f"再次参与孵化前需进化为 {info.breeding_species}"
+                if evo_note not in s.child.notes:
+                    s.child.notes = "；".join(part for part in (s.child.notes, evo_note) if part)
+            # Update downstream parent label references
+            for other in self.steps:
+                if other.parent_a_id == s.child.id and old_child_species:
+                    other.parent_a_label = other.parent_a_label.replace(old_child_species, out_species, 1)
+                if other.parent_b_id == s.child.id and old_child_species:
+                    other.parent_b_label = other.parent_b_label.replace(old_child_species, out_species, 1)
+
+        # 3) Synchronize candidate_snapshot ChainState tree and recompute cost summary
+        cost_summary = ""
+        if self.candidate_snapshot:
+            try:
+                cand = ChainCandidate.from_dict(self.candidate_snapshot)
+
+                def patch_state(node: ChainState) -> bool:
+                    if node.action is None:
+                        if node.leaf is not None and node.leaf.id == mat_id:
+                            node.species = info.offspring_species
+                            node.breeding_species = info.breeding_species
+                            node.egg_groups = info.egg_groups
+                            node.gender_species = info.gender_species
+                            node.leaf.species = info.breeding_species
+                            node.leaf.egg_groups = list(info.egg_groups)
+                            return True
+                        return False
+                    pa = node.action.parent_a
+                    pb = node.action.parent_b
+                    hit_a = patch_state(pa)
+                    hit_b = patch_state(pb)
+                    maternal_hit = (
+                        (hit_a and (is_ditto(pb.species) or pa.gender == "F"))
+                        or (hit_b and (is_ditto(pa.species) or pb.gender == "F"))
+                    )
+                    if maternal_hit:
+                        node.species = info.offspring_species
+                        node.breeding_species = info.breeding_species
+                        node.egg_groups = info.egg_groups
+                        node.gender_species = info.gender_species
+                        return True
+                    return False
+
+                if patch_state(cand.root):
+                    if any(self.is_final_step(s) for s in chain):
+                        cand.offspring_species = cand.root.output_species
+                        cand.breeding_species = info.breeding_species
+                    self.candidate_snapshot = cand.to_dict()
+                book = price_book if price_book is not None else None
+                if book is not None:
+                    cost_summary = book.report(
+                        cand.root,
+                        cand.working_gender or cand.target_gender,
+                        cand.gender_strategy,
+                        target_egg_group=cand.target_egg_group,
+                    ).summary()
+                else:
+                    cost_summary = cand.cost_report().summary()
+            except Exception:
+                pass
+        return {
+            "ok": True,
+            "species": info.breeding_species,
+            "offspring": info.offspring_species,
+            "warnings": warnings,
+            "cost_summary": cost_summary,
+            "updated_steps": [s.number for s in chain],
+        }
 
     def meets_cosmetic_target(self, child: Monster) -> bool:
         options = self.planning_options
@@ -298,6 +645,8 @@ class ExecutionPlan:
             "replan_reason": self.replan_reason,
             "planning_options": self.planning_options,
             "maternal_nature_min_ivs": self.maternal_nature_min_ivs,
+            "target_egg_group": self.target_egg_group,
+            "allow_cross_group": self.allow_cross_group,
         }
 
     @classmethod
@@ -321,6 +670,8 @@ class ExecutionPlan:
             replan_reason=str(value.get("replan_reason", "")),
             planning_options=dict(value.get("planning_options") or {}),
             maternal_nature_min_ivs=int(value.get("maternal_nature_min_ivs", 0) or 0),
+            target_egg_group=str(value.get("target_egg_group", "")),
+            allow_cross_group=bool(value.get("allow_cross_group", True)),
         )
 
     def status_text(self) -> str:
@@ -421,7 +772,18 @@ def build_execution_plan(candidate: ChainCandidate) -> ExecutionPlan:
                 raise ValueError("孵化树叶节点缺少素材记录。")
             label = _leaf_label(state)
             if state.is_virtual:
-                purchase_requirements.append(label)
+                req_label = label
+                if (
+                    candidate.target_egg_group
+                    and state.gender == "F"
+                    and is_virtual_species_placeholder(state.leaf.species)
+                ):
+                    req_label += (
+                        "（需选合法母体：仅限双性物种，建议 50/50 性别比、非宝宝形态）"
+                        if normalize_gender(candidate.target_gender) != "F"
+                        else "（需选合法母体：建议 50/50 性别比、非宝宝形态）"
+                    )
+                purchase_requirements.append(req_label)
             result = (state.leaf.id, label)
             account_by_id[state.leaf.id] = state.leaf.account
             materials[state.leaf.id] = state.leaf.to_dict()
@@ -539,6 +901,7 @@ def build_execution_plan(candidate: ChainCandidate) -> ExecutionPlan:
                 candidate.working_gender or candidate.target_gender,
                 candidate.gender_strategy,
                 sibling,
+                target_egg_group=candidate.target_egg_group,
             ),
             nature_check_role=nature_check_role,
             preparations=[dict(parent_id=identifier, species=species, move=move, method=method)
@@ -573,4 +936,6 @@ def build_execution_plan(candidate: ChainCandidate) -> ExecutionPlan:
         planning_options=dict(candidate.cosmetic_options),
         materials=materials,
         maternal_nature_min_ivs=sum(value is not None for value in candidate.target_ivs),
+        target_egg_group=candidate.target_egg_group,
+        allow_cross_group=candidate.allow_cross_group,
     )

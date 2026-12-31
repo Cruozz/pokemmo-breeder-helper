@@ -355,7 +355,7 @@ class PriceBook:
             return None, "特殊性别比例：待填写"
         return self.gender, "默认指定性别费"
 
-    def report(self, root, target_gender="", gender_strategy="smart", *, estimated=False):
+    def report(self, root, target_gender="", gender_strategy="smart", *, estimated=False, target_egg_group=""):
         from chain_planner import child_gender_policy
         report = CostReport(includes_inventory_value=self.include_inventory_value)
         if not estimated and root.action is None and not root.is_virtual:
@@ -400,7 +400,14 @@ class PriceBook:
                 add(CostLine("不变之石", "道具", stones, price, source))
             # During beam pruning, assume a usable sex for the unfinished root;
             # final comparison always uses the candidate's actual execution policy.
-            policy = child_gender_policy(state, root, target_gender or (state.gender if estimated else ""), gender_strategy, sibling)
+            policy = child_gender_policy(
+                state,
+                root,
+                target_gender or (state.gender if estimated else ""),
+                gender_strategy,
+                sibling,
+                target_egg_group=target_egg_group,
+            )
             if policy == "locked":
                 price, source = self.gender_price(state)
                 from species_data import get_species_database
@@ -421,12 +428,12 @@ class PriceBook:
         return report
 
 
-def cost_state_rank(state, target_gender=None, gender_strategy="smart"):
+def cost_state_rank(state, target_gender=None, gender_strategy="smart", target_egg_group=""):
     book = ACTIVE_BOOK.get()
     if book is None:
         return (1, 1, state.item_cost)
     if target_gender is not None:
-        return book.report(state, target_gender, gender_strategy).rank()
+        return book.report(state, target_gender, gender_strategy, target_egg_group=target_egg_group).rank()
     cached = getattr(state, "_cost_rank_cache", None)
     if cached is None or cached[0] is not book or cached[1] != book._pricing_revision:
         if state.action is None:
@@ -466,7 +473,12 @@ def cost_search(function):
         try:
             candidates, missing = function(*args, **kwargs)
             for candidate in candidates:
-                report = book.report(candidate.root, candidate.working_gender or candidate.target_gender, candidate.gender_strategy)
+                report = book.report(
+                    candidate.root,
+                    candidate.working_gender or candidate.target_gender,
+                    candidate.gender_strategy,
+                    target_egg_group=candidate.target_egg_group,
+                )
                 used_keys = {line.key for line in report.lines if line.key}
                 snapshot = book.to_dict(include_materials=False)
                 # Resolve freshness now; an activated historical estimate must

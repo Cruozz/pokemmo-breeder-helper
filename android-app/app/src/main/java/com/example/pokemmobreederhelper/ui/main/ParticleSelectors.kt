@@ -85,12 +85,17 @@ internal fun CosmeticPlanningOptions(state: MainScreenUiState, vm: MainScreenVie
     }
   }
   if (state.particleMode in listOf("target", "unique")) Text("双亲携带的全部粒子不得重复，包括未选作目标的粒子。", style = MaterialTheme.typography.bodySmall)
-  Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(state.targetCostume,
-    enabled = !state.isPlanning, role = Role.Checkbox, onValueChange = vm::setTargetCostume), verticalAlignment = Alignment.CenterVertically) {
-    Checkbox(state.targetCostume, onCheckedChange = null)
+  val eggGroupMode = state.targetEggGroup.isNotBlank()
+  Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(state.targetCostume && !eggGroupMode,
+    enabled = !state.isPlanning && !eggGroupMode, role = Role.Checkbox, onValueChange = vm::setTargetCostume), verticalAlignment = Alignment.CenterVertically) {
+    Checkbox(state.targetCostume && !eggGroupMode, onCheckedChange = null, enabled = !state.isPlanning && !eggGroupMode)
     Column {
       Text("时装成品")
-      Text("沿时装后代主线完成目标；本次取消 X 位 31 素材保护", style = MaterialTheme.typography.bodySmall)
+      Text(
+        if (eggGroupMode) "按蛋组模式下关闭目标时装；库存时装保护仍生效"
+        else "沿时装后代主线完成目标；本次取消 X 位 31 素材保护",
+        style = MaterialTheme.typography.bodySmall,
+      )
     }
   }
   if (picker) ParticlePicker(state.targetParticles, { picker = false }, vm::setTargetParticles)

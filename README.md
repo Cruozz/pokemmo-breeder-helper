@@ -4,14 +4,19 @@ Windows 只读 OCR、素材库存与孵蛋规划工具，同时提供原生 Andr
 
 | 平台 | 当前版本 | 功能 |
 | --- | --- | --- |
-| Windows | **0.2.60** | OCR、库存、规划与执行、市场行情、资料、平行五通攻略 |
-| Android | **0.10.15** | 实时浮窗 / 截图 / 录屏采集、库存、规划与执行、费用与补购设置、资料、平行五通攻略 |
+| Windows | **0.2.61** | OCR、库存、规划与执行（按精灵／按蛋组）、市场行情、资料、平行五通攻略 |
+| Android | **0.10.16** | 实时浮窗 / 截图 / 录屏采集、库存、规划与执行（按精灵／按蛋组）、费用与补购设置、资料、平行五通攻略 |
 
 下载见 [GitHub Releases](https://github.com/Cruozz/pokemmo-breeder-helper/releases)。APK 文件名包含 Android 版本；Windows 标签和 APK 版本分别维护。Android 需要 Android 8.0+，支持 arm64-v8a / x86_64。覆盖安装保留数据，请勿为升级卸载应用。
 
 手机采集操作见 [手机库存采集与 JSON 互通](docs/mobile-capture.md)：浮窗选择账号与仓位，展开确认入库或最小化自动入库；库存可导出电脑通用 JSON。
 
 ## 本次更新
+
+- 0.2.61 / 安卓 0.10.16：双端新增「按蛋组（不限物种）」孵蛋目标模式，支持全部 13 个可繁殖蛋组（自动排除未发现与百变怪），不限定具体精灵物种，直接从同组及单跳跨蛋组素材中择优规划。
+  - 严格区分成品与素材性别合法性：不限／雄性目标排除纯母与无性别成品，雌性目标允许纯母走最终母系主线；纯公精灵可作全性别目标父本，已有纯公成品直接命中且无需百变怪。
+  - 支持「允许跨蛋组素材」单跳复用（包含双蛋组自有母体与百变怪转母后的双蛋组母体），并在「省钱规划」下优先采用更便宜的跨蛋组雄性补购；指定性别费用按真实物种性别比与特殊费用设置计算。
+  - 含补购兼容母体时支持购买前预选真实合法物种并即时刷新费用与宝宝进化提示，核销时拦截虚拟占位名写入库存；物种专属项（梦特、遗传技能、目标时装）在按蛋组模式下自动关闭，库存粒子与时装保护继续生效。
 
 - 0.2.60 / 安卓 0.10.15：库存和补购分别设置最低 V 数。例如库存选 2V、补购选不限，已有的 1V 不参与常规配对，缺材料时仍可建议买 1V。
 - 「转母可用低一档百变怪」默认关闭。开启后，2V～6V 公体可用少一个 V 的匹配百变怪锁母。公体带护腕，若还要锁性格，百变怪须是目标性格并带不变之石。
@@ -25,7 +30,7 @@ Windows 只读 OCR、素材库存与孵蛋规划工具，同时提供原生 Andr
 - 重绘提速：路线文字改用轻量绘制，缩放一步约快 4 倍，页面滚动时的重绘也更快。
 - 0.2.56：资料页顶部显示当前游戏时间、时段和季节（按服务器 UTC 时间推算，现实 1 小时＝游戏 4 小时，季节按月轮换），以及距下个时段还有多久；群怪分布、精灵图鉴野外分布和努力值纯点的卡片标出“现在可遇／现在遇不到”，遇不到的变灰并写明哪个时段或季节才有，小方格里红框是当前季节和时段。
 - 0.2.55：修复 0.2.54 规划页出现大片空白、按钮行被拉开的问题；文字步骤每次切换都重新排版，万一绘制出错会直接显示错误并写入本机 `ui-errors.log`。
-- 详见 [Windows 0.2.60](docs/releases/windows/DESKTOP_0260_NOTES.md)、[Android 0.10.15](docs/releases/android/ANDROID_0115_NOTES.md)、[Windows 0.2.59](docs/releases/windows/DESKTOP_0259_NOTES.md)、[Android 0.10.14](docs/releases/android/ANDROID_0114_NOTES.md)、[Windows 0.2.58](docs/releases/windows/DESKTOP_0258_NOTES.md)、[Android 0.10.13](docs/releases/android/ANDROID_0113_NOTES.md)、[Windows 0.2.57](docs/releases/windows/DESKTOP_0257_NOTES.md)、[Android 0.10.12](docs/releases/android/ANDROID_0112_NOTES.md)、[Windows 0.2.56](docs/releases/windows/DESKTOP_0256_NOTES.md) 与 [Windows 0.2.55](docs/releases/windows/DESKTOP_0255_NOTES.md)；孵蛋规则保持 0.2.43。
+- 详见 [Windows 0.2.61](docs/releases/windows/DESKTOP_0261_NOTES.md)、[Android 0.10.16](docs/releases/android/ANDROID_0116_NOTES.md)、[Windows 0.2.60](docs/releases/windows/DESKTOP_0260_NOTES.md)、[Android 0.10.15](docs/releases/android/ANDROID_0115_NOTES.md)、[Windows 0.2.59](docs/releases/windows/DESKTOP_0259_NOTES.md)、[Android 0.10.14](docs/releases/android/ANDROID_0114_NOTES.md)、[Windows 0.2.58](docs/releases/windows/DESKTOP_0258_NOTES.md)、[Android 0.10.13](docs/releases/android/ANDROID_0113_NOTES.md)、[Windows 0.2.57](docs/releases/windows/DESKTOP_0257_NOTES.md)、[Android 0.10.12](docs/releases/android/ANDROID_0112_NOTES.md)、[Windows 0.2.56](docs/releases/windows/DESKTOP_0256_NOTES.md) 与 [Windows 0.2.55](docs/releases/windows/DESKTOP_0255_NOTES.md)；孵蛋规则保持 0.2.43。
 
 ### 本地名字词典
 

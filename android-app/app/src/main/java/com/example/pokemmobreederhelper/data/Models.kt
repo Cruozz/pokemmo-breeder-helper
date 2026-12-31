@@ -4,6 +4,11 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
+val BREEDABLE_EGG_GROUPS = listOf(
+  "怪兽", "水中1", "虫", "飞行", "陆上", "妖精", "植物",
+  "人型", "水中3", "矿物", "不定形", "水中2", "龙",
+)
+
 @Serializable
 data class MonsterRecord(
   val id: String = "",
@@ -123,6 +128,8 @@ data class PlanRequest(
   @SerialName("min_inventory_v") val minInventoryV: Int = 0,
   @SerialName("min_purchase_v") val minPurchaseV: Int = 0,
   @SerialName("allow_lower_ditto") val allowLowerDitto: Boolean = false,
+  @SerialName("target_egg_group") val targetEggGroup: String = "",
+  @SerialName("allow_cross_group") val allowCrossGroup: Boolean = true,
 )
 
 @Serializable
@@ -149,6 +156,7 @@ data class ExecutionStepRecord(
   @SerialName("gender_instruction") val genderInstruction: String = "",
   val preparations: List<SkillPreparation> = emptyList(),
   @SerialName("requires_purchase") val requiresPurchase: Boolean = false,
+  @SerialName("needs_mother_species") val needsMotherSpecies: Boolean = false,
   @SerialName("should_check_nature") val shouldCheckNature: Boolean = false,
   @SerialName("can_record_early_nature") val canRecordEarlyNature: Boolean = false,
   @SerialName("is_final") val isFinal: Boolean = false,
@@ -195,6 +203,12 @@ data class ExecutionPlanRecord(
   @SerialName("final_target") val finalTarget: MonsterRecord? = null,
   @SerialName("final_target_species_id") val finalTargetSpeciesId: Int? = null,
   @SerialName("phase_label") val phaseLabel: String = "",
+  @SerialName("target_egg_group") val targetEggGroup: String = "",
+  @SerialName("allow_cross_group") val allowCrossGroup: Boolean = true,
+  @SerialName("predicted_species") val predictedSpecies: String = "",
+  @SerialName("predicted_species_id") val predictedSpeciesId: Int? = null,
+  @SerialName("cross_group_materials") val crossGroupMaterials: List<MonsterRecord> = emptyList(),
+  @SerialName("virtual_mother_steps") val virtualMotherSteps: List<Int> = emptyList(),
 )
 
 @Serializable
@@ -234,6 +248,34 @@ data class StepOutcome(
   val gender: String = "",
   @SerialName("nature_hit") val natureHit: Boolean? = null,
   @SerialName("preparations_confirmed") val preparationsConfirmed: Boolean = false,
+  @SerialName("actual_mother_species") val actualMotherSpecies: String = "",
+)
+
+@Serializable
+data class MotherSpeciesOption(
+  val id: Int = 0,
+  val species: String = "",
+  val offspring: String = "",
+  @SerialName("egg_groups") val eggGroups: List<String> = emptyList(),
+  @SerialName("female_percent") val femalePercent: Double? = null,
+  @SerialName("needs_baby_evolution") val needsBabyEvolution: Boolean = false,
+  val hint: String = "",
+)
+
+@Serializable
+data class ValidMotherSpeciesResponse(
+  val ok: Boolean = false,
+  val items: List<MotherSpeciesOption> = emptyList(),
+  val error: String = "",
+)
+
+@Serializable
+data class AssignMotherSpeciesResponse(
+  val ok: Boolean = false,
+  val error: String = "",
+  val warnings: List<String> = emptyList(),
+  @SerialName("cost_summary") val costSummary: String = "",
+  val response: PlannerResponse? = null,
 )
 
 @Serializable

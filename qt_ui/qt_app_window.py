@@ -713,13 +713,44 @@ class QtApp(QtDialogsMixin, legacy.App):
         grid.setContentsMargins(0, 0, 0, 0)
         grid.setHorizontalSpacing(6)
         grid.setVerticalSpacing(5)
-        species_entry = Entry(self.target_species_var)
-        species_entry.setPlaceholderText("输入中文名、英文名或图鉴编号")
-        species_entry.textEdited.connect(lambda _text: self.search_target_species())
-        species_entry.returnPressed.connect(self.confirm_first_species_result)
+        self.target_mode_species_btn = Button("按精灵", lambda: self._set_target_mode("按精灵"), "Primary.TButton")
+        self.target_mode_species_btn.setCheckable(True)
+        self.target_mode_species_btn.setChecked(True)
+        self.target_mode_group_btn = Button("按蛋组", lambda: self._set_target_mode("按蛋组"))
+        self.target_mode_group_btn.setCheckable(True)
+
+        self.target_species_entry = Entry(self.target_species_var)
+        self.target_species_entry.setPlaceholderText("输入中文名、英文名或图鉴编号")
+        self.target_species_entry.textEdited.connect(lambda _text: self.search_target_species())
+        self.target_species_entry.returnPressed.connect(self.confirm_first_species_result)
+
+        self.target_egg_group_combo = Combobox(self.target_egg_group_var, legacy.BREEDABLE_EGG_GROUPS)
+        self.target_egg_group_combo.bind("<<ComboboxSelected>>", self._on_target_egg_group_changed)
+        self.target_allow_cross_group_check = Checkbutton(
+            "允许跨蛋组",
+            self.target_allow_cross_group_var,
+            self._update_egg_group_info,
+        )
+        self.target_egg_gender_combo = Combobox(self.target_egg_gender_var, ("不限", "雄性", "雌性"))
+        self.target_egg_gender_combo.bind("<<ComboboxSelected>>", self._on_egg_gender_changed)
+        self.egg_group_controls = self._bar(
+            self.target_egg_group_combo,
+            Label("成品性别", style="Field.TLabel"),
+            self.target_egg_gender_combo,
+            self.target_allow_cross_group_check,
+        )
+        self.egg_group_controls.hide()
+
+        target_bar = self._bar(
+            self.target_mode_species_btn,
+            self.target_mode_group_btn,
+            self.target_species_entry,
+            self.egg_group_controls,
+            stretch_index=2,
+        )
         self.target_info_label = Label(textvariable=self.target_info_var, style="Muted.TLabel", wrap=True)
-        grid.addWidget(Label("目标精灵", style="Field.TLabel"), 0, 0)
-        grid.addWidget(species_entry, 0, 1, 1, 4)
+        grid.addWidget(Label("孵蛋目标", style="Field.TLabel"), 0, 0)
+        grid.addWidget(target_bar, 0, 1, 1, 4)
         grid.addWidget(self.target_info_label, 0, 5, 1, 3)
         self.target_species_list = Listbox(height=5)
         self.target_species_list.bind("<Double-Button-1>", self.confirm_species_result)
@@ -758,11 +789,13 @@ class QtApp(QtDialogsMixin, legacy.App):
         grid.addWidget(self.target_alpha_combo, 4, 1)
         grid.addWidget(Label("自动蛋组", style="Field.TLabel"), 4, 2)
         grid.addWidget(Label(textvariable=self.target_groups_var, style="InfoBanner.TLabel"), 4, 3, 1, 3)
-        grid.addWidget(Button("查看分布与遗传技能", self.open_species_reference), 4, 6, 1, 2)
+        self.species_ref_button = Button("查看分布与遗传技能", self.open_species_reference)
+        grid.addWidget(self.species_ref_button, 4, 6, 1, 2)
 
         self.target_hidden_ability_check = Checkbutton("成品保留梦特", self.target_hidden_ability_var, self._on_target_hidden_ability_changed)
+        self.egg_move_picker_button = Button("选择遗传技能…", self.open_egg_move_picker)
         grid.addWidget(self._bar(self.target_hidden_ability_check, Label(textvariable=self.target_hidden_ability_hint_var, style="Muted.TLabel"),
-                                 Button("选择遗传技能…", self.open_egg_move_picker),
+                                 self.egg_move_picker_button,
                                  Label(textvariable=self.target_egg_moves_var, style="InfoBanner.TLabel"), stretch_index=3), 5, 0, 1, 8)
 
         rules_body = Frame()
@@ -815,9 +848,11 @@ class QtApp(QtDialogsMixin, legacy.App):
         self.planner_actions = self._bar(self.generate_plan_button, self.cancel_plan_button, self.activate_plan_button, self.complete_step_button,
                                          self.undo_step_button, None, self.plan_progress, self.planner_rules_button, self.detach_plan_map_button)
         self.plan_view_label = Label("", style="Warning.TLabel")
+        self.assign_mother_button = Button("提前确认补购母体物种…", self.open_mother_species_picker, "Warning.TButton")
+        self.assign_mother_button.hide()
         self.clear_current_plan_button = Button("清除当前规划与路线", self.clear_current_plan, "Danger.TButton")
         view_bar = self._bar(Button("查看正在执行", lambda: self._set_plan_view("active")), Button("预览新建议（只读）", lambda: self._set_plan_view("proposal")),
-                             self.plan_view_label, None, self.clear_current_plan_button)
+                             self.plan_view_label, self.assign_mother_button, None, self.clear_current_plan_button)
         def rule_field(text, variable, choices, hint):
             group = Frame()
             row = QHBoxLayout(group)

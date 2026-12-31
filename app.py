@@ -14,7 +14,7 @@ _APP_IMPORT_STARTED = time.perf_counter()
 
 BASE_DIR = Path(__file__).resolve().parent
 VENDOR_DIR = BASE_DIR / "vendor"
-APP_VERSION = "0.2.60"
+APP_VERSION = "0.2.61"
 V_MIN_CHOICES = ("不限", "1V", "2V", "3V", "4V", "5V", "6V")
 V_MAX_CHOICES = ("自动（成品减2V）", *V_MIN_CHOICES[1:])
 MATERIAL_DEFAULTS = {
@@ -24,7 +24,8 @@ MATERIAL_DEFAULTS = {
 }
 PLAN_RULE_FIELDS = ("target_allow_ditto_var", "target_allow_alpha_materials_var",
                     "target_convert_mother_with_ditto_var", "target_strategy_var",
-                    "target_purchase_max_v_var", *MATERIAL_DEFAULTS)
+                    "target_purchase_max_v_var", "target_mode_var", "target_egg_group_var",
+                    "target_allow_cross_group_var", *MATERIAL_DEFAULTS)
 APP_TITLE = "Pokemmo孵蛋助手——作者：晨若 QQ1052495869 有问题反馈哦"
 LIVE_PREVIEW_INTERVAL_MS = 300
 BATCH_SCAN_INTERVAL_MS = 350
@@ -87,7 +88,7 @@ from PIL import Image, ImageFilter, ImageGrab, ImageTk
 
 from capture import WindowInfo, capture_window, list_windows
 from chain_planner import ChainCandidate, ChainState, gender_name, is_ditto
-from execution import ExecutionPlan, ExecutionStep, build_execution_plan
+from execution import ExecutionPlan, ExecutionStep, build_execution_plan, is_virtual_species_placeholder
 from execution_view import execution_map, step_display_gender
 from mind_map import MindMapNode
 from route_view import BreedingRouteView
@@ -119,7 +120,7 @@ from market_data import load_cache as load_market_cache
 from preview_dialog import PreviewZoomWindow
 from preview_geometry import image_point, normalized_roi, rescale_roi
 from reference_data import get_reference_database
-from species_data import SpeciesRecord, get_species_database
+from species_data import BREEDABLE_EGG_GROUPS, SpeciesRecord, get_species_database, normalize_breedable_egg_group
 from storage import (
     data_dir,
     are_high_confidence_duplicates,
@@ -281,6 +282,10 @@ class App(CosmeticControls):
         self.source_var = StringVar()
         self.source_summary_var = StringVar(value="未连接 · 请选择 PokeMMO 窗口或载入截图")
         self.status_var = StringVar(value="准备就绪。")
+        self.target_mode_var = StringVar(value="按精灵")
+        self.target_egg_group_var = StringVar(value="陆上")
+        self.target_allow_cross_group_var = BooleanVar(value=True)
+        self.target_egg_gender_var = StringVar(value="不限")
         self.target_species_var = StringVar()
         self.target_gender_var = StringVar(value="雌性")
         self.target_alpha_var = StringVar(value="普通")
@@ -2542,12 +2547,15 @@ class App(CosmeticControls):
         self._set_planner_details_collapsed(not self.planner_details_collapsed)
 
     def _update_plan_compact_summary(self) -> None:
-        target = self.target_species_var.get().strip() or "未选择目标"
+        if self.is_egg_group_mode():
+            target = f"{self.target_egg_group_var.get().strip() or '陆上'}组（不限物种）"
+        else:
+            target = self.target_species_var.get().strip() or "未选择目标"
         iv_text = self.target_iv_var.get().upper()
         nature = self.target_nature_var.get().strip() or "任意性格"
         plan = self.proposed_plan if self.plan_view_mode == "proposal" else (self.active_plan or self.proposed_plan)
         if plan and plan.steps:
-            target = plan.target_species
+            target = f"{plan.target_egg_group}组 → {plan.steps[-1].child.species}" if plan.target_egg_group else plan.target_species
             nature = plan.target_nature or "任意性格"
             iv_text = plan.steps[-1].child.iv_string.upper()
         if plan and plan.steps:
@@ -2738,17 +2746,32 @@ class App(CosmeticControls):
             return
         snapshot = plan.candidate_snapshot
         final = plan.steps[-1].child
-        self.target_species_var.set(plan.target_species)
-        record = self.species_db.get(plan.target_species, fuzzy=True)
-        self.selected_target_species_id = record.id if record else None
+        egg_group = plan.target_egg_group or str(snapshot.get("target_egg_group", "") or "").strip()
+        if egg_group:
+            if hasattr(self, "target_mode_var"):
+                self.target_mode_var.set("按蛋组")
+            if hasattr(self, "target_egg_group_var"):
+                self.target_egg_group_var.set(egg_group)
+            if hasattr(self, "target_allow_cross_group_var"):
+                self.target_allow_cross_group_var.set(bool(plan.allow_cross_group))
+            self.target_species_var.set("")
+            self.selected_target_species_id = None
+            if hasattr(self, "target_egg_gender_var"):
+                self.target_egg_gender_var.set("雄性" if plan.target_gender == "M" else ("雌性" if plan.target_gender == "F" else "不限"))
+        else:
+            if hasattr(self, "target_mode_var"):
+                self.target_mode_var.set("按精灵")
+            self.target_species_var.set(plan.target_species)
+            record = self.species_db.get(plan.target_species, fuzzy=True)
+            self.selected_target_species_id = record.id if record else None
         self.target_nature_var.set(plan.target_nature)
         self.target_lock_nature_var.set(bool(plan.target_nature and not plan.adaptive_nature))
         self.target_lock_gender_var.set(bool(plan.target_gender))
         self.target_gender_var.set("雄性" if plan.target_gender == "M" else "雌性")
         self.target_alpha_var.set("头目" if snapshot.get("target_alpha", final.is_alpha) else "普通")
-        self.target_hidden_ability_var.set(snapshot.get("target_hidden_ability", final.has_hidden_ability))
-        self.selected_egg_moves = list(snapshot.get("target_moves", []))
-        self.target_egg_moves_var.set("、".join(self.selected_egg_moves) or "不需要遗传技能")
+        self.target_hidden_ability_var.set(False if egg_group else snapshot.get("target_hidden_ability", final.has_hidden_ability))
+        self.selected_egg_moves = [] if egg_group else list(snapshot.get("target_moves", []))
+        self.target_egg_moves_var.set("按蛋组模式下关闭" if egg_group else ("、".join(self.selected_egg_moves) or "不需要遗传技能"))
         ivs = snapshot.get("target_ivs", final.ivs)
         self.target_iv_var.set("/".join("x" if v is None else str(v) for v in ivs))
         for var, iv in zip(self.target_iv_vars, ivs):
@@ -2762,7 +2785,12 @@ class App(CosmeticControls):
                 if name == "target_strategy_var" and value == "最省钱":
                     value = "省钱规划"
                 getattr(self, name).set(value)
+        if egg_group:
+            self.target_mode_var.set("按蛋组")
+            self.target_egg_group_var.set(egg_group)
         self._restore_cosmetic_options(plan.planning_options)
+        if hasattr(self, "target_allow_alpha_materials_check"):
+            self._on_target_mode_changed()
 
     def _select_plan_step_number(self, step_number: int) -> None:
         self.selected_plan_step_number = step_number
@@ -3146,7 +3174,115 @@ class App(CosmeticControls):
         else:
             self.target_gender_combo.configure(state="disabled")
 
+    def is_egg_group_mode(self) -> bool:
+        return getattr(self, "target_mode_var", None) is not None and self.target_mode_var.get() == "按蛋组"
+
+    def _set_target_mode(self, mode: str) -> None:
+        if mode not in {"按精灵", "按蛋组"}:
+            return
+        if self.target_mode_var.get() != mode:
+            self.target_mode_var.set(mode)
+            self.plan_excluded_ids.clear()
+            self.plan_exclusion_history.clear()
+            self.plan_exclusion_scope_id = None
+            self._update_plan_exclusion_ui()
+        if hasattr(self, "target_allow_alpha_materials_check"):
+            self._on_target_mode_changed()
+
+    def _on_target_egg_group_changed(self, _event=None) -> None:
+        group = normalize_breedable_egg_group(self.target_egg_group_var.get()) or "陆上"
+        self.target_egg_group_var.set(group)
+        if self.is_egg_group_mode():
+            self.target_groups_var.set(f"{group}组")
+            self._update_egg_group_info()
+
+    def _on_egg_gender_changed(self, _event=None) -> None:
+        choice = self.target_egg_gender_var.get()
+        if choice in {"雄性", "雌性"}:
+            self.target_lock_gender_var.set(True)
+            self.target_gender_var.set(choice)
+        else:
+            self.target_lock_gender_var.set(False)
+        self._sync_gender_controls()
+        if self.is_egg_group_mode():
+            self._update_egg_group_info()
+
+    def _update_egg_group_info(self) -> None:
+        group = normalize_breedable_egg_group(self.target_egg_group_var.get()) or "陆上"
+        gchoice = self.target_egg_gender_var.get()
+        g_hint = {
+            "雄性": "指定雄性（排除纯母与无性别）",
+            "雌性": "指定雌性（允许双性及纯母作母线，纯公仍可作父本）",
+        }.get(gchoice, "不限性别（排除纯母与无性别成品）")
+        cross_hint = "允许双蛋组母体单跳借跨组公体" if self.target_allow_cross_group_var.get() else "仅用目标蛋组素材"
+        self.target_groups_var.set(f"{group}组")
+        self.target_info_var.set(f"按蛋组规划：{group}组（不限物种）｜{g_hint}｜{cross_hint}")
+
+    def _on_target_mode_changed(self) -> None:
+        egg_mode = self.is_egg_group_mode()
+        if hasattr(self, "target_mode_species_btn") and hasattr(self, "target_mode_group_btn"):
+            self.target_mode_species_btn.setChecked(not egg_mode)
+            self.target_mode_group_btn.setChecked(egg_mode)
+            self.target_mode_species_btn.configure(style="TButton" if egg_mode else "Primary.TButton")
+            self.target_mode_group_btn.configure(style="Primary.TButton" if egg_mode else "TButton")
+        if hasattr(self, "target_species_entry"):
+            if egg_mode:
+                self.target_species_entry.hide()
+                self.target_species_list.hide()
+                self.target_species_hint.hide()
+            else:
+                self.target_species_entry.show()
+        if hasattr(self, "egg_group_controls"):
+            if egg_mode:
+                self.egg_group_controls.show()
+            else:
+                self.egg_group_controls.hide()
+        if egg_mode:
+            self.target_hidden_ability_var.set(False)
+            self.selected_egg_moves = []
+            self.target_costume_var.set(False)
+            self.target_costume_lineage = ""
+            self._refresh_cosmetic_summary()
+            if hasattr(self, "target_hidden_ability_check"):
+                self.target_hidden_ability_check.configure(state="disabled")
+            self.target_hidden_ability_hint_var.set("按蛋组模式不限定进化线，梦特已自动关闭")
+            self.target_egg_moves_var.set("按蛋组模式下关闭遗传技能")
+            if hasattr(self, "egg_move_picker_button"):
+                self.egg_move_picker_button.configure(state="disabled")
+            if hasattr(self, "species_ref_button"):
+                self.species_ref_button.configure(state="disabled")
+            if self.target_lock_gender_var.get() and self.target_gender_var.get() in {"雄性", "雌性"}:
+                self.target_egg_gender_var.set(self.target_gender_var.get())
+            else:
+                self.target_egg_gender_var.set("不限")
+            self._sync_gender_controls()
+            self._update_egg_group_info()
+        else:
+            if hasattr(self, "egg_move_picker_button"):
+                self.egg_move_picker_button.configure(state="normal")
+            if hasattr(self, "species_ref_button"):
+                self.species_ref_button.configure(state="normal")
+            self.target_egg_moves_var.set("、".join(self.selected_egg_moves) if self.selected_egg_moves else "不需要遗传技能")
+            self._on_target_alpha_changed()
+            record = self.species_db.by_id.get(self.selected_target_species_id) if self.selected_target_species_id else None
+            self._sync_gender_controls(record)
+            if record is not None:
+                self._apply_target_species(record)
+            else:
+                self.target_groups_var.set("待选择")
+                self.target_info_var.set("")
+
     def _on_gender_lock_changed(self) -> None:
+        if self.is_egg_group_mode():
+            if self.target_lock_gender_var.get():
+                if self.target_gender_var.get() not in {"雌性", "雄性"}:
+                    self.target_gender_var.set("雄性")
+                self.target_egg_gender_var.set(self.target_gender_var.get())
+            else:
+                self.target_egg_gender_var.set("不限")
+            self._sync_gender_controls()
+            self._update_egg_group_info()
+            return
         record = self.species_db.by_id.get(self.selected_target_species_id) if self.selected_target_species_id else None
         self._sync_gender_controls(record)
 
@@ -3198,6 +3334,19 @@ class App(CosmeticControls):
         self.refresh_plan_status()
 
     def _on_target_alpha_changed(self, _event=None) -> None:
+        if self.is_egg_group_mode():
+            if self.target_alpha_var.get() == "头目":
+                self.target_allow_alpha_materials_check.configure(state="disabled")
+                self.target_alpha_material_hint_var.set("头目目标必须使用头目素材，此选项不适用。")
+            else:
+                self.target_allow_alpha_materials_check.configure(state="normal")
+                self.target_alpha_material_hint_var.set("关闭＝仅普通素材；开启＝普通与头目均可用，最终仍为普通。")
+            if getattr(self, "target_hidden_ability_var", None) is not None:
+                self.target_hidden_ability_var.set(False)
+            if getattr(self, "target_hidden_ability_check", None) is not None:
+                self.target_hidden_ability_check.configure(state="disabled")
+            self.target_hidden_ability_hint_var.set("按蛋组模式不限定进化线，梦特已自动关闭")
+            return
         if self.target_alpha_var.get() == "头目":
             self.target_allow_alpha_materials_check.configure(state="disabled")
             self.target_alpha_material_hint_var.set("头目目标必须使用头目素材，此选项不适用。")
@@ -5564,6 +5713,8 @@ class App(CosmeticControls):
     def _reset_target_constraints(self) -> None:
         self._restore_cosmetic_options({})
         defaults = {
+            "target_mode_var": "按精灵", "target_egg_group_var": "陆上", "target_allow_cross_group_var": True,
+            "target_egg_gender_var": "不限",
             "target_species_var": "", "target_gender_var": "任意", "target_alpha_var": "普通",
             "target_hidden_ability_var": False, "target_nature_var": "", "target_lock_nature_var": False,
             "target_lock_gender_var": False, "target_allow_ditto_var": False,
@@ -5588,7 +5739,8 @@ class App(CosmeticControls):
             self.nature_picker_window.destroy()
             self.nature_picker_window = None
         self._sync_gender_controls()
-        self._on_target_alpha_changed()
+        if hasattr(self, "target_allow_alpha_materials_check"):
+            self._on_target_mode_changed()
         self._on_nature_lock_changed()
         self._on_intermediate_gender_strategy_changed()
 
@@ -5688,18 +5840,35 @@ class App(CosmeticControls):
         if self.plan_worker_busy:
             messagebox.showinfo("正在计算", "库存规划仍在计算中，请稍候。")
             return
-        record = self.lookup_target_species(silent=False)
-        if record is None:
-            return
+        egg_mode = self.is_egg_group_mode()
+        egg_group = ""
+        record = None
+        if egg_mode:
+            egg_group = normalize_breedable_egg_group(self.target_egg_group_var.get())
+            if not egg_group:
+                messagebox.showwarning("未选择蛋组", "请先从 13 个可繁殖蛋组中选择目标蛋组。")
+                return
+        else:
+            record = self.lookup_target_species(silent=False)
+            if record is None:
+                return
         target_iv = self._collect_target_iv_string()
         if target_iv is None:
             return
-        target_gender = self._requested_target_gender(
-            record,
-            bool(self.target_lock_gender_var.get()),
-            self.target_gender_var.get(),
-            self.species_db.required_evolution_gender(record),
-        )
+        if egg_mode:
+            egg_g = self.target_egg_gender_var.get()
+            target_gender = "M" if egg_g == "雄性" else ("F" if egg_g == "雌性" else "")
+            self.target_lock_gender_var.set(bool(target_gender))
+            if target_gender:
+                self.target_gender_var.set(egg_g)
+        else:
+            assert record is not None
+            target_gender = self._requested_target_gender(
+                record,
+                bool(self.target_lock_gender_var.get()),
+                self.target_gender_var.get(),
+                self.species_db.required_evolution_gender(record),
+            )
         target_nature, nature_strategy = self._requested_target_nature(
             self.target_nature_var.get(),
             bool(self.target_lock_nature_var.get()),
@@ -5707,8 +5876,12 @@ class App(CosmeticControls):
         if self.target_strategy_var.get() == "省钱规划" and target_nature:
             nature_strategy = "chain"
             self.target_lock_nature_var.set(True)
-        breeding_parent = self.species_db.breeding_parent(record)
-        groups = list(breeding_parent.egg_groups if breeding_parent else record.egg_groups)
+        if egg_mode:
+            groups = [egg_group]
+        else:
+            assert record is not None
+            breeding_parent = self.species_db.breeding_parent(record)
+            groups = list(breeding_parent.egg_groups if breeding_parent else record.egg_groups)
         inventory_min = V_MIN_CHOICES.index(self.target_inventory_min_v_var.get())
         purchase_min = V_MIN_CHOICES.index(self.target_purchase_min_v_var.get())
         purchase_max = self._purchase_v_limit()
@@ -5720,13 +5893,20 @@ class App(CosmeticControls):
         allow_ditto = bool(self.target_allow_ditto_var.get())
         allow_alpha_materials = bool(self.target_allow_alpha_materials_var.get())
         if self.target_alpha_var.get() == "普通" and not allow_alpha_materials:
-            family_names = {
-                item.display_name
-                for item in (
-                    self.species_db.linked_breeding_family(record)
-                    or self.species_db.evolution_line(record)
+            family_names = (
+                set()
+                if egg_mode
+                else (
+                    {
+                        item.display_name
+                        for item in (
+                            self.species_db.linked_breeding_family(record)
+                            or self.species_db.evolution_line(record)
+                        )
+                    }
+                    or {record.display_name}
                 )
-            } or {record.display_name}
+            )
             normal_scope, alpha_scope, alpha_ditto_scope = self._plan_material_scope_counts(
                 scope,
                 family_names,
@@ -5734,7 +5914,7 @@ class App(CosmeticControls):
                 allow_ditto or self.target_convert_mother_with_ditto_var.get(),
             )
             warning_key = (
-                record.id,
+                f"egg:{egg_group}" if egg_mode else record.id,
                 tuple(sorted(item.id for item in scope if item.planner_usable and item.is_alpha)),
                 allow_ditto,
             )
@@ -5761,9 +5941,13 @@ class App(CosmeticControls):
                 else:
                     self.alpha_scope_declined_key = warning_key
         excluded_snapshot = frozenset(self.plan_excluded_ids)
+        cosmetic_opts = self._cosmetic_options()
+        if egg_mode:
+            cosmetic_opts["target_costume"] = False
+            cosmetic_opts["costume_lineage"] = ""
         request = (
             snapshot,
-            record.display_name,
+            f"{egg_group}组" if egg_mode else record.display_name,
             target_gender,
             target_nature,
             target_iv,
@@ -5775,14 +5959,15 @@ class App(CosmeticControls):
             allow_alpha_materials,
             excluded_snapshot,
             self.target_intermediate_gender_strategy_var.get(),
-            bool(self.target_hidden_ability_var.get()),
-            tuple(self.selected_egg_moves),
+            False if egg_mode else bool(self.target_hidden_ability_var.get()),
+            () if egg_mode else tuple(self.selected_egg_moves),
             bool(self.target_convert_mother_with_ditto_var.get()),
             frozenset(self.auto_replan_preferred_material_ids),
             self._current_cost_book(),
             purchase_max,
-            self._cosmetic_options(),
+            cosmetic_opts,
             inventory_min, purchase_min, bool(self.target_allow_lower_ditto_var.get()),
+            egg_group, bool(self.target_allow_cross_group_var.get()),
         )
         self._set_planner_busy(True)
         self.pending_plan_options = {name: getattr(self, name).get() for name in PLAN_RULE_FIELDS}
@@ -5870,6 +6055,10 @@ class App(CosmeticControls):
             actual_species = candidate.root.leaf.species if candidate.root.leaf else candidate.root.output_species
             if candidate.root.is_virtual:
                 self.plan_status_var.set(f"建议直接补购满足目标的 {actual_species}；采购后手动入库，无需孵化。")
+            elif candidate.target_egg_group:
+                self.plan_status_var.set(
+                    f"库存中已有满足 {candidate.target_egg_group}组 目标属性的 {actual_species}；无需继续孵化。"
+                )
             elif actual_species != candidate.target_species:
                 self.plan_status_var.set(
                     f"库存中已有满足属性的 {actual_species}；无需孵化，进化为 {candidate.target_species} 即可。"
@@ -6085,7 +6274,7 @@ class App(CosmeticControls):
         offspring = candidate.offspring_species or candidate.target_species
         evolution = (
             f"；孵出 {offspring} 后进化为 {candidate.target_species}"
-            if offspring and candidate.target_species and offspring != candidate.target_species
+            if not candidate.target_egg_group and offspring and candidate.target_species and offspring != candidate.target_species
             else ""
         )
         return MindMapNode(
@@ -6132,9 +6321,11 @@ class App(CosmeticControls):
             self.plan_purchase_label.configure(style="Warning.TLabel" if plan.needs_replan else "Success.TLabel")
             if hasattr(self, "plan_view_label"):
                 self.plan_view_label.configure(text=f"正在执行 · {plan.id[:8]}" + (" · 已暂停" if plan.needs_replan else ""))
+            self._sync_assign_mother_button(plan)
             self._set_plan_map_root(node)
             return
         self.displayed_plan_id = self.proposed_plan.id if self.proposed_plan else None
+        self._sync_assign_mother_button(self.proposed_plan)
         if hasattr(self, "plan_view_label"):
             self.plan_view_label.configure(text="新建议预览 · 未启用，不可核销")
         if candidate is None:
@@ -6159,6 +6350,10 @@ class App(CosmeticControls):
             actual_species = root.leaf.species if root.leaf else root.output_species
             if root.is_virtual:
                 self.plan_summary_var.set(f"建议直接补购 {actual_species}；该素材尚未在库存中，无需继续孵化。")
+            elif candidate.target_egg_group:
+                self.plan_summary_var.set(
+                    f"库存预检｜{audit_text}\n库存已有满足 {candidate.target_egg_group}组 目标属性的 {actual_species}；无需孵化。"
+                )
             elif actual_species != candidate.target_species:
                 self.plan_summary_var.set(
                     f"库存预检｜{audit_text}\n库存已有满足属性的 {actual_species}；无需孵化，进化为 {candidate.target_species} 即可。"
@@ -6216,8 +6411,15 @@ class App(CosmeticControls):
                 nature_route = f"\n不变石链｜沿性格支线逐级锁定 {candidate.target_nature}。"
             else:
                 nature_route = ""
+            egg_group_note = ""
+            if candidate.target_egg_group:
+                egg_group_note = f"\n按蛋组目标｜{candidate.target_egg_group}组 → 预计成品：{root.output_species}"
+                cross_used = candidate.cross_group_materials()
+                if cross_used:
+                    cross_names = "、".join(f"{m.species}({'/'.join(m.egg_groups)})" for m in cross_used)
+                    egg_group_note += f"｜跨蛋组素材：{cross_names}"
             self.plan_summary_var.set(
-                f"库存预检｜{audit_text}\n"
+                f"库存预检｜{audit_text}{egg_group_note}\n"
                 f"推荐方案｜复用库存 {root.existing_leaves} 只 · 补购 {root.purchases} 只 · "
                 f"孵化 {root.breeds} 次 · 护腕 {root.braces} 个 · 不变之石 {root.everstones} 个{target_route}"
                 f"{nature_route}\n"
@@ -6686,6 +6888,11 @@ class App(CosmeticControls):
             prompt += f"\n\n已确认子代提前爆出目标性格【{plan.target_nature}】；保存后将按原目标生成新建议。"
         if not messagebox.askyesno("确认核销父母", prompt):
             return
+        if is_virtual_species_placeholder(step.child.species):
+            chosen_mother = self.open_mother_species_picker(step.number, for_completion=True)
+            if not chosen_mother:
+                self.status_var.set("已取消核销：请先确认实际购买的母体精灵名称，不能将虚拟蛋组名写入库存。")
+                return
         child_to_save = Monster.from_dict(step.child.to_dict())
         species_record = self.species_db.get(child_to_save.species, fuzzy=True)
         allowed_genders = species_record.allowed_genders if species_record is not None else ("F", "M")
@@ -6788,9 +6995,11 @@ class App(CosmeticControls):
             or (nature_hit and nature_hand_step)
             or nature_miss_requires_finish
         )
-        if final_step and plan_will_complete and not plan.meets_cosmetic_target(child_to_save):
+        if final_step and plan_will_complete and not plan.meets_final_target(child_to_save):
             should_auto_replan = True
-        finished_product = bool(final_step and plan_will_complete and not should_auto_replan)
+        finished_product = bool(
+            final_step and plan_will_complete and not should_auto_replan and plan.meets_final_target(child_to_save)
+        )
         try:
             consume_parents_and_add_child(
                 (step.parent_a_id, step.parent_b_id),
@@ -6865,13 +7074,75 @@ class App(CosmeticControls):
         if plan.completed:
             final_note = (
                 f"请在游戏中将其进化为最终目标 {plan.target_species}。"
-                if step.child.species != plan.target_species
+                if not plan.target_egg_group and step.child.species != plan.target_species
                 else ""
             )
             messagebox.showinfo(
                 "方案完成",
                 f"所有父母已按步骤核销，最终 {step.child.species} 已完成且未写入素材库存。{final_note}",
             )
+
+    def _displayed_plan_for_mother_assign(self) -> ExecutionPlan | None:
+        if self.active_plan is not None and getattr(self, "plan_view_mode", "active") == "active":
+            return self.active_plan
+        return self.proposed_plan
+
+    def _sync_assign_mother_button(self, plan: ExecutionPlan | None) -> None:
+        btn = getattr(self, "assign_mother_button", None)
+        if btn is None:
+            return
+        steps = plan.virtual_mother_steps() if plan is not None else []
+        if steps:
+            nums = "、".join(str(s.number) for s in steps)
+            btn.configure(text=f"提前确认补购母体物种（步骤 {nums}）…")
+            btn.show()
+        else:
+            btn.hide()
+
+    def open_mother_species_picker(self, step_number: int | None = None, *, for_completion: bool = False) -> str | None:
+        plan = self._displayed_plan_for_mother_assign()
+        if plan is None:
+            return None
+        virtual_steps = plan.virtual_mother_steps()
+        if step_number is None:
+            if not virtual_steps:
+                messagebox.showinfo("无需指定", "当前路线没有待确认物种的补购母体。")
+                return None
+            step_number = virtual_steps[0].number
+        options = plan.valid_mother_species_for_step(step_number)
+        if not options:
+            messagebox.showwarning("没有可选物种", "当前步骤没有找到符合蛋组与子代性别要求的合法母体物种。")
+            return None
+        chosen = self._prompt_mother_species_choice(step_number, options, for_completion=for_completion)
+        if not chosen:
+            return None
+        try:
+            result = plan.assign_purchased_mother_species(step_number, chosen, price_book=self._current_cost_book())
+        except Exception as exc:
+            messagebox.showerror("母体物种不兼容", str(exc))
+            return None
+        if plan.candidate_snapshot:
+            cand = ChainCandidate.from_dict(plan.candidate_snapshot)
+            self.plan_candidate_cache[plan.id] = cand
+            if plan is self.proposed_plan and self.current_candidates:
+                self.current_candidates[0] = cand
+        if plan is self.active_plan:
+            save_active_plan(plan.to_dict())
+        self.refresh_plan_status()
+        if result.get("warnings") and not for_completion:
+            messagebox.showwarning(
+                "已更新补购母体（请核对提示）",
+                "\n".join(result["warnings"])
+                + (f"\n\n更新后成本：{result['cost_summary']}" if result.get("cost_summary") else ""),
+            )
+        elif not for_completion:
+            self.status_var.set(
+                f"已将步骤 {step_number} 补购母体确认为 {result['species']}（子代 {result['offspring']}），后续路线和费用已重新校验。"
+            )
+        return str(result["species"])
+
+    def _prompt_mother_species_choice(self, step_number: int, options: list[dict], *, for_completion: bool = False) -> str | None:
+        return options[0]["species"] if options else None
 
     def undo_last_step(self) -> None:
         if not self._can_execute_displayed_plan():

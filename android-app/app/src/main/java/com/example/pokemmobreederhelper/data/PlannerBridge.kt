@@ -47,4 +47,14 @@ class PlannerBridge(context: Context) {
       AppJson.codec.encodeToString(response), AppJson.codec.encodeToString(outcome)).toString()
     return AppJson.codec.decodeFromString(raw)
   }
+
+  fun validMotherSpecies(response: PlannerResponse, stepNumber: Int): ValidMotherSpeciesResponse {
+    val raw = module.callAttr("valid_mother_species", AppJson.codec.encodeToString(response), stepNumber).toString()
+    return AppJson.codec.decodeFromString(raw)
+  }
+
+  fun assignMotherSpecies(inventoryJson: String, response: PlannerResponse, stepNumber: Int, actualSpecies: String): AssignMotherSpeciesResponse {
+    val raw = module.callAttr("assign_mother_species", inventoryJson, AppJson.codec.encodeToString(response), stepNumber, actualSpecies).toString()
+    return AppJson.codec.decodeFromString(raw)
+  }
 }

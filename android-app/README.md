@@ -1,6 +1,6 @@
 # Android 开发与验证
 
-原生 Kotlin / Jetpack Compose + Chaquopy Python 3.12。应用 0.10.15（versionCode 33），共享规则 0.2.43；applicationId 保持 com.example.pokemmobreederhelper。
+原生 Kotlin / Jetpack Compose + Chaquopy Python 3.12。应用 0.10.16（versionCode 34），共享规则 0.2.43；applicationId 保持 com.example.pokemmobreederhelper。
 
 ## 环境
 

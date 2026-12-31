@@ -7,6 +7,7 @@ nature_data.py
 species_data.py
 reference_data.py
 chain_planner.py
+egg_group_planner.py
 planner.py
 execution.py
 route_roles.py

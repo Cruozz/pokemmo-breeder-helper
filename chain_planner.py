@@ -233,6 +233,8 @@ def child_gender_policy(
     target_gender: str,
     strategy: str,
     sibling: ChainState | None = None,
+    *,
+    target_egg_group: str = "",
 ) -> str:
     """Return ``fixed``, ``locked``, ``random`` or ``irrelevant``.
 
@@ -252,9 +254,54 @@ def child_gender_policy(
     if state is root:
         return "locked" if normalize_gender(target_gender) in {"F", "M"} else "random"
 
-    record = get_species_database().get(state.output_species, fuzzy=True)
-    if not state.gender_species and record is not None and record.allowed_genders != ("F", "M"):
-        return "fixed"
+    species_db = get_species_database()
+    record = species_db.get(state.output_species, fuzzy=True)
+    if not state.gender_species and record is not None:
+        output_genders = species_db.breeding_output_genders(record) or record.allowed_genders
+        if output_genders != ("F", "M"):
+            return "fixed"
+
+    normalized = normalize_intermediate_gender_strategy(strategy)
+    if target_egg_group:
+        if normalized == GENDER_STRATEGY_LOCK_ALL:
+            return "locked"
+        if sibling is None:
+            return "locked"
+        tg_key = normalize_text(target_egg_group)
+        state_in_group = tg_key in _group_key(state.egg_groups)
+        sibling_in_group = tg_key in _group_key(sibling.egg_groups)
+        # If this branch is the sole carrier of the target egg group in its
+        # pairing (e.g. a dual-egg-group mother paired with an out-of-group
+        # cross-group father), or if this branch is itself the cross-group
+        # auxiliary father, its sex is fixed by downstream legality.
+        if state.gender == "F" and not sibling_in_group:
+            return "locked"
+        if state.gender == "M" and not state_in_group:
+            return "locked"
+        sibling_record = species_db.get(sibling.output_species, fuzzy=True)
+        sibling_genders = (
+            tuple(gender for gender, _name in sibling.gender_species)
+            if sibling.gender_species
+            else (
+                (species_db.breeding_output_genders(sibling_record) or sibling_record.allowed_genders)
+                if sibling_record is not None
+                else ("F", "M")
+            )
+        )
+        if sibling_genders != ("F", "M"):
+            return "locked"
+        # An existing concrete mate already has a fixed sex, so lock to match it.
+        if sibling.action is None and sibling.leaf is not None and not sibling.is_virtual:
+            if normalize_gender(sibling.leaf.gender) in {"F", "M"}:
+                return "locked"
+        # Both sides are unbuilt (or unbought virtual) two-sex branches inside
+        # the target egg group: either random outcome (F or M) remains valid
+        # because the counterpart can take the opposite sex.
+        if normalized == GENDER_STRATEGY_MINIMAL:
+            return "random"
+        if state.mask.bit_count() >= 5:
+            return "locked"
+        return "random"
 
     # A normal two-sex target is raised through one maternal spine.  Every
     # intermediate child on that spine must remain female so the next
@@ -277,7 +324,6 @@ def child_gender_policy(
     ):
         return "locked"
 
-    normalized = normalize_intermediate_gender_strategy(strategy)
     if normalized == GENDER_STRATEGY_LOCK_ALL:
         return "locked"
     if sibling is not None and sibling.leaf is not None and not sibling.is_virtual:
@@ -347,13 +393,43 @@ class ChainCandidate:
     cost_pricing: dict = field(default_factory=dict)
     cost_materials: list[dict] = field(default_factory=list, repr=False)
     cosmetic_options: dict = field(default_factory=dict)
+    target_egg_group: str = ""
+    allow_cross_group: bool = True
 
     def cost_report(self):
         return PriceBook(self.cost_pricing).report(
-            self.root, self.working_gender or self.target_gender, self.gender_strategy,
+            self.root,
+            self.working_gender or self.target_gender,
+            self.gender_strategy,
+            target_egg_group=self.target_egg_group,
         )
 
+    def cross_group_materials(self) -> list[Monster]:
+        if not self.target_egg_group:
+            return []
+        tg_key = normalize_text(self.target_egg_group)
+        found: list[Monster] = []
+        seen: set[str] = set()
+
+        def visit(state: ChainState) -> None:
+            if state.action is not None:
+                visit(state.action.parent_a)
+                visit(state.action.parent_b)
+                return
+            if state.leaf is None or is_ditto(state.species):
+                return
+            if tg_key not in _group_key(state.egg_groups):
+                key = state.leaf.id or f"{state.leaf.species}:{state.leaf.iv_string}"
+                if key not in seen:
+                    seen.add(key)
+                    found.append(state.leaf)
+
+        visit(self.root)
+        return found
+
     def final_evolution_from(self, species: str, gender: str = "") -> bool:
+        if self.target_egg_group:
+            return False
         if self.nature_phase in {"maternal", "gamble_upper", "gamble_lower"}:
             return False
         db = get_species_database()
@@ -395,6 +471,8 @@ class ChainCandidate:
             "retained_upper_id": self.retained_upper_id,
             "cost_pricing": self.cost_pricing,
             "cosmetic_options": self.cosmetic_options,
+            "target_egg_group": self.target_egg_group,
+            "allow_cross_group": self.allow_cross_group,
         }
 
     @classmethod
@@ -430,6 +508,8 @@ class ChainCandidate:
             retained_upper_id=value.get("retained_upper_id"),
             cost_pricing=dict(value.get("cost_pricing") or {}),
             cosmetic_options=dict(value.get("cosmetic_options") or {}),
+            target_egg_group=str(value.get("target_egg_group", "")),
+            allow_cross_group=bool(value.get("allow_cross_group", True)),
         )
 
     def inventory_audit_text(self) -> str:
@@ -516,6 +596,7 @@ class ChainCandidate:
                 self.working_gender or self.target_gender,
                 self.gender_strategy,
                 sibling,
+                target_egg_group=self.target_egg_group,
             )
             if gender_policy == "locked":
                 gender_locks += 1

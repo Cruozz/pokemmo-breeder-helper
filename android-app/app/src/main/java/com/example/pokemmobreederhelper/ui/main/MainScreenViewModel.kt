@@ -11,6 +11,7 @@ import com.example.pokemmobreederhelper.data.ExecutionStepRecord
 import com.example.pokemmobreederhelper.BuildConfig
 import com.example.pokemmobreederhelper.data.InventoryRepository
 import com.example.pokemmobreederhelper.data.MonsterRecord
+import com.example.pokemmobreederhelper.data.MotherSpeciesOption
 import com.example.pokemmobreederhelper.data.PlanRequest
 import com.example.pokemmobreederhelper.data.PlannerBridge
 import com.example.pokemmobreederhelper.data.PlannerResponse
@@ -39,6 +40,8 @@ data class MainScreenUiState(
   val speciesQuery: String = "",
   val speciesSuggestions: List<SpeciesSuggestion> = emptyList(),
   val selectedSpecies: SpeciesSuggestion? = null,
+  val targetEggGroup: String = "",
+  val allowCrossGroup: Boolean = true,
   val nature: String = "",
   val natureStrategy: String = "late",
   val intermediateGenderStrategy: String = "lock_all",
@@ -80,10 +83,17 @@ data class MainScreenUiState(
   val duplicateGroups: List<List<String>>? = null,
   val speciesIcons: Map<String, Int> = emptyMap(),
   val referenceLines: List<String>? = null,
+  val motherPickerStep: Int? = null,
+  val motherPickerPreview: Boolean = false,
+  val motherPickerOptions: List<MotherSpeciesOption> = emptyList(),
+  val completionMotherOptions: List<MotherSpeciesOption> = emptyList(),
 )
 
 private fun MainScreenUiState.withRequest(request: PlanRequest): MainScreenUiState = copy(
-  speciesQuery = request.species, selectedSpecies = null, speciesSuggestions = emptyList(), nature = request.nature, ivs = request.ivs,
+  speciesQuery = if (request.targetEggGroup.isNotBlank()) "" else request.species,
+  selectedSpecies = null, speciesSuggestions = emptyList(),
+  targetEggGroup = request.targetEggGroup, allowCrossGroup = request.allowCrossGroup,
+  nature = request.nature, ivs = request.ivs,
   strategy = request.strategy, targetAlpha = request.targetAlpha, allowDitto = request.allowDitto,
   maxPurchaseV = request.maxPurchaseV, costPricing = request.costPricing,
   minInventoryV = request.minInventoryV, minPurchaseV = request.minPurchaseV, allowLowerDitto = request.allowLowerDitto,
@@ -319,11 +329,16 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
     val pricing = runCatching { state.costSettings() }.getOrElse { fail(it); return }
     val target = PlanRequest(
       minInventoryV = state.minInventoryV, minPurchaseV = state.minPurchaseV, allowLowerDitto = state.allowLowerDitto,
-      particleMode = state.particleMode, targetParticles = state.targetParticles, targetCostume = state.targetCostume, maxPurchaseV = state.maxPurchaseV, costPricing = pricing, species = state.speciesQuery, nature = state.nature, ivs = state.ivs,
+      particleMode = state.particleMode, targetParticles = state.targetParticles, targetCostume = if (state.targetEggGroup.isNotBlank()) false else state.targetCostume,
+      maxPurchaseV = state.maxPurchaseV, costPricing = pricing,
+      species = if (state.targetEggGroup.isNotBlank()) "${state.targetEggGroup}组" else state.speciesQuery,
+      targetEggGroup = state.targetEggGroup, allowCrossGroup = state.allowCrossGroup,
+      nature = state.nature, ivs = state.ivs,
       strategy = state.strategy, targetAlpha = state.targetAlpha, allowDitto = state.allowDitto,
-      allowAlphaMaterials = state.allowAlphaMaterials, needHiddenAbility = state.needHiddenAbility,
+      allowAlphaMaterials = state.allowAlphaMaterials,
+      needHiddenAbility = if (state.targetEggGroup.isNotBlank()) false else state.needHiddenAbility,
       convertMaternalWithDitto = state.convertMaternalWithDitto, lockGender = state.lockGender,
-      targetGender = state.targetGender, targetMoves = state.targetMoves)
+      targetGender = state.targetGender, targetMoves = if (state.targetEggGroup.isNotBlank()) emptyList() else state.targetMoves)
       .copy(natureStrategy = state.natureStrategy, intermediateGenderStrategy = state.intermediateGenderStrategy)
     runCatching { repository.clearPlanSession(target) }.onSuccess {
       planningGeneration++
@@ -338,6 +353,28 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
     }.onFailure { fail(it) }
   }
 
+  fun setTargetMode(eggGroupMode: Boolean) = _uiState.update { state ->
+    if (eggGroupMode) {
+      state.copy(
+        targetEggGroup = state.targetEggGroup.ifBlank { "陆上" },
+        speciesSuggestions = emptyList(),
+        needHiddenAbility = false,
+        targetMoves = emptyList(),
+        targetCostume = false,
+        error = "",
+      )
+    } else {
+      state.copy(targetEggGroup = "", error = "")
+    }
+  }
+  fun setTargetEggGroup(group: String) = _uiState.update { it.copy(targetEggGroup = group, error = "") }
+  fun setAllowCrossGroup(value: Boolean) = _uiState.update { it.copy(allowCrossGroup = value) }
+  fun setEggGroupGender(value: String) = _uiState.update {
+    when (value) {
+      "M", "F" -> it.copy(lockGender = true, targetGender = value)
+      else -> it.copy(lockGender = false, targetGender = "")
+    }
+  }
   fun setNature(value: String) = _uiState.update { it.copy(nature = value) }
   fun setNatureStrategy(value: String) = _uiState.update { it.copy(natureStrategy = value) }
   fun setIntermediateGenderStrategy(value: String) = _uiState.update { it.copy(intermediateGenderStrategy = value) }
@@ -385,8 +422,9 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
   fun generatePlan() {
     val state = _uiState.value
     if (state.isPlanning) return
-    val species = state.selectedSpecies?.displayName ?: state.speciesQuery.trim()
-    if (species.isBlank()) {
+    val eggGroup = state.targetEggGroup.trim()
+    val species = if (eggGroup.isNotBlank()) "${eggGroup}组" else (state.selectedSpecies?.displayName ?: state.speciesQuery.trim())
+    if (eggGroup.isBlank() && species.isBlank()) {
       _uiState.update { it.copy(error = "请先输入并选择目标精灵。") }
       return
     }
@@ -408,7 +446,10 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
         minInventoryV = state.minInventoryV, minPurchaseV = state.minPurchaseV, allowLowerDitto = state.allowLowerDitto,
         costPricing = pricing,
         species = species,
-        particleMode = state.particleMode, targetParticles = state.targetParticles, targetCostume = state.targetCostume,
+        targetEggGroup = eggGroup,
+        allowCrossGroup = state.allowCrossGroup,
+        particleMode = state.particleMode, targetParticles = state.targetParticles,
+        targetCostume = if (eggGroup.isNotBlank()) false else state.targetCostume,
         natureStrategy = state.natureStrategy,
         intermediateGenderStrategy = state.intermediateGenderStrategy,
         nature = state.nature.trim(),
@@ -417,14 +458,14 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
         allowDitto = state.allowDitto,
         strategy = state.strategy,
         allowAlphaMaterials = state.allowAlphaMaterials,
-        needHiddenAbility = state.needHiddenAbility,
+        needHiddenAbility = if (eggGroup.isNotBlank()) false else state.needHiddenAbility,
         convertMaternalWithDitto = state.convertMaternalWithDitto,
         lockGender = state.lockGender,
         targetGender = state.targetGender,
         preferredMaterialIds = state.plannerResponse?.plan?.planningOptions?.preferredMaterialIds.orEmpty(),
         excludedIds = (state.previewRequest ?: state.plannerResponse?.plan?.planningOptions)
-          ?.takeIf { it.species == species }?.excludedIds.orEmpty(),
-        targetMoves = state.targetMoves,
+          ?.takeIf { if (eggGroup.isNotBlank()) it.targetEggGroup == eggGroup else it.species == species }?.excludedIds.orEmpty(),
+        targetMoves = if (eggGroup.isNotBlank()) emptyList() else state.targetMoves,
       )
     startPlanning(request)
   }
@@ -522,27 +563,99 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
     val activeStep = state.plannerResponse?.plan?.steps?.firstOrNull {
       it.child.id == step.child.id && it.number == step.number
     } ?: return
-    if (state.plannerResponse?.rulesVersion != BuildConfig.PLANNER_RULES_VERSION) {
+    if (state.plannerResponse.rulesVersion != BuildConfig.PLANNER_RULES_VERSION) {
       _uiState.update { it.copy(error = "请重新生成并启用路线。") }; return
     }
-    if (state.plannerResponse.plan?.needsReplan == true || activeStep.child.id in state.completedChildIds ||
+    if (state.plannerResponse.plan.needsReplan || activeStep.child.id in state.completedChildIds ||
       !state.completedChildIds.containsAll(activeStep.dependencies)) return
-    _uiState.update { it.copy(pendingStep = activeStep) }
+    _uiState.update { it.copy(pendingStep = activeStep, completionMotherOptions = emptyList()) }
+    if (activeStep.needsMotherSpecies) {
+      val resp = state.plannerResponse
+      viewModelScope.launch {
+        val loaded = runCatching {
+          withContext(Dispatchers.Default) { plannerBridge.validMotherSpecies(resp, activeStep.number) }
+        }.getOrNull()
+        if (loaded != null && loaded.ok && _uiState.value.pendingStep?.number == activeStep.number) {
+          _uiState.update { it.copy(completionMotherOptions = loaded.items) }
+        }
+      }
+    }
   }
 
-  fun dismissCompletion() = _uiState.update { it.copy(pendingStep = null) }
+  fun dismissCompletion() = _uiState.update { it.copy(pendingStep = null, completionMotherOptions = emptyList()) }
 
-  fun completeStep(gender: String, natureHit: Boolean?, preparationsConfirmed: Boolean = false) {
+  fun openMotherSpeciesPicker(stepNumber: Int, preview: Boolean) {
+    val state = _uiState.value
+    if (state.isPlanning) return
+    val targetResponse = (if (preview) state.pendingResponse else state.plannerResponse) ?: return
+    viewModelScope.launch {
+      val res = runCatching {
+        withContext(Dispatchers.Default) { plannerBridge.validMotherSpecies(targetResponse, stepNumber) }
+      }.getOrElse { fail(it); return@launch }
+      if (!res.ok) {
+        _uiState.update { it.copy(error = res.error.ifBlank { "读取合法母体物种失败" }) }
+        return@launch
+      }
+      _uiState.update { it.copy(motherPickerStep = stepNumber, motherPickerPreview = preview, motherPickerOptions = res.items, error = "") }
+    }
+  }
+
+  fun dismissMotherSpeciesPicker() = _uiState.update {
+    it.copy(motherPickerStep = null, motherPickerOptions = emptyList())
+  }
+
+  fun assignMotherSpecies(species: String) {
+    val state = _uiState.value
+    val stepNumber = state.motherPickerStep ?: return
+    val preview = state.motherPickerPreview
+    val targetResponse = (if (preview) state.pendingResponse else state.plannerResponse) ?: return
+    if (state.isPlanning) return
+    _uiState.update { it.copy(isPlanning = true, motherPickerStep = null, motherPickerOptions = emptyList()) }
+    viewModelScope.launch {
+      runCatching {
+        val invJson = repository.inventoryJson()
+        val result = withContext(Dispatchers.Default) {
+          plannerBridge.assignMotherSpecies(invJson, targetResponse, stepNumber, species)
+        }
+        check(result.ok) { result.error.ifBlank { "补购母体物种不兼容" } }
+        val updated = checkNotNull(result.response)
+        if (!preview) {
+          withContext(Dispatchers.IO) {
+            repository.replace(
+              WorkspaceSnapshot(state.inventory, SavedPlanSession(updated, state.completedChildIds, updated.plan?.planningOptions)),
+              checkpoint = false, expectedInventory = state.inventory,
+            )
+          }
+        }
+        val warningText = if (result.warnings.isNotEmpty()) "；提示：" + result.warnings.joinToString("；") else ""
+        _uiState.update {
+          it.copy(
+            isPlanning = false,
+            pendingResponse = if (preview) updated else it.pendingResponse,
+            plannerResponse = if (!preview) updated else it.plannerResponse,
+            message = "已将步骤 $stepNumber 补购母体确认为 $species，后续路线和费用已重新校验$warningText",
+            error = "",
+          )
+        }
+      }.onFailure { fail(it) }
+    }
+  }
+
+  fun completeStep(gender: String, natureHit: Boolean?, preparationsConfirmed: Boolean = false, actualMotherSpecies: String = "") {
     val state = _uiState.value
     if (state.isPlanning) return
     val step = state.pendingStep ?: return
     val response = state.plannerResponse ?: return
-    _uiState.update { it.copy(isPlanning = true, pendingStep = null) }
+    _uiState.update { it.copy(isPlanning = true, pendingStep = null, completionMotherOptions = emptyList()) }
     viewModelScope.launch {
       runCatching {
         val sourceInventory = repository.inventory.value
         val result = withContext(Dispatchers.Default) {
-          plannerBridge.completeStep(AppJson.codec.encodeToString(sourceInventory), response, StepOutcome(step.number, gender, natureHit, preparationsConfirmed))
+          plannerBridge.completeStep(
+            AppJson.codec.encodeToString(sourceInventory),
+            response,
+            StepOutcome(step.number, gender, natureHit, preparationsConfirmed, actualMotherSpecies),
+          )
         }
         check(result.ok) { result.error }
         val next = checkNotNull(result.response)

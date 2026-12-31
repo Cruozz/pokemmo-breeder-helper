@@ -6,9 +6,10 @@ from collections import Counter
 from dataclasses import dataclass
 
 from chain_planner import find_chain_candidates
+from egg_group_planner import find_egg_group_candidates
 from models import Monster, normalize_gender
 from reference_data import get_reference_database
-from species_data import get_species_database
+from species_data import get_species_database, normalize_breedable_egg_group
 
 
 STAT_NAMES = ("HP", "攻击", "防御", "特攻", "特防", "速度")
@@ -212,20 +213,41 @@ def make_report_with_candidates(
     preferred_material_ids=None, cost_pricing=None, max_purchase_v=None,
     cosmetic_options: dict | None = None,
     min_inventory_v: int = 0, min_purchase_v: int = 0, allow_lower_ditto: bool = False,
+    target_egg_group: str = "", allow_cross_group: bool = True,
 ) -> tuple[str, list]:
     from cosmetics import ACTIVE_COSMETICS, CosmeticPolicy, monster_costume, particle_names
-    policy = CosmeticPolicy.from_options(cosmetic_options, species)
+    resolved_egg_group = normalize_breedable_egg_group(target_egg_group) if target_egg_group else ""
+    if target_egg_group and not resolved_egg_group:
+        return f"蛋组「{target_egg_group}」不能作为孵蛋目标，请从 13 个可繁殖蛋组中选择。", []
+    effective_cosmetic_options = dict(cosmetic_options or {})
+    if resolved_egg_group:
+        effective_cosmetic_options["target_costume"] = False
+        effective_cosmetic_options["costume_lineage"] = ""
+    policy = CosmeticPolicy.from_options(effective_cosmetic_options, "" if resolved_egg_group else species)
     filtered = [monster for monster in inventory if policy.allowed(monster)]
     token = ACTIVE_COSMETICS.set(policy)
     try:
-        report, candidates = _make_report_with_candidates(
-            filtered, species, target_gender, nature, iv_string, egg_groups,
-            target_alpha, allow_ditto, strategy, nature_strategy, allow_alpha_materials,
-            excluded_ids, intermediate_gender_strategy, need_hidden_ability, target_moves,
-            convert_maternal_with_ditto or bool(policy.target_costume),
-            preferred_material_ids, cost_pricing, max_purchase_v,
-            min_inventory_v, min_purchase_v, allow_lower_ditto,
-        )
+        if resolved_egg_group:
+            report, candidates = _make_egg_group_report_with_candidates(
+                filtered, resolved_egg_group, target_gender, nature, iv_string,
+                target_alpha=target_alpha, allow_ditto=allow_ditto, strategy=strategy,
+                nature_strategy=nature_strategy, allow_alpha_materials=allow_alpha_materials,
+                excluded_ids=excluded_ids, intermediate_gender_strategy=intermediate_gender_strategy,
+                convert_maternal_with_ditto=convert_maternal_with_ditto,
+                preferred_material_ids=preferred_material_ids, cost_pricing=cost_pricing,
+                max_purchase_v=max_purchase_v, min_inventory_v=min_inventory_v,
+                min_purchase_v=min_purchase_v, allow_lower_ditto=allow_lower_ditto,
+                allow_cross_group=allow_cross_group,
+            )
+        else:
+            report, candidates = _make_report_with_candidates(
+                filtered, species, target_gender, nature, iv_string, egg_groups,
+                target_alpha, allow_ditto, strategy, nature_strategy, allow_alpha_materials,
+                excluded_ids, intermediate_gender_strategy, need_hidden_ability, target_moves,
+                convert_maternal_with_ditto or bool(policy.target_costume),
+                preferred_material_ids, cost_pricing, max_purchase_v,
+                min_inventory_v, min_purchase_v, allow_lower_ditto,
+            )
         accepted = []
         for candidate in candidates:
             root = candidate.root
@@ -266,6 +288,146 @@ def make_report_with_candidates(
         return report, accepted
     finally:
         ACTIVE_COSMETICS.reset(token)
+
+
+def _make_egg_group_report_with_candidates(
+    inventory: list[Monster],
+    target_egg_group: str,
+    target_gender: str,
+    nature: str,
+    iv_string: str,
+    *,
+    target_alpha: bool = False,
+    allow_ditto: bool = True,
+    strategy: str = "inventory",
+    nature_strategy: str = "late",
+    allow_alpha_materials: bool = False,
+    excluded_ids: set[str] | frozenset[str] | None = None,
+    intermediate_gender_strategy: str = "lock_all",
+    convert_maternal_with_ditto: bool = False,
+    preferred_material_ids: set[str] | frozenset[str] | None = None,
+    cost_pricing=None,
+    max_purchase_v: int | None = None,
+    min_inventory_v: int = 0,
+    min_purchase_v: int = 0,
+    allow_lower_ditto: bool = False,
+    allow_cross_group: bool = True,
+) -> tuple[str, list]:
+    species_db = get_species_database()
+    target_ivs = parse_iv_requirements(iv_string)
+    excluded_id_set = {str(v) for v in (excluded_ids or ()) if str(v)}
+    available_inventory = [m for m in inventory if m.id not in excluded_id_set]
+    excluded_count = len(inventory) - len(available_inventory)
+    iv_protected_count = sum(m.has_unrequested_perfect_iv(target_ivs) for m in available_inventory)
+    planning_inventory = [m for m in available_inventory if not m.has_unrequested_perfect_iv(target_ivs)]
+
+    for monster in planning_inventory:
+        record = species_db.get(monster.species, fuzzy=True)
+        if record is None:
+            continue
+        monster.species = record.display_name
+        if not monster.egg_groups:
+            monster.egg_groups = list(record.egg_groups)
+        if not monster.gender and record.allowed_genders == ("N",):
+            monster.gender = "N"
+
+    nature_key = normalize_nature(nature)
+    normalized_gender = normalize_gender(target_gender)
+    candidates, missing = find_egg_group_candidates(
+        planning_inventory,
+        target_egg_group,
+        normalized_gender,
+        nature_key,
+        target_ivs,
+        nature,
+        target_alpha=target_alpha,
+        allow_ditto=allow_ditto,
+        strategy=strategy,
+        nature_strategy=nature_strategy,
+        allow_alpha_materials=allow_alpha_materials,
+        intermediate_gender_strategy=intermediate_gender_strategy,
+        prefer_ditto=allow_ditto,
+        convert_maternal_with_ditto=convert_maternal_with_ditto,
+        preferred_material_ids=frozenset(preferred_material_ids or ()),
+        cost_pricing=cost_pricing,
+        max_purchase_v=max_purchase_v,
+        min_inventory_v=min_inventory_v,
+        min_purchase_v=min_purchase_v,
+        allow_lower_ditto=allow_lower_ditto,
+        allow_cross_group=allow_cross_group,
+    )
+
+    strategy_key = (
+        "cost" if str(strategy).strip().lower() in {"cost", "省钱规划", "最省钱", "总消耗价值"}
+        else "steps" if str(strategy).strip().lower() in {"steps", "step", "步骤优先", "孵化次数优先"}
+        else "inventory"
+    )
+    strategy_title = {"cost": "总消耗价值优先", "steps": "步骤优先", "inventory": "库存优先"}[strategy_key]
+    lines: list[str] = []
+    if min_inventory_v:
+        low_count = sum(m.planner_usable and m.v_count < min_inventory_v for m in planning_inventory)
+        lines.append(f"库存最低 {min_inventory_v}V：{low_count} 只低于门槛，不参与常规配对。")
+    if min_purchase_v:
+        lines.append(f"补购最低 {min_purchase_v}V" + (f"，最高 {max_purchase_v}V。" if max_purchase_v else "。"))
+    if convert_maternal_with_ditto and allow_lower_ditto:
+        lines.append("转母例外：2V～6V 公体可配低一档的百变怪，仅此配对可低于库存或补购下限 1V。")
+    if excluded_count:
+        lines.append(f"本次规划已排除 {excluded_count} 只受保护库存素材；记录仍保留在素材库存中。")
+    if iv_protected_count:
+        protected_stats = "、".join(STAT_NAMES[i] for i, v in enumerate(target_ivs) if v is None)
+        lines.append(
+            f"完整素材保护：目标 X 项（{protected_stats}）为 31 的 {iv_protected_count} 只库存素材"
+            "不参与本次规划，避免将多 V 素材按少 V 消耗；库存记录仍保留。"
+        )
+    gender_text = {"F": "指定雌性（允许双性及纯母作最终母线）", "M": "指定雄性（排除纯母与无性别）"}.get(
+        normalized_gender, "不限性别（排除纯母与无性别成品）"
+    )
+    predicted_text = f"｜预计成品 {candidates[0].root.output_species}" if candidates else ""
+    cross_text = "允许单跳跨蛋组素材" if allow_cross_group else "仅使用目标蛋组素材"
+    lines.append(
+        f"孵蛋目标：{target_egg_group}组（不限物种）｜{'头目' if target_alpha else '普通'}｜"
+        f"{gender_text}｜{cross_text}{predicted_text}"
+    )
+    lines.append("物种专属项（梦特、遗传技能、目标时装）在按蛋组模式下已自动关闭；库存粒子与时装保护继续生效。")
+
+    if candidates:
+        cross_used = candidates[0].cross_group_materials()
+        if cross_used:
+            cross_desc = "；".join(
+                f"{m.species} {m.gender} {m.iv_string}（{'/'.join(m.egg_groups)}，{m.account} {m.position_label or '待采购'}）"
+                for m in cross_used
+            )
+            lines.append(f"跨蛋组素材（经双蛋组母体单跳引入）：{cross_desc}")
+        lines.append(f"库存预检：{candidates[0].inventory_audit_text()}")
+        if candidates[0].root.purchases:
+            lines.append(
+                "仅用库存无法严格完成目标；以下路线先最大化使用库存。"
+                "若包含需补购的兼容母体，请先确认合法物种（优先 50/50 性别比、非宝宝形态）再购买。"
+            )
+        else:
+            lines.append("库存预检通过：该路线可以完全使用现有已确认素材完成。")
+        lines.append("")
+        lines.append(f"找到 {len(candidates)} 个方案，方案 1 为当前{strategy_title}的推荐路线：")
+        lines.append("")
+        for idx, candidate in enumerate(candidates, 1):
+            lines.append(f"方案 {idx}（预计成品：{candidate.root.output_species}）")
+            lines.append("成本估算｜" + candidate.cost_report().summary())
+            lines.append(candidate.description())
+            lines.append("")
+    else:
+        lines.append("当前库存没有找到能严格保证目标蛋组结果的完整孵化链。")
+        if min_inventory_v or min_purchase_v:
+            lines.append("没有自动降低 V 数门槛。请补充符合条件的素材，或调整库存／补购最低 V 数后重试。")
+        lines.append("")
+
+    if missing:
+        lines.append("需要补充或核对的素材：")
+        lines.extend(f"- {item}" for item in missing)
+    else:
+        lines.append("没有发现额外缺口。")
+    lines.append("")
+    lines.append("提示：按蛋组规划会自动在合法物种中比较库存、步骤与真实指定性别费用。")
+    return "\n".join(lines), candidates
 
 
 def _make_report_with_candidates(
@@ -701,6 +863,7 @@ def make_report(
     preferred_material_ids: set[str] | frozenset[str] | None = None,
     min_inventory_v: int = 0, min_purchase_v: int = 0, allow_lower_ditto: bool = False,
     max_purchase_v: int | None = None,
+    target_egg_group: str = "", allow_cross_group: bool = True,
 ) -> str:
     report, _candidates = make_report_with_candidates(
         inventory,
@@ -722,5 +885,6 @@ def make_report(
         preferred_material_ids,
         min_inventory_v=min_inventory_v, min_purchase_v=min_purchase_v,
         allow_lower_ditto=allow_lower_ditto, max_purchase_v=max_purchase_v,
+        target_egg_group=target_egg_group, allow_cross_group=allow_cross_group,
     )
     return report

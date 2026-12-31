@@ -53,6 +53,22 @@ GROUP_ALIASES = {
     "未发现": "未发现",
 }
 
+BREEDABLE_EGG_GROUPS: tuple[str, ...] = (
+    "怪兽",
+    "水中1",
+    "虫",
+    "飞行",
+    "陆上",
+    "妖精",
+    "植物",
+    "人型",
+    "水中3",
+    "矿物",
+    "不定形",
+    "水中2",
+    "龙",
+)
+
 # Reviewed level-row OCR errors. Type badges can be joined to the species name.
 REVIEWED_OCR_NAMES = {
     "蜈蚣王": (545, ("虫", "毒")), "蜈蛤王": (545, ("虫", "毒")),
@@ -110,6 +126,14 @@ def normalize_group(value: str) -> str:
     raw = (value or "").strip().lower().replace("_", "-")
     compact = re.sub(r"\s+", " ", raw)
     return GROUP_ALIASES.get(compact, GROUP_ALIASES.get(normalize_name(raw), value.strip()))
+
+
+def normalize_breedable_egg_group(value: str) -> str:
+    raw = (value or "").strip()
+    if raw.endswith("组") and len(raw) > 1:
+        raw = raw[:-1].strip()
+    normalized = normalize_group(raw)
+    return normalized if normalized in BREEDABLE_EGG_GROUPS else ""
 
 
 def resource_path(*parts: str) -> Path:

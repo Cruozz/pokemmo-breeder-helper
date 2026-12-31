@@ -12,10 +12,15 @@ import traceback
 import time
 from typing import Any
 
-from execution import ExecutionPlan, build_execution_plan, validate_cosmetic_inputs
+from execution import (
+    ExecutionPlan,
+    build_execution_plan,
+    is_virtual_species_placeholder,
+    validate_cosmetic_inputs,
+)
 from models import Monster, normalize_gender
 from planner import make_report_with_candidates, nature_matches, normalize_nature, parse_iv_requirements
-from species_data import get_species_database
+from species_data import BREEDABLE_EGG_GROUPS, get_species_database, normalize_breedable_egg_group
 from reference_data import get_reference_database
 from route_roles import RouteSource, classify_routes
 from chain_planner import ChainCandidate, is_ditto
@@ -97,45 +102,50 @@ def validate_material(material_json: str) -> str:
     return json.dumps(monster.to_dict(), ensure_ascii=False)
 
 
+def egg_groups() -> str:
+    return json.dumps(list(BREEDABLE_EGG_GROUPS), ensure_ascii=False)
+
+
+def valid_mother_species(response_json: str, step_number: int) -> str:
+    try:
+        response = json.loads(response_json)
+        plan = ExecutionPlan.from_dict(response["plan"])
+        items = plan.valid_mother_species_for_step(int(step_number))
+        return _response({"ok": True, "items": items, "error": ""})
+    except Exception as exc:
+        return _response({"ok": False, "items": [], "error": str(exc)})
+
+
+def assign_mother_species(inventory_json: str, response_json: str, step_number: int, actual_species: str) -> str:
+    try:
+        inventory = [Monster.from_dict(item) for item in json.loads(inventory_json or "[]") if isinstance(item, dict)]
+        response = json.loads(response_json)
+        plan = ExecutionPlan.from_dict(response["plan"])
+        result = plan.assign_purchased_mother_species(int(step_number), str(actual_species).strip())
+        presented = _present_plan(plan, inventory)
+        if plan.candidate_snapshot:
+            presented["candidate_description"] = ChainCandidate.from_dict(plan.candidate_snapshot).description()
+        if "inventory_used_count" in response.get("plan", {}):
+            presented["inventory_used_count"] = response["plan"]["inventory_used_count"]
+        response["plan"] = presented
+        return _response({
+            "ok": True,
+            "error": "",
+            "warnings": result.get("warnings", []),
+            "cost_summary": result.get("cost_summary", ""),
+            "response": response,
+        })
+    except Exception as exc:
+        return _response({"ok": False, "error": str(exc), "warnings": [], "response": None})
+
+
 def _final_target(plan: ExecutionPlan) -> Monster:
-    snapshot, options = plan.candidate_snapshot, plan.planning_options
-    return Monster(
-        id=f"target-{plan.id}", species=plan.target_species, gender=plan.target_gender,
-        nature=plan.target_nature,
-        ivs=snapshot.get("target_ivs") or parse_iv_requirements("/".join(options.get("ivs") or ["X"] * 6)),
-        is_alpha=bool(snapshot.get("target_alpha", options.get("target_alpha", False))),
-        has_hidden_ability=bool(snapshot.get("target_hidden_ability", options.get("need_hidden_ability", False))),
-        moves=list(snapshot.get("target_moves") or options.get("target_moves") or ()),
-        has_particles=bool(options.get("target_particles")) and options.get("particle_mode") == "target",
-        particles=list(options.get("target_particles") or ()) if options.get("particle_mode") == "target" else [],
-        is_costume=bool(options.get("target_costume")),
-        costume_lineage=str(options.get("costume_lineage") or ""),
-    )
+    return plan.final_target_monster()
 
 
 def _meets_final_target(plan: ExecutionPlan, child: Monster) -> bool:
-    """A phase root is not necessarily the finished product (e.g. a 4V hand)."""
-    target = _final_target(plan)
-    database = get_species_database()
-    record = database.get(target.species, fuzzy=False)
-    source = database.get(child.species, fuzzy=False)
-    species_match = child.species == target.species or bool(
-        record and source and source.id in {item.id for item in database.ancestry(record)}
-    )
-    return bool(
-        species_match
-        and all(required is None or actual == required for actual, required in zip(child.ivs, target.ivs))
-        and sum(value is not None for value in child.ivs) >= plan.required_iv_count
-        and (not target.nature or nature_matches(normalize_nature(target.nature), child.nature))
-        and (not target.gender or child.gender == target.gender)
-        and child.is_alpha == target.is_alpha
-        and (not target.has_hidden_ability or child.has_hidden_ability)
-        and set(target.moves).issubset(child.moves)
-        and set(target.particles).issubset(child.particles)
-        and (not target.is_costume or (child.is_costume and
-             (not target.costume_lineage or child.costume_lineage == target.costume_lineage)))
-        and plan.nature_phase not in {"gamble_upper", "gamble_lower"}
-    )
+    """Delegate to the shared final-target verification in execution.py."""
+    return plan.meets_final_target(child)
 
 
 def _present_plan(plan: ExecutionPlan, inventory: list[Monster]) -> dict[str, Any]:
@@ -171,6 +181,7 @@ def _present_plan(plan: ExecutionPlan, inventory: list[Monster]) -> dict[str, An
             gender_instruction=step.gender_instruction,
             gender_policy=step.effective_gender_policy,
             requires_purchase=step.requires_purchase,
+            needs_mother_species=is_virtual_species_placeholder(step.child.species),
             should_check_nature=plan.should_check_nature(step),
             can_record_early_nature=plan.can_record_early_nature(step),
             is_final=plan.is_final_step(step),
@@ -185,10 +196,21 @@ def _present_plan(plan: ExecutionPlan, inventory: list[Monster]) -> dict[str, An
             item[f"parent_{side}_role"] = roles.get(parent_id, "iv")
             item[f"parent_{side}_moves"] = sorted(target_moves.intersection(parent.moves)) if parent else []
     if plan.candidate_snapshot:
-        value["cost_summary"] = ChainCandidate.from_dict(plan.candidate_snapshot).cost_report().summary()
+        cand = ChainCandidate.from_dict(plan.candidate_snapshot)
+        value["cost_summary"] = cand.cost_report().summary()
+        value["predicted_species"] = cand.root.output_species
+        value["predicted_species_id"] = _species_id(database, cand.root.output_species)
+        value["cross_group_materials"] = [m.to_dict() for m in cand.cross_group_materials()]
+    else:
+        value["predicted_species"] = plan.steps[-1].child.species if plan.steps else plan.target_species
+        value["predicted_species_id"] = _species_id(database, value["predicted_species"])
+        value["cross_group_materials"] = []
+    value["virtual_mother_steps"] = [s.number for s in plan.virtual_mother_steps()]
     value["status_text"] = plan.status_text()
     value["final_target"] = _final_target(plan).to_dict()
-    value["final_target_species_id"] = _species_id(database, plan.target_species)
+    value["final_target_species_id"] = (
+        value["predicted_species_id"] if plan.target_egg_group else _species_id(database, plan.target_species)
+    )
     value["phase_label"] = {
         "maternal": "母体升V", "gamble_upper": f"赌{plan.nature_attempt_level}V性格手",
         "gamble_lower": f"赌{plan.nature_attempt_level}V性格手", "promote": "性格手升V并合成",
@@ -264,22 +286,41 @@ def generate_plan(inventory_json: str, request_json: str) -> str:
         ]
 
         database = get_species_database()
-        record = database.get(str(request.get("species", "")), fuzzy=True)
-        if record is None:
-            raise ValueError("没有找到目标精灵，请先从搜索结果中选择。")
-        breeding_parent = database.breeding_parent(record)
-        groups = list(breeding_parent.egg_groups if breeding_parent else record.egg_groups)
+        raw_egg_group = str(request.get("target_egg_group", "")).strip()
+        target_egg_group = normalize_breedable_egg_group(raw_egg_group) if raw_egg_group else ""
+        if raw_egg_group and not target_egg_group:
+            raise ValueError(f"蛋组「{raw_egg_group}」不能作为孵蛋目标，请从 13 个可繁殖蛋组中选择。")
+        allow_cross_group = bool(request.get("allow_cross_group", True))
 
         requested_gender = normalize_gender(str(request.get("target_gender", "")))
-        required_gender = database.required_evolution_gender(record) or ""
-        target_gender = required_gender or (
-            requested_gender if bool(request.get("lock_gender", False)) else ""
-        )
         iv_values = list(request.get("ivs") or ["X"] * 6)
         iv_values = [str(value).strip() or "X" for value in iv_values[:6]]
         iv_values += ["X"] * (6 - len(iv_values))
-        selected_moves = get_reference_database().normalize_egg_move_selection(record.id, request.get("target_moves"))
-        request["target_moves"] = list(selected_moves)
+
+        if target_egg_group:
+            resolved_species_name = f"{target_egg_group}组"
+            groups = [target_egg_group]
+            target_gender = requested_gender if bool(request.get("lock_gender", False)) else ""
+            selected_moves: tuple[str, ...] = ()
+            request["target_egg_group"] = target_egg_group
+            request["allow_cross_group"] = allow_cross_group
+            request["target_moves"] = []
+            request["need_hidden_ability"] = False
+            request["target_costume"] = False
+            request["costume_lineage"] = ""
+        else:
+            record = database.get(str(request.get("species", "")), fuzzy=True)
+            if record is None:
+                raise ValueError("没有找到目标精灵，请先从搜索结果中选择。")
+            breeding_parent = database.breeding_parent(record)
+            groups = list(breeding_parent.egg_groups if breeding_parent else record.egg_groups)
+            resolved_species_name = record.display_name
+            required_gender = database.required_evolution_gender(record) or ""
+            target_gender = required_gender or (
+                requested_gender if bool(request.get("lock_gender", False)) else ""
+            )
+            selected_moves = get_reference_database().normalize_egg_move_selection(record.id, request.get("target_moves"))
+            request["target_moves"] = list(selected_moves)
 
         pricing = PriceBook(request.get("cost_pricing") or {"include_inventory_value": False})
         if pricing.require_market_availability:
@@ -293,7 +334,7 @@ def generate_plan(inventory_json: str, request_json: str) -> str:
 
         report, candidates = make_report_with_candidates(
             inventory,
-            record.display_name,
+            resolved_species_name,
             target_gender,
             str(request.get("nature", "")).strip(),
             "/".join(iv_values),
@@ -305,7 +346,7 @@ def generate_plan(inventory_json: str, request_json: str) -> str:
             bool(request.get("allow_alpha_materials", False)),
             frozenset(request.get("excluded_ids") or ()),
             str(request.get("intermediate_gender_strategy") or "lock_all"),
-            bool(request.get("need_hidden_ability", False)),
+            False if target_egg_group else bool(request.get("need_hidden_ability", False)),
             selected_moves,
             bool(request.get("convert_maternal_with_ditto", False)),
             frozenset(request.get("preferred_material_ids") or ()),
@@ -315,6 +356,8 @@ def generate_plan(inventory_json: str, request_json: str) -> str:
             min_purchase_v=request.get("min_purchase_v", 0),
             allow_lower_ditto=request.get("allow_lower_ditto", False),
             cosmetic_options={key: request.get(key) for key in ("particle_mode", "target_particles", "target_costume", "costume_lineage") if key in request},
+            target_egg_group=target_egg_group,
+            allow_cross_group=allow_cross_group,
         )
         if not candidates:
             return _response(
@@ -388,6 +431,12 @@ def complete_step(inventory_json: str, response_json: str, outcome_json: str) ->
         if any(item.id == step.child.id for item in inventory):
             raise ValueError("该子代已经入库，不能重复核销。")
         validate_cosmetic_inputs(plan, step, [item for item in inventory if item.id in actual_ids])
+        actual_mother = str(outcome.get("actual_mother_species", "")).strip()
+        if is_virtual_species_placeholder(step.child.species):
+            if actual_mother:
+                plan.assign_purchased_mother_species(step.number, actual_mother)
+            elif plan.target_egg_group:
+                raise ValueError("本步使用补购的兼容母体，请先选择实际购买的母体精灵名称，不能将虚拟蛋组名称写入库存。")
         child = Monster.from_dict(step.child.to_dict())
         if step.effective_gender_policy == "random":
             gender = normalize_gender(str(outcome.get("gender", "")))

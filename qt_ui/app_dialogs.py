@@ -555,9 +555,15 @@ class QtDialogsMixin:
 
         window.body.addWidget(Button("多选成品粒子…", lambda: self._choose_particles(self.target_particles, chosen)), 0, Qt.AlignmentFlag.AlignLeft)
         window.body.addWidget(Label("指定粒子和同种限一次：双亲实际携带的全部粒子不得重复。", style="Muted.TLabel", wrap=True))
-        window.body.addWidget(Checkbutton("时装成品：沿时装后代主线孵至目标", self.target_costume_var,
-                                          lambda: (setattr(self, "target_costume_lineage", ""), self._refresh_cosmetic_summary())))
-        window.body.addWidget(Label("时装公体可使用百变怪转母；本次规划取消 X 位 31 素材保护。", style="Muted.TLabel", wrap=True))
+        costume_check = Checkbutton("时装成品：沿时装后代主线孵至目标", self.target_costume_var,
+                                    lambda: (setattr(self, "target_costume_lineage", ""), self._refresh_cosmetic_summary()))
+        if self.is_egg_group_mode():
+            costume_check.configure(state="disabled")
+            window.body.addWidget(costume_check)
+            window.body.addWidget(Label("按蛋组模式下关闭目标时装；库存中已有时装素材仍默认保护。", style="Muted.TLabel", wrap=True))
+        else:
+            window.body.addWidget(costume_check)
+            window.body.addWidget(Label("时装公体可使用百变怪转母；本次规划取消 X 位 31 素材保护。", style="Muted.TLabel", wrap=True))
         window.body.addWidget(Button("完成", window.destroy, "Primary.TButton"), 0, Qt.AlignmentFlag.AlignRight)
         window.resize(470, 330)
         return window
@@ -615,3 +621,68 @@ class QtDialogsMixin:
             on_saved=saved,
             active_snapshot=active_snapshot,
         )
+
+    def _prompt_mother_species_choice(self, step_number: int, options: list[dict], *, for_completion: bool = False) -> str | None:
+        dialog = QDialog(self.window)
+        dialog.setWindowTitle(
+            f"核销前确认实买母体物种｜步骤 {step_number}" if for_completion
+            else f"提前选择补购母体物种｜步骤 {step_number}"
+        )
+        dialog.setObjectName("AppBackground")
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, False)
+        dialog.resize(520, 480)
+        layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setSpacing(8)
+        intro = (
+            "本步使用补购的兼容母体。请选择实际购买的精灵名称，工具将同步更新后续路线与真实入库物种，绝不写入虚拟占位名："
+            if for_completion
+            else "下列均为符合当前蛋组与后续子代性别要求的合法母体（推荐 50/50 非宝宝物种在前）。选定后将立即重新校验后续路线与锁性费用："
+        )
+        layout.addWidget(Label(intro, style="Muted.TLabel", wrap=True))
+        search_var = StringVar()
+        search_entry = Entry(search_var)
+        search_entry.setPlaceholderText("搜索精灵名或蛋组，如 小拉达、喵喵、伊布…")
+        layout.addWidget(search_entry)
+
+        species_list = QListWidget()
+        species_list.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        layout.addWidget(species_list, 1)
+
+        selected: list[str] = []
+
+        def populate(query: str = "") -> None:
+            needle = query.strip().lower()
+            species_list.clear()
+            for item in options:
+                groups_text = "/".join(item["egg_groups"])
+                text = f"#{item['id']:03d}  {item['species']}（{groups_text}）｜{item['hint']}"
+                if needle and needle not in text.lower():
+                    continue
+                row = QListWidgetItem(text)
+                row.setData(Qt.ItemDataRole.UserRole, item["species"])
+                species_list.addItem(row)
+            if species_list.count() > 0:
+                species_list.setCurrentRow(0)
+
+        def accept_choice() -> None:
+            current = species_list.currentItem()
+            if current is None:
+                messagebox.showwarning("请选择物种", "请先从列表中选择一只合法母体精灵。", parent=dialog)
+                return
+            selected.append(str(current.data(Qt.ItemDataRole.UserRole)))
+            dialog.accept()
+
+        search_entry.textEdited.connect(populate)
+        species_list.itemDoubleClicked.connect(lambda _item: accept_choice())
+        populate()
+
+        actions = QHBoxLayout()
+        actions.addStretch(1)
+        actions.addWidget(Button("取消", dialog.reject))
+        actions.addWidget(Button("确认选择", accept_choice, "Primary.TButton"))
+        layout.addLayout(actions)
+
+        ok = dialog.exec() == QDialog.DialogCode.Accepted
+        dialog.hide()
+        return selected[0] if ok and selected else None

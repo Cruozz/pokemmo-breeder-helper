@@ -204,7 +204,16 @@ fun MainScreen(
   }
   state.pendingStep?.let { step ->
     CompletionDialog(step, state.plannerResponse?.plan?.targetNature.orEmpty(),
+      state.completionMotherOptions,
       viewModel::dismissCompletion, viewModel::completeStep, viewModel::markInProgress)
+  }
+  state.motherPickerStep?.let { stepNumber ->
+    MotherSpeciesPickerDialog(
+      stepNumber = stepNumber,
+      options = state.motherPickerOptions,
+      onDismiss = viewModel::dismissMotherSpeciesPicker,
+      onChoose = viewModel::assignMotherSpecies,
+    )
   }
   if (captureVisible) InventoryCaptureDialog(captureState, captureViewModel, state.isPlanning,
     onDismiss = { captureVisible = false }, onReview = { viewModel.editMaterial(it.material) })
@@ -227,14 +236,23 @@ fun MainScreen(
 }
 
 @Composable
-internal fun CompletionDialog(step: ExecutionStepRecord, targetNature: String,
-  onDismiss: () -> Unit, onComplete: (String, Boolean?, Boolean) -> Unit, onMemo: () -> Unit) {
+internal fun CompletionDialog(
+  step: ExecutionStepRecord,
+  targetNature: String,
+  motherOptions: List<com.example.pokemmobreederhelper.data.MotherSpeciesOption> = emptyList(),
+  onDismiss: () -> Unit,
+  onComplete: (String, Boolean?, Boolean, String) -> Unit,
+  onMemo: () -> Unit,
+) {
   var gender by rememberSaveable(step.child.id) { mutableStateOf("") }
   var natureChoice by rememberSaveable(step.child.id) { mutableStateOf("") }
   var preparationsConfirmed by rememberSaveable(step.child.id) { mutableStateOf(false) }
+  var actualMother by rememberSaveable(step.child.id) { mutableStateOf("") }
+  var motherQuery by rememberSaveable(step.child.id) { mutableStateOf("") }
   val canConfirm = (step.genderPolicy != "random" || gender.isNotEmpty()) &&
     (!step.shouldCheckNature || natureChoice.isNotEmpty()) &&
-    (step.preparations.isEmpty() || preparationsConfirmed)
+    (step.preparations.isEmpty() || preparationsConfirmed) &&
+    (!step.needsMotherSpecies || actualMother.isNotBlank())
   AlertDialog(onDismissRequest = onDismiss, title = { Text("完成步骤 ${step.number} 并核销") },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -242,6 +260,34 @@ internal fun CompletionDialog(step: ExecutionStepRecord, targetNature: String,
         Text("父母 A：${step.parentALabel}\n携带：${step.itemA.ifBlank { "无" }}")
         Text("父母 B：${step.parentBLabel}\n携带：${step.itemB.ifBlank { "无" }}")
         if (step.requiresPurchase) Text("请确认交易行素材已购买并用于孵化，无需另行扫描入库。", color = MaterialTheme.colorScheme.error)
+        if (step.needsMotherSpecies) {
+          Text("实际购买的母体精灵（必选，绝不写入虚拟占位名）", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.error)
+          OutlinedTextField(
+            value = motherQuery,
+            onValueChange = { motherQuery = it },
+            singleLine = true,
+            label = { Text("搜索合法母体（如 小拉达、喵喵）") },
+            modifier = Modifier.fillMaxWidth(),
+          )
+          val filtered = motherOptions.filter { opt ->
+            val q = motherQuery.trim()
+            q.isEmpty() || opt.species.contains(q, ignoreCase = true) || opt.hint.contains(q, ignoreCase = true)
+          }.take(8)
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            filtered.forEach { opt ->
+              FilterChip(
+                selected = actualMother == opt.species,
+                onClick = { actualMother = opt.species },
+                label = { Text(opt.species) },
+              )
+            }
+          }
+          if (actualMother.isNotBlank()) {
+            val selectedOpt = motherOptions.firstOrNull { it.species == actualMother }
+            Text("已选母体：$actualMother" + if (selectedOpt != null) " · ${selectedOpt.hint}" else "",
+              style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+          }
+        }
         SkillPreparationList(step.preparations)
         if (step.preparations.isNotEmpty()) {
           OptionSwitch("已完成上述技能准备", "确认亲本实际会招式后再核销", preparationsConfirmed,
@@ -274,9 +320,63 @@ internal fun CompletionDialog(step: ExecutionStepRecord, targetNature: String,
       }
     },
     confirmButton = { Button(enabled = canConfirm, onClick = {
-      onComplete(gender, if (step.shouldCheckNature) natureChoice == "hit" else if (step.canRecordEarlyNature && natureChoice == "hit") true else null, preparationsConfirmed)
+      onComplete(
+        gender,
+        if (step.shouldCheckNature) natureChoice == "hit" else if (step.canRecordEarlyNature && natureChoice == "hit") true else null,
+        preparationsConfirmed,
+        actualMother,
+      )
     }) { Text("确认已孵完") } },
     dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } })
+}
+
+@Composable
+internal fun MotherSpeciesPickerDialog(
+  stepNumber: Int,
+  options: List<com.example.pokemmobreederhelper.data.MotherSpeciesOption>,
+  onDismiss: () -> Unit,
+  onChoose: (String) -> Unit,
+) {
+  var query by rememberSaveable(stepNumber) { mutableStateOf("") }
+  val filtered = options.filter { opt ->
+    val q = query.trim()
+    q.isEmpty() || opt.species.contains(q, ignoreCase = true) ||
+      opt.eggGroups.any { it.contains(q, ignoreCase = true) } || opt.hint.contains(q, ignoreCase = true)
+  }
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text("提前确认补购母体物种 · 步骤 $stepNumber") },
+    text = {
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("仅列出符合当前蛋组与子代性别要求的合法母体（推荐 50/50 非宝宝物种在前），选定后立即重新校验路线与费用。",
+          style = MaterialTheme.typography.bodySmall)
+        OutlinedTextField(
+          value = query,
+          onValueChange = { query = it },
+          singleLine = true,
+          label = { Text("搜索精灵名或蛋组") },
+          modifier = Modifier.fillMaxWidth(),
+        )
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
+          items(filtered, key = { "${it.id}-${it.species}" }) { opt ->
+            Row(
+              Modifier.fillMaxWidth().clickable { onChoose(opt.species) }.padding(vertical = 10.dp, horizontal = 6.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Column(Modifier.weight(1f)) {
+                Text("#${opt.id} ${opt.species}（${opt.eggGroups.joinToString("/")}）", fontWeight = FontWeight.SemiBold)
+                Text(opt.hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+              }
+            }
+            HorizontalDivider()
+          }
+          if (filtered.isEmpty()) item { Text("没有匹配的合法物种", Modifier.padding(8.dp)) }
+        }
+      }
+    },
+    confirmButton = {},
+    dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+  )
 }
 
 @Composable
@@ -461,6 +561,9 @@ internal fun PlannerScreen(state: MainScreenUiState, viewModel: MainScreenViewMo
             completed = displayedCompleted,
             onEdit = { formExpanded = !formExpanded },
             preview = preview,
+            onAssignMother = if (presentationPlan.virtualMotherSteps.isNotEmpty() && !state.isPlanning) {
+              { viewModel.openMotherSpeciesPicker(presentationPlan.virtualMotherSteps.first(), preview) }
+            } else null,
           )
         }
         if (!preview && paused) {
@@ -576,11 +679,12 @@ private fun PlanViewChooser(selected: PlanViewMode, onSelect: (PlanViewMode) -> 
 private fun PlannerForm(state: MainScreenUiState, viewModel: MainScreenViewModel) {
   var advancedExpanded by rememberSaveable { mutableStateOf(false) }
   var movesExpanded by rememberSaveable(state.selectedSpecies?.id) { mutableStateOf(false) }
+  val eggGroupMode = state.targetEggGroup.isNotBlank()
   val activeAdvancedOptions = listOf(
     state.intermediateGenderStrategy != "lock_all",
     state.targetAlpha,
     state.allowAlphaMaterials,
-    state.needHiddenAbility,
+    !eggGroupMode && state.needHiddenAbility,
     state.lockGender,
   ).count { it }
   OutlinedCard {
@@ -589,27 +693,85 @@ private fun PlannerForm(state: MainScreenUiState, viewModel: MainScreenViewModel
         PokemonPortrait(state.selectedSpecies?.id ?: 447)
         Column(Modifier.weight(1f)) {
           Text("目标与规则", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-          Text("${state.ivs.count { it == "31" }}V · ${state.nature.ifBlank { "性格不限" }}", color = MaterialTheme.colorScheme.secondary)
+          Text(
+            (if (eggGroupMode) "${state.targetEggGroup}组（不限物种） · " else "") +
+              "${state.ivs.count { it == "31" }}V · ${state.nature.ifBlank { "性格不限" }}",
+            color = MaterialTheme.colorScheme.secondary,
+          )
         }
       }
-      OutlinedTextField(
-        value = state.speciesQuery,
-        onValueChange = viewModel::setSpeciesQuery,
-        modifier = Modifier.fillMaxWidth(),
-        label = { Text("目标精灵（中文、英文或图鉴编号）") },
-        singleLine = true,
-      )
-      if (state.speciesSuggestions.isNotEmpty()) {
-        SpeciesSuggestions(state.speciesSuggestions, viewModel::chooseSpecies)
-      }
-      state.selectedSpecies?.let { selected ->
-        Text(
-          "已选 #${selected.id} ${selected.displayName} · 蛋组 ${selected.eggGroups.joinToString(" / ")}"
-            + if (selected.offspringSpecies != selected.displayName) " · 实际孵出 ${selected.offspringSpecies}" else "",
-          color = MaterialTheme.colorScheme.secondary,
-          style = MaterialTheme.typography.bodySmall,
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(
+          selected = !eggGroupMode,
+          onClick = { viewModel.setTargetMode(false) },
+          enabled = !state.isPlanning,
+          label = { Text("按精灵") },
+          modifier = Modifier.weight(1f).heightIn(min = 48.dp),
         )
-        TextButton(onClick = viewModel::showSpeciesReference) { Text("查看分布与遗传来源") }
+        FilterChip(
+          selected = eggGroupMode,
+          onClick = { viewModel.setTargetMode(true) },
+          enabled = !state.isPlanning,
+          label = { Text("按蛋组（不限物种）") },
+          modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+        )
+      }
+      if (eggGroupMode) {
+        Text("选择目标蛋组（13 个可繁殖蛋组）", fontWeight = FontWeight.SemiBold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          com.example.pokemmobreederhelper.data.BREEDABLE_EGG_GROUPS.forEach { group ->
+            FilterChip(
+              selected = state.targetEggGroup == group,
+              onClick = { viewModel.setTargetEggGroup(group) },
+              enabled = !state.isPlanning,
+              label = { Text(group) },
+            )
+          }
+        }
+        Text("成品性别", fontWeight = FontWeight.SemiBold)
+        val eggGender = if (state.lockGender && state.targetGender in listOf("M", "F")) state.targetGender else ""
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          listOf("" to "不限", "M" to "雄性", "F" to "雌性").forEach { (key, label) ->
+            FilterChip(
+              selected = eggGender == key,
+              onClick = { viewModel.setEggGroupGender(key) },
+              enabled = !state.isPlanning,
+              label = { Text(label) },
+            )
+          }
+        }
+        OptionSwitch(
+          "允许跨蛋组使用素材",
+          "允许双蛋组母体（含合法转母）单跳借用另一蛋组公体，成品仍在目标蛋组",
+          state.allowCrossGroup,
+          enabled = !state.isPlanning,
+          onCheckedChange = viewModel::setAllowCrossGroup,
+        )
+        Text(
+          "按蛋组模式下自动关闭梦特、遗传技能与目标时装；默认排除纯母与无性别成品（指定雌性允许纯母作母线，纯公在任意性别下均可作父本）。",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      } else {
+        OutlinedTextField(
+          value = state.speciesQuery,
+          onValueChange = viewModel::setSpeciesQuery,
+          modifier = Modifier.fillMaxWidth(),
+          label = { Text("目标精灵（中文、英文或图鉴编号）") },
+          singleLine = true,
+        )
+        if (state.speciesSuggestions.isNotEmpty()) {
+          SpeciesSuggestions(state.speciesSuggestions, viewModel::chooseSpecies)
+        }
+        state.selectedSpecies?.let { selected ->
+          Text(
+            "已选 #${selected.id} ${selected.displayName} · 蛋组 ${selected.eggGroups.joinToString(" / ")}"
+              + if (selected.offspringSpecies != selected.displayName) " · 实际孵出 ${selected.offspringSpecies}" else "",
+            color = MaterialTheme.colorScheme.secondary,
+            style = MaterialTheme.typography.bodySmall,
+          )
+          TextButton(onClick = viewModel::showSpeciesReference) { Text("查看分布与遗传来源") }
+        }
       }
       NaturePicker(state.nature, viewModel::setNature)
       OptionSwitch("全程锁性格", if (state.nature.isBlank()) "先选择目标性格，再设置不变石链"
@@ -617,17 +779,19 @@ private fun PlannerForm(state: MainScreenUiState, viewModel: MainScreenViewModel
         state.natureStrategy == "chain", enabled = !state.isPlanning && state.nature.isNotBlank()) {
         viewModel.setNatureStrategy(if (it) "chain" else "late")
       }
-      Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("遗传技能（${state.targetMoves.size}/4）", Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
-        TextButton(onClick = { movesExpanded = !movesExpanded }) { Text(if (movesExpanded) "收起技能" else "选择技能") }
-      }
-      if (state.availableMoves.isEmpty() && state.targetMoves.isEmpty()) {
-        Text("选择搜索结果中的精灵后，可查看可遗传技能。", style = MaterialTheme.typography.bodySmall)
-      }
-      FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        (if (movesExpanded) (state.availableMoves + state.targetMoves).distinct() else state.targetMoves).forEach { move ->
-          FilterChip(selected = move in state.targetMoves, onClick = { viewModel.toggleTargetMove(move) },
-            label = { Text(move) })
+      if (!eggGroupMode) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Text("遗传技能（${state.targetMoves.size}/4）", Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+          TextButton(onClick = { movesExpanded = !movesExpanded }) { Text(if (movesExpanded) "收起技能" else "选择技能") }
+        }
+        if (state.availableMoves.isEmpty() && state.targetMoves.isEmpty()) {
+          Text("选择搜索结果中的精灵后，可查看可遗传技能。", style = MaterialTheme.typography.bodySmall)
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          (if (movesExpanded) (state.availableMoves + state.targetMoves).distinct() else state.targetMoves).forEach { move ->
+            FilterChip(selected = move in state.targetMoves, onClick = { viewModel.toggleTargetMove(move) },
+              label = { Text(move) })
+          }
         }
       }
       Text("目标个体值", fontWeight = FontWeight.SemiBold)
@@ -716,8 +880,10 @@ private fun PlannerForm(state: MainScreenUiState, viewModel: MainScreenViewModel
             enabled = !state.isPlanning,
             onCheckedChange = viewModel::setAllowAlphaMaterials,
           )
-          OptionSwitch("成品保留梦特", "要求目标母系携带梦特潜力", state.needHiddenAbility,
-            enabled = !state.isPlanning, onCheckedChange = viewModel::setNeedHiddenAbility)
+          OptionSwitch("成品保留梦特",
+            if (eggGroupMode) "按蛋组模式不限定进化线，已关闭" else "要求目标母系携带梦特潜力",
+            !eggGroupMode && state.needHiddenAbility,
+            enabled = !state.isPlanning && !eggGroupMode, onCheckedChange = viewModel::setNeedHiddenAbility)
           OptionSwitch("锁定成品性别", "不勾选表示公母都可以；特殊进化会自动锁定", state.lockGender,
             enabled = !state.isPlanning, onCheckedChange = viewModel::setLockGender)
           if (state.lockGender) {
@@ -811,7 +977,14 @@ private fun OptionSwitch(title: String, subtitle: String, checked: Boolean, enab
 }
 
 @Composable
-private fun PlanSummary(plan: ExecutionPlanRecord, candidateCount: Int, completed: Set<String>, onEdit: () -> Unit, preview: Boolean = false) {
+private fun PlanSummary(
+  plan: ExecutionPlanRecord,
+  candidateCount: Int,
+  completed: Set<String>,
+  onEdit: () -> Unit,
+  preview: Boolean = false,
+  onAssignMother: (() -> Unit)? = null,
+) {
   val completedCount = plan.steps.count { it.child.id in completed }
   val readyCount = if (plan.needsReplan) 0 else plan.steps.count { it.child.id !in completed && completed.containsAll(it.dependencies) }
   val progress = if (plan.steps.isEmpty()) 1f else completedCount.toFloat() / plan.steps.size
@@ -828,12 +1001,26 @@ private fun PlanSummary(plan: ExecutionPlanRecord, candidateCount: Int, complete
         )
         TextButton(onClick = onEdit, modifier = Modifier.heightIn(min = 48.dp)) { Text("修改目标") }
       }
+      if (plan.targetEggGroup.isNotBlank() && plan.predictedSpecies.isNotBlank()) {
+        Text("预计成品：${plan.predictedSpecies}（${plan.targetEggGroup}组）", fontWeight = FontWeight.SemiBold)
+      }
+      if (plan.crossGroupMaterials.isNotEmpty()) {
+        Text(
+          "跨蛋组素材：" + plan.crossGroupMaterials.joinToString("、") { "${it.species}(${it.eggGroups.joinToString("/")})" },
+          style = MaterialTheme.typography.bodySmall,
+        )
+      }
       if (!preview) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
       if (plan.phaseLabel.isNotBlank()) Text("当前阶段：${plan.phaseLabel}", fontWeight = FontWeight.SemiBold)
       Text(if (preview) "本阶段 ${plan.steps.size} 步 · 可选方案 $candidateCount 个" else "本阶段 $completedCount/${plan.steps.size} 步 · 可执行 $readyCount 步 · 可选方案 $candidateCount 个")
       Text("使用库存 ${plan.inventoryUsedCount} 只 · 交易行补充 ${plan.purchaseRequirements.size} 项")
       if (plan.costSummary.isNotBlank()) Text(plan.costSummary, style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+      if (onAssignMother != null) {
+        OutlinedButton(onClick = onAssignMother, modifier = Modifier.fillMaxWidth()) {
+          Text("提前确认补购母体物种（步骤 ${plan.virtualMotherSteps.joinToString("、")}）")
+        }
+      }
       if (plan.steps.isEmpty()) Text("库存中已经有满足目标的素材，无需继续孵化。", color = MaterialTheme.colorScheme.secondary)
     }
   }
